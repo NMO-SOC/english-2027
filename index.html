@@ -133,7 +133,7 @@
   const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const fmt=d=>d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();
   for(const a of document.querySelectorAll("a.plan")){
-    const code=(a.getAttribute("href")||"").replace(".html","");
+    const code=(a.getAttribute("href")||"").split("#")[0].replace(".html",""); // in term time the link ends #wT-W
     try{
       const txt=await (await fetch(code+".html",{cache:"no-cache"})).text();
       const terms=new Function("return "+txt.match(/const TERMS=(\[[\s\S]*?\n\]);/)[1])();

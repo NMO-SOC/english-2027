@@ -1,7 +1,7 @@
 # Rebuild plans from template.html, keeping each plan's title, heading and data.
 # Usage: python build.py 09ADVEN1.html 10ADVEN1.html   (edit design in template.html only)
 import re,sys
-tpl=open("template.html",encoding="utf-8",newline="").read()
+tpl=open("template.html",encoding="utf-8",newline="").read().replace("\r\n","\n")
 pats=[r"<title>.*</title>",r'  <h1 contenteditable="true">.*</h1>',r"const DEFAULTS=.*;",r"const SAVED=\{.*;",r"const PLAN=.*;"]
 for f in sys.argv[1:]:
     old=open(f,encoding="utf-8",newline="").read().replace("\r\n","\n")

@@ -436,17 +436,14 @@ function aiPrompt(les){
   const kk=`${tn}-${wk}-${ln}`, f=(k,s)=>(store[`${k}-${s}`]||"").trim();
   const code=document.title.split(" ")[0], m=code.match(/^(\d+)(ADV)?EN/);
   const cls=code==="EN12"?"Year 11 VCE English":code==="EN34"?"Year 12 VCE English":m?`Year ${+m[1]} ${m[2]?"Advanced ":""}English`:code;
-  const sc=f(kk,"sc").split(/\s*\|\s*|
-/).filter(Boolean).map(s=>"- "+s).join("
-");
+  const sc=f(kk,"sc").split(/\s*\|\s*|\n/).filter(Boolean).map(s=>"- "+s).join("\n");
   const u=units().find(u=>u.some(x=>x.t===tn&&x.w===wk));
   const parts=[AI_BRIEF,"","THIS LESSON'S CONTEXT","Class: "+cls+" ("+code+")"];
   const before=[],after=[];let seen=false;
   if(u){
     const cat=u[u.length-1], info=(store["info-"+cat.k]||"").trim();
     parts.push("Unit of work: "+unitName(u)+" ("+unitSpan(u)+")");
-    parts.push(ASSESS+" for this unit: "+unitName(u)+", due Term "+cat.t+", Week "+cat.w+(info?"
-Assessment details: "+info:""));
+    parts.push(ASSESS+" for this unit: "+unitName(u)+", due Term "+cat.t+", Week "+cat.w+(info?"\nAssessment details: "+info:""));
     u.forEach(x=>x.lessons.forEach((nm,i)=>{
       const k=`${x.t}-${x.w}-${i+1}`, ti=f(k,"title"), li=f(k,"li");
       if(k===kk){seen=true;return;}
@@ -455,16 +452,12 @@ Assessment details: "+info:""));
     }));
   }else parts.push("Unit of work: not set for this week");
   const ti=f(kk,"title");
-  parts.push("","LESSONS ALREADY TAUGHT IN THIS UNIT (build on these; do not repeat them)",before.join("
-")||"None, this is the start of the unit.");
+  parts.push("","LESSONS ALREADY TAUGHT IN THIS UNIT (build on these; do not repeat them)",before.join("\n")||"None, this is the start of the unit.");
   parts.push("","THE LESSON TO WRITE: Term "+tn+", Week "+wk+", "+lessonNames(TERMS.find(T=>T.n===tn),wk)[ln-1]+(ti?" ("+ti+")":""),
-    "Learning Intention: "+f(kk,"li"),"Success Criteria:
-"+sc,"Do Now: "+f(kk,"dn"));
-  parts.push("","LESSONS STILL TO COME IN THIS UNIT (prepare students for these; do not teach them yet)",after.join("
-")||"None, this is the last lesson before the assessment.");
+    "Learning Intention: "+f(kk,"li"),"Success Criteria:\n"+sc,"Do Now: "+f(kk,"dn"));
+  parts.push("","LESSONS STILL TO COME IN THIS UNIT (prepare students for these; do not teach them yet)",after.join("\n")||"None, this is the last lesson before the assessment.");
   parts.push("","TASK","Write the full lesson plan for the lesson above, in the L.E.A.R.N structure. Use the Learning Intention, Success Criteria and Do Now above exactly as written; do not reword them. Make every explanation, example and activity specific to this unit of work and to what students have already covered, and scaffold towards the assessment.");
-  return parts.join("
-");
+  return parts.join("\n");
 }
 grid.addEventListener("click",async e=>{
   const b=e.target.closest(".cp");if(!b)return;

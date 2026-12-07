@@ -457,6 +457,7 @@ if(LIVE){
     keyClick(w);
   });
   // A CAT tile also downloads that unit's Word assessment, when one has been added to the drive.
+  setTimeout(()=>{ // after the rest of the script has defined units() and unitName()
   const af=ASSESS_FILES[document.title.split(" ")[0]]||{};
   units().forEach(u=>{
     const f=af[unitName(u)]||af[u[u.length-1].k],w=document.querySelector(`[data-k="${u[u.length-1].k}"]`);
@@ -464,6 +465,7 @@ if(LIVE){
     w.addEventListener("click",()=>{const a=document.createElement("a");a.href=f.split("/").map(encodeURIComponent).join("/");a.download=f.split("/").pop();document.body.append(a);a.click();a.remove();});
     w.title="Click to download the assessment (Word)";
   });
+  },0);
   document.querySelectorAll('.fld[data-k$="-sc"]').forEach(f=>{
     const parts=f.textContent.split(/\s*\|\s*/).filter(Boolean);
     if(parts.length>1)f.innerHTML="<ul>"+parts.map(p=>"<li>"+esc(p)+"</li>").join("")+"</ul>";

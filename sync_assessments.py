@@ -15,6 +15,26 @@ for code,units in fol.items():
         p=max(c,key=os.path.getmtime); d=os.path.join("assessments",code); os.makedirs(d,exist_ok=True)
         shutil.copy2(p,d); out.setdefault(code,{})[unit]=f"assessments/{code}/{os.path.basename(p)}"
         print("ok   ",code,unit,"<-",os.path.basename(p))
+# Years 11 and 12: files are chosen by hand, keyed by the SAC tile's week (term--week)
+VCE={"EN12":{"Year 11/English Units 1&2":{"2--9":None,
+  "1--9":"Unit 1/Area of Study 1 - The Castle/U1AOS1.docx",
+  "2--4":"Unit 1/Area of Study 2 - Crafting Texts (Crisis)/FINAL_2026 U1AOS2A New.docx",
+  "2--6":"Unit 1/Area of Study 2 - Crafting Texts (Crisis)/U3AOS2B.docx",
+  "3--8":"Unit 2/Area of Study 1 - Language Analysis/U2AOS2A.docx",
+  "4--3":"Unit 2/Area of Study 2 - Rainbow's End/U2 AOS1.docx"}},
+ "EN34":{"Year 12/English  and EAL Units 3&4":{"1--9":"Unit 3/Area of Study 1 - Picnic at Hanging Rock/U3AOS1.docx",
+  "2--3":"Unit 3/Area of Study 2 - Creating Texts (Personal Journeys)/U3AOS2B.docx",
+  "2--5":"Unit 3/Area of Study 2 - Creating Texts (Personal Journeys)/U3AOS2A.docx",
+  "1--1":"Unit 4/Area of Study 1 - Analysing Argument/U4 AOS1.docx",
+  "3--5":"Unit 4/Area of Study 2 - The Lottery and Other Stories/U4AOS2A.docx",
+  "3--10":"Unit 4/Area of Study 2 - The Lottery and Other Stories/U4AOS2B.docx"}}}
+for code,d in VCE.items():
+    for base,m in d.items():
+        for k,rel in m.items():
+            if not rel: continue
+            p=os.path.join(ROOT,base,os.path.dirname(rel),"Assessments & Rubrics",os.path.basename(rel))
+            dd=os.path.join("assessments",code); os.makedirs(dd,exist_ok=True); shutil.copy2(p,dd)
+            out.setdefault(code,{})[k]=f"assessments/{code}/{os.path.basename(p)}"; print("ok   ",code,k,"<-",os.path.basename(p))
 line="const ASSESS_FILES="+json.dumps(out,ensure_ascii=False)+";"
 tpl=re.sub(r"^const ASSESS_FILES=.*;$",lambda _:line,tpl,flags=re.M)
 open("template.html","w",encoding="utf-8",newline="").write(tpl)

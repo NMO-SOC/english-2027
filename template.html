@@ -84,7 +84,7 @@
   .lb{min-height:50px;padding:4px;border:1px solid var(--line);border-top:none;background:#fff;word-wrap:break-word}
   .fl{font-size:12px;font-weight:bold;color:var(--muted);margin:6px 0 1px}
   .cpall{margin:8px 0 2px;text-align:right}
-  .cp{font:inherit;font-size:13px;min-height:30px;min-width:120px;padding:4px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:3px;cursor:pointer}
+  .cp{font:inherit;font-size:13px;min-height:30px;min-width:160px;padding:4px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:3px;cursor:pointer}
   .cp:hover{border-color:var(--navy)}
   .cp.done{background:var(--navy);color:#fff;border-color:var(--navy)}
   .fld{min-height:22px;padding:2px 4px;border-bottom:1px dotted #6b7680;outline:none;word-wrap:break-word;font-size:13.5px}
@@ -296,7 +296,7 @@ TERMS.forEach(t=>{
          `<div class="fl">Learning Intention</div><div class="fld" contenteditable="true" data-k="${k}-li" data-ph="What students will learn (student-friendly)"></div>`+
          `<div class="fl">Success Criteria</div><div class="fld" contenteditable="true" data-k="${k}-sc" data-ph="Observable, specific steps to show learning"></div>`+
          `<div class="fl">Do Now</div><div class="fld" contenteditable="true" data-k="${k}-dn" data-ph="Starter task at the start of the lesson"></div>`+
-         `<div class="cpall"><button type="button" class="cp" title="Copy this lesson's learning intention, success criteria and Do Now">Copy lesson</button> <button type="button" class="cp cpai" title="Copy an AI prompt that writes this lesson plan, with the unit, the lessons before and after it, and the assessment">Copy AI prompt</button></div>`+
+         `<div class="cpall"><button type="button" class="cp" title="Copy this lesson's learning intention, success criteria and Do Now">Copy Learning Clarity</button> <button type="button" class="cp cpai" title="Copy an AI prompt that writes this lesson plan, with the unit, the lessons before and after it, and the assessment">Copy AI prompt</button></div>`+
          `</div></div>`;
     });
     h+="</td>";

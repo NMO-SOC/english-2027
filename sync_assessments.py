@@ -42,6 +42,11 @@ for code,d in VCE.items():
             nm=RENAME.get((code,k),os.path.basename(p))  # downloaded name
             dd=os.path.join("assessments",code); os.makedirs(dd,exist_ok=True); shutil.copy2(p,os.path.join(dd,nm))
             out.setdefault(code,{})[k]=f"assessments/{code}/{nm}"; print("ok   ",code,k,"<-",os.path.basename(p))
+# Exams: keyed by the exam tile's week (term--week); the file is under the class folder
+EXAMS={("08EN","2--9"):"Year 8/English/Semester 1/Exam/year8englishexam_SEM1_2027.docx"}
+for (code,k),rel in EXAMS.items():
+    p=os.path.join(ROOT,*rel.split("/")); dd=os.path.join("assessments",code); os.makedirs(dd,exist_ok=True); shutil.copy2(p,dd)
+    out.setdefault(code,{})[k]=f"assessments/{code}/{os.path.basename(p)}"; print("ok   ",code,k,"<-",os.path.basename(p))
 line="const ASSESS_FILES="+json.dumps(out,ensure_ascii=False)+";"
 tpl=re.sub(r"^const ASSESS_FILES=.*;$",lambda _:line,tpl,flags=re.M)
 open("template.html","w",encoding="utf-8",newline="").write(tpl)

@@ -43,7 +43,8 @@ for code,d in VCE.items():
             dd=os.path.join("assessments",code); os.makedirs(dd,exist_ok=True); shutil.copy2(p,os.path.join(dd,nm))
             out.setdefault(code,{})[k]=f"assessments/{code}/{nm}"; print("ok   ",code,k,"<-",os.path.basename(p))
 # Exams: keyed by the exam tile's week (term--week); the file is under the class folder
-EXAMS={("08EN","2--9"):"Year 8/English/Semester 1/Exam/year8englishexam_SEM1_2027.docx"}
+EXAMS={("08EN","2--9"):"Year 8/English/Semester 1/Exam/year8englishexam_SEM1_2027.docx",
+       ("08EN","4--6"):"Year 8/English/Semester 2/Exam/year8_englishexam_2027 semester 2.docx"}
 for (code,k),rel in EXAMS.items():
     p=os.path.join(ROOT,*rel.split("/")); dd=os.path.join("assessments",code); os.makedirs(dd,exist_ok=True); shutil.copy2(p,dd)
     out.setdefault(code,{})[k]=f"assessments/{code}/{os.path.basename(p)}"; print("ok   ",code,k,"<-",os.path.basename(p))

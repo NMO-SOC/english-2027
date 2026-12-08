@@ -33,13 +33,15 @@ VCE={"EN12":{"Year 11/English Units 1&2":{"2--9":None,
   "1--1":"Unit 4/Area of Study 2 - The Lottery and Other Stories/U4AOS2B.docx",
   "3--5":"Unit 4/Area of Study 2 - The Lottery and Other Stories/U4AOS2A.docx",
   "3--10":"Unit 4/Area of Study 1 - Analysing Argument/U4 AOS1.docx"}}}
+RENAME={("EN12","4--3"):"Year 11 U2 AOS1 - Rainbows End SAC.docx"}
 for code,d in VCE.items():
     for base,m in d.items():
         for k,rel in m.items():
             if not rel: continue
             p=os.path.join(ROOT,base,os.path.dirname(rel),"Assessments & Rubrics",os.path.basename(rel))
-            dd=os.path.join("assessments",code); os.makedirs(dd,exist_ok=True); shutil.copy2(p,dd)
-            out.setdefault(code,{})[k]=f"assessments/{code}/{os.path.basename(p)}"; print("ok   ",code,k,"<-",os.path.basename(p))
+            nm=RENAME.get((code,k),os.path.basename(p))  # downloaded name
+            dd=os.path.join("assessments",code); os.makedirs(dd,exist_ok=True); shutil.copy2(p,os.path.join(dd,nm))
+            out.setdefault(code,{})[k]=f"assessments/{code}/{nm}"; print("ok   ",code,k,"<-",os.path.basename(p))
 line="const ASSESS_FILES="+json.dumps(out,ensure_ascii=False)+";"
 tpl=re.sub(r"^const ASSESS_FILES=.*;$",lambda _:line,tpl,flags=re.M)
 open("template.html","w",encoding="utf-8",newline="").write(tpl)

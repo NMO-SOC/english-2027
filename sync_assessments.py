@@ -6,17 +6,22 @@ ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Fa
 tpl=open("template.html",encoding="utf-8",newline="").read()
 fol=json.loads(re.search(r"const CM_FOLDERS=(\{.*?\n\});",tpl,re.S).group(1))
 out={}
+# Units where the newest file is not the real task: file picked by hand (path under the year's English or Advanced English folder)
+PICK={("07EN","Article Analysis Podcast"):"Semester 2/2. Article Analysis Podcast/Assessments & Rubrics/Year_7_English_CAT_2_Analysing articles final.docx",
+      ("08EN","The Giver Essay"):"Semester 1/3. The Giver Essay/Assessments & Rubrics/Year 8 The Giver CAT Draft 2027.docx"}
 for code,units in fol.items():
     m=re.match(r"(\d+)(ADV)?EN",code); base=os.path.join(ROOT,f"Year {int(m[1])}","Advanced English" if m[2] else "English")
     for unit,f in units.items():
         c=[p for p in glob.glob(os.path.join(base,"Semester *",f,"Assessments & Rubrics","*.docx"))
            if not os.path.basename(p).startswith("~$")]
+        if (code,unit) in PICK: c=[os.path.join(base,*PICK[(code,unit)].split("/"))]
         if not c: print("none ",code,unit); continue
         p=max(c,key=os.path.getmtime); d=os.path.join("assessments",code); os.makedirs(d,exist_ok=True)
         shutil.copy2(p,d); out.setdefault(code,{})[unit]=f"assessments/{code}/{os.path.basename(p)}"
         print("ok   ",code,unit,"<-",os.path.basename(p))
 # Years 11 and 12: files are chosen by hand, keyed by the SAC tile's week (term--week)
 VCE={"EN12":{"Year 11/English Units 1&2":{"2--9":None,
+  "1--1":"Unit 2/Area of Study 1 - Language Analysis/U2AOS2B.docx",
   "1--9":"Unit 1/Area of Study 1 - The Castle/U1AOS1.docx",
   "2--4":"Unit 1/Area of Study 2 - Crafting Texts (Crisis)/FINAL_2026 U1AOS2A New.docx",
   "2--6":"Unit 1/Area of Study 2 - Crafting Texts (Crisis)/U3AOS2B.docx",
@@ -25,9 +30,9 @@ VCE={"EN12":{"Year 11/English Units 1&2":{"2--9":None,
  "EN34":{"Year 12/English  and EAL Units 3&4":{"1--9":"Unit 3/Area of Study 1 - Picnic at Hanging Rock/U3AOS1.docx",
   "2--3":"Unit 3/Area of Study 2 - Creating Texts (Personal Journeys)/U3AOS2B.docx",
   "2--5":"Unit 3/Area of Study 2 - Creating Texts (Personal Journeys)/U3AOS2A.docx",
-  "1--1":"Unit 4/Area of Study 1 - Analysing Argument/U4 AOS1.docx",
+  "1--1":"Unit 4/Area of Study 2 - The Lottery and Other Stories/U4AOS2B.docx",
   "3--5":"Unit 4/Area of Study 2 - The Lottery and Other Stories/U4AOS2A.docx",
-  "3--10":"Unit 4/Area of Study 2 - The Lottery and Other Stories/U4AOS2B.docx"}}}
+  "3--10":"Unit 4/Area of Study 1 - Analysing Argument/U4 AOS1.docx"}}}
 for code,d in VCE.items():
     for base,m in d.items():
         for k,rel in m.items():

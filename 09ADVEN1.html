@@ -87,6 +87,8 @@
   .cp{font:inherit;font-size:12.5px;font-weight:600;line-height:1.25;min-height:32px;width:100%;padding:5px 8px;text-align:center;border:1px solid #aab3bf;background:#e6e9ee;color:var(--navy);border-radius:3px;cursor:pointer}
   .cp:hover{background:var(--navy);border-color:var(--navy);color:#fff}
   .cp:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+  .cp.cpu{width:auto;white-space:nowrap;padding:5px 12px}
+  @media print{.aic,.overview th:last-child{display:none}}
   .cp.done{background:var(--navy);color:#fff;border-color:var(--navy)}
   .fld{min-height:22px;padding:2px 4px;border-bottom:1px dotted #6b7680;outline:none;word-wrap:break-word;font-size:13.5px}
   .fld ul{margin:0;padding-left:16px}
@@ -460,6 +462,30 @@ function aiPrompt(les){
   parts.push("","TASK","Write the full lesson plan for the lesson above, in the L.E.A.R.N structure. Use the Learning Intention, Success Criteria and Do Now above exactly as written; do not reword them. Make every explanation, example and activity specific to this unit of work and to what students have already covered, and scaffold towards the assessment.");
   return parts.join("\n");
 }
+// The prompt for a whole unit: the brief, the class and year level, the assessment, then every lesson's own entries to be used exactly as written
+function unitPrompt(u){
+  const f=(k,s)=>(store[`${k}-${s}`]||"").trim();
+  const code=document.title.split(" ")[0], m=code.match(/^(\d+)(ADV)?EN/);
+  const cls=code==="EN12"?"Year 11 VCE English (Units 1 and 2)":code==="EN34"?"Year 12 VCE English (Units 3 and 4)":m?`Year ${+m[1]} ${m[2]?"Advanced ":""}English`:code;
+  const yr=m?+m[1]:code==="EN12"?11:12, age=yr+5+"-"+(yr+6);
+  const level=(m&&m[2]?"This is an Advanced English class: students are working above the standard year level, so include extension and higher-order thinking, but keep the content within what a Year "+yr+" student can reach. ":"")+
+    "Pitch every explanation, text, vocabulary choice and task at Year "+yr+" students (about "+age+" years old), at the Victorian Curriculum Version 2.0 English level for that year"+(yr>=11?", and to the VCE English study design":"")+".";
+  const cat=u[u.length-1], info=(store["info-"+cat.k]||"").trim();
+  const parts=[AI_BRIEF,"","THIS UNIT'S CONTEXT","Class: "+cls+" ("+code+")","Year level: "+level,
+    "Unit of work: "+unitName(u)+" ("+unitSpan(u)+")",
+    ASSESS+" for this unit: "+unitName(u)+", due Term "+cat.t+", Week "+cat.w+(info?"\nAssessment details: "+info:""),
+    "","THE LESSONS TO WRITE, IN TEACHING ORDER (use each Learning Intention, set of Success Criteria and Do Now exactly as written)"];
+  let n=0;
+  u.forEach(x=>x.lessons.forEach((nm,i)=>{
+    const k=`${x.t}-${x.w}-${i+1}`, ti=f(k,"title"), li=f(k,"li"), dn=f(k,"dn");
+    const sc=f(k,"sc").split(/\s*\|\s*|\n/).filter(Boolean).map(s=>"- "+s).join("\n");
+    if(!ti&&!li&&!sc&&!dn)return;
+    n++;
+    parts.push("","LESSON "+n+": Term "+x.t+", Week "+x.w+", "+nm+(ti?" ("+ti+")":""),"Learning Intention: "+li,"Success Criteria:\n"+sc,"Do Now: "+dn);
+  }));
+  parts.push("","TASK","Write a full lesson plan for every lesson above, one after the other, each in the L.E.A.R.N structure. Use the Learning Intention, Success Criteria and Do Now of each lesson exactly as written; do not reword, merge, add or drop any of them. Make every explanation, example and activity specific to this unit of work and pitched at the year level above. Make the lessons build on each other in order, so that nothing is taught before students are ready for it, nothing is repeated, and by the last lesson students are prepared for the "+ASSESS+". Name the lesson number and title at the top of each plan.");
+  return parts.join("\n");
+}
 grid.addEventListener("click",async e=>{
   const b=e.target.closest(".cp");if(!b)return;
   if(b.classList.contains("cpai"))return copyText(b,aiPrompt(b.closest(".les")));
@@ -478,15 +504,16 @@ grid.addEventListener("click",async e=>{
     const k=w.dataset.k, [tn,wk]=k.split("--"), v=store[k]||"", i=v.indexOf(":");
     return `<tr><td><a href="#w${tn}-${wk}">Term ${tn}, Week ${wk}</a><small>${weekDate[k]}</small></td>`+
       `<td><span class="ck">${esc(i<0?v:v.slice(0,i))}</span>${esc(i<0?"":v.slice(i+1).trim())}</td>`+
-      `<td>${esc(store["codes-"+k]||"")}</td></tr>`;
+      `<td>${esc(store["codes-"+k]||"")}</td>`+
+      `<td class="aic">${/^EXAM/.test(v)?"":`<button type="button" class="cp cpu" data-k="${k}" title="Copy one AI prompt that writes every lesson plan in this unit, using each lesson's learning intention, success criteria and Do Now exactly, and knowing the assessment and year level">Copy AI prompt</button>`}</td></tr>`;
   });
   if(!rows.length)return;
   jump.insertAdjacentHTML("afterend",`<details class="overview" id="overview"><summary><h2>Assessments at a glance</h2><span class="count">${rows.length}</span><span class="more"></span></summary>`+
     `<table><caption class="sr">All assessments in this plan</caption>`+
-    `<thead><tr><th scope="col">When</th><th scope="col">Assessment</th><th scope="col">Curriculum codes</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>`);
+    `<thead><tr><th scope="col">When</th><th scope="col">Assessment</th><th scope="col">Curriculum codes</th><th scope="col">All lessons in the unit</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>`);
   const ov=document.getElementById("overview");
   // a "When" link jumps to that week and opens its assessment details
-  ov.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const w=document.querySelector(a.getAttribute("href")+" .wn.cat");if(w)setOpen(w,w.nextElementSibling,true);});
+  ov.addEventListener("click",e=>{const cb=e.target.closest(".cpu");if(cb){const u=units().find(u=>u[u.length-1].k===cb.dataset.k);return u&&copyText(cb,unitPrompt(u));}const a=e.target.closest("a");if(!a)return;const w=document.querySelector(a.getAttribute("href")+" .wn.cat");if(w)setOpen(w,w.nextElementSibling,true);});
   // always print the table, then restore
   let was;addEventListener("beforeprint",()=>{was=ov.open;ov.open=true;});addEventListener("afterprint",()=>{ov.open=was;});
 })();

@@ -252,7 +252,7 @@ const fmt=d=>d.getDate()+" "+MONTHS[d.getMonth()];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CAT=/^(S[12]_|EXAM)/;
 const devBanner=(n,w)=>{const d=(PLAN.devBanner||[]).find(([a,b])=>a===n&&b===w);return d?`<div class="dvb">${esc(d[2])}</div>`:"";};
-const lessonNames=(t,w)=>{const c=(PLAN.lessonCount||[]).find(([n,x])=>n===t.n&&x===w);const all=(t.noLessons||[]).includes(w)?[]:t.hol.includes(w)?["Lesson I","Lesson II","Lesson III","Ad libitum"]:["Lesson I","Lesson II","Lesson III","Lesson IV"];return c?all.slice(0,c[2]):all;}; // PLAN.lessonCount [[term,week,n]] sets how many lessons a week has
+const lessonNames=(t,w)=>{const c=(PLAN.lessonCount||[]).find(([n,x])=>n===t.n&&x===w);const all=(t.noLessons||[]).includes(w)?[]:(t.hol.includes(w)||(PLAN.adlib||[]).some(([n,x])=>n===t.n&&x===w))?["Lesson I","Lesson II","Lesson III","Ad libitum"]:["Lesson I","Lesson II","Lesson III","Lesson IV"];return c?all.slice(0,c[2]):all;}; // PLAN.adlib [[term,week]] gives a week the short-week layout (3 lessons + Ad libitum) like Labour Day weeks. PLAN.lessonCount [[term,week,n]] sets how many lessons a week has
 function setStatus(t){statusEl.textContent=t;}
 // ?today=2027-02-17 previews the "This week" highlight
 const qd=new URLSearchParams(location.search).get("today");

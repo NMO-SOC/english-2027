@@ -400,6 +400,7 @@ Each plan has one line near its data: `const PLAN={...};`. `build.py` keeps it f
 | `notes` | `[[2,11,"Step-Up"]]` | Adds a small label under a week's date. |
 | `noUnit` | `[[2,7],[2,8]]` | Keeps a week's lessons but leaves it out of any unit (e.g. exam revision weeks). |
 | `lessonCount` | `[[1,2,2]]` | Shows only the first *n* lessons in that week. |
+| `adlib` | `[[1,2]]` | Gives a week the short-week layout: Lessons I to III plus an Ad libitum catch-up lesson (as in the Labour Day weeks). Used when a day is lost to an event. |
 | `devBanner` | `[[2,3,"Developmental task: ..."]]` | Shows a teal banner above a week's topic. |
 | `assessWord` | `"SAC"` | Says SAC instead of CAT in labels, tooltips and Word documents. Used for Year 12. |
 | `updated` | (set by `build.py`) | The date shown as "Last updated" on the plan. |

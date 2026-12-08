@@ -145,11 +145,11 @@ async function loadPlan(c){
   (plan.greyWeeks||[]).forEach(([n,w,l])=>{const t=terms.find(x=>x.n===n);t.grey[w]=l;t.noLessons=(t.noLessons||[]).concat([w]);t.exam=(t.exam||[]).filter(x=>x!==w);});
   const dm=txt.match(/^const DEFAULTS=(\{.*\});$/m), sm=txt.match(/^const SAVED=(\{.*\});$/m);
   const store=Object.assign({},dm?JSON.parse(dm[1]):{},sm?JSON.parse(sm[1]):{});
-  return Object.assign({},c,{terms,store});
+  return Object.assign({},c,{terms,store,grey:plan.greyWeeks||[]});
 }
 // One cell: the week's topic, shown as a CAT, an exam, a grey week, or plain topic
 function cellFor(p,t,w){
-  const k=`${t.n}--${w}`, topic=(p.store[k]||"").trim(), g=(t.grey||{})[w]||"";
+  const k=`${t.n}--${w}`, topic=(p.store[k]||"").trim(), pg=(p.grey||[]).find(([n,x,l])=>n===t.n&&x===w&&String(l).trim()), g=pg?pg[2]:(t.grey||{})[w]||""; // a labelled grey week in this plan (e.g. Work Experience) shows its label
   if(g&&!topic) return {cls:"grey",html:esc(g)};
   if(/^Developmental task/.test(topic)) return {cls:"dev",html:esc(topic).replace(/^Developmental task/,"Developmental Task")};
   if(CAT.test(topic)){

@@ -508,7 +508,7 @@ grid.addEventListener("click",async e=>{
       `<td class="aic">${/^EXAM/.test(v)?"":`<button type="button" class="cp cpu" data-k="${k}" title="Copy one AI prompt that writes every lesson plan in this unit, using each lesson's learning intention, success criteria and Do Now exactly, and knowing the assessment and year level">Copy AI prompt</button>`}</td></tr>`;
   });
   if(!rows.length)return;
-  jump.insertAdjacentHTML("afterend",`<details class="overview" id="overview"><summary><h2>Assessments at a glance</h2><span class="count">${rows.length}</span><span class="more"></span></summary>`+
+  jump.insertAdjacentHTML("afterend",`<details class="overview" id="overview"><summary><h2>Units of Work and Assessments at a Glance</h2><span class="count">${rows.length}</span><span class="more"></span></summary>`+
     `<table><caption class="sr">All assessments in this plan</caption>`+
     `<thead><tr><th scope="col">When</th><th scope="col">Assessment</th><th scope="col">Curriculum codes</th><th scope="col">All lessons in the unit</th></tr></thead><tbody>${rows.join("")}</tbody></table></details>`);
   const ov=document.getElementById("overview");

@@ -136,7 +136,7 @@ This bar stays at the top of the screen as you scroll:
 - **This week** (navy) appears only during term and jumps to the current week.
 - **Search box** (right): see [Search](#search).
 
-### Assessments at a glance
+### Units of Work and Assessments at a Glance
 
 A collapsible panel listing every CAT and exam in the plan. It is collapsed by default. Click the title, or Tab to it and press Enter, to open it.
 
@@ -191,7 +191,7 @@ EXAM: Creating Texts and English Conventions
 - It shows as a navy badge.
 - On the live site the text before the first `:` is shown small (the code) and the text after it larger (the title).
 - Clicking the badge opens its **assessment details**.
-- It appears in **Assessments at a glance**.
+- It appears in **Units of Work and Assessments at a Glance**.
 
 ### Search
 
@@ -273,8 +273,8 @@ Plans are laid out for **A3 landscape**: each term starts on a new page, and col
 
 | Button | What prints | Year 10 length |
 |---|---|---|
-| **Print full plan** | Everything: Assessments at a glance, weekly topics, CATs with their details, curriculum codes, and every lesson with its Learning Intention, Success Criteria and Do Now. | about 9 pages |
-| **Print CATs and topics** | A short overview: Assessments at a glance, weekly topics, and CATs with their details. Lessons and weekly curriculum codes are left out. | about 4 pages |
+| **Print full plan** | Everything: Units of Work and Assessments at a Glance, weekly topics, CATs with their details, curriculum codes, and every lesson with its Learning Intention, Success Criteria and Do Now. | about 9 pages |
+| **Print CATs and topics** | A short overview: Units of Work and Assessments at a Glance, weekly topics, and CATs with their details. Lessons and weekly curriculum codes are left out. | about 4 pages |
 
 - **To make a PDF**, press either button and choose **Save as PDF** as the printer.
 - In the print window, check the paper is **A3** and the layout is **Landscape**. Turn off "Headers and footers" for a cleaner page.
@@ -506,7 +506,7 @@ Every week and term has its own address. Add it to the end of the plan's URL:
 |---|---|
 | `10ADVEN1.html#term3` | Term 3 |
 | `10ADVEN1.html#w2-5` | Term 2, Week 5 |
-| `10ADVEN1.html#overview` | Assessments at a glance |
+| `10ADVEN1.html#overview` | Units of Work and Assessments at a Glance |
 
 `?today=YYYY-MM-DD` previews the "This week" highlight for any date, e.g. `10ADVEN1.html?today=2027-08-04`. This works on the homepage too.
 

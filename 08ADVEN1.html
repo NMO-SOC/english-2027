@@ -301,7 +301,7 @@ TERMS.forEach(t=>{
          `<div class="fl">Learning Intention</div><div class="fld" contenteditable="true" data-k="${k}-li" data-ph="What students will learn (student-friendly)"></div>`+
          `<div class="fl">Success Criteria</div><div class="fld" contenteditable="true" data-k="${k}-sc" data-ph="Observable, specific steps to show learning"></div>`+
          `<div class="fl">Do Now</div><div class="fld" contenteditable="true" data-k="${k}-dn" data-ph="Starter task at the start of the lesson"></div>`+
-         `<div class="cpall"><button type="button" class="cp" title="Copy this lesson's learning intention, success criteria and Do Now">Copy Learning Clarity</button> <button type="button" class="cp cpai" title="Copy an AI prompt that writes this lesson plan, with the unit, the lessons before and after it, and the assessment">Copy AI prompt</button> <button type="button" class="cp cpfull" disabled title="Coming soon: copies the full lesson plan in the school's Compass table format (Learning Clarity, Explain, Activities, Reflect, Next steps)">Copy full lesson plan</button></div>`+
+         `<div class="cpall"><button type="button" class="cp" title="Copy this lesson's learning intention, success criteria and Do Now">Copy Learning Clarity</button> <button type="button" class="cp cpai" title="Copy an AI prompt that writes this lesson plan, with the unit, the lessons before and after it, and the assessment">Copy AI prompt</button> <button type="button" class="cp cpfull" disabled title="Coming soon: the full lesson plan in the school's table format, once this unit's lesson plans have been added">Copy full lesson plan</button></div>`+
          `</div></div>`;
     });
     h+="</td>";
@@ -488,8 +488,39 @@ function unitPrompt(u){
   parts.push("","TASK","Write a full lesson plan for every lesson above, one after the other, each in the L.E.A.R.N structure. Use the Learning Intention, Success Criteria and Do Now of each lesson exactly as written; do not reword, merge, add or drop any of them. Make every explanation, example and activity specific to this unit of work and pitched at the year level above. Make the lessons build on each other in order, so that nothing is taught before students are ready for it, nothing is repeated, and by the last lesson students are prepared for the "+ASSESS+". Name the lesson number and title at the top of each plan.");
   return parts.join("\n");
 }
+// Full lesson plan: the school's L.E.A.R.N table (Learning Clarity, Explain, Activities, Reflect, Next steps) from the unit's Lesson Plans Word file.
+// lessonplans/<code>.js is written by sync_lessonplans.py; classes without a file keep the faded button.
+const LESSON_PLAN_CODES=["09EN"];
+(()=>{
+  const code=document.title.split(" ")[0];
+  if(!LESSON_PLAN_CODES.includes(code))return;
+  const s=document.createElement("script");s.src="lessonplans/"+code+".js";
+  s.onload=()=>document.querySelectorAll(".les").forEach(les=>{
+    const b=les.querySelector(".cpfull");
+    if(b&&window.LESSON_PLANS[lessonKey(les)]){b.disabled=false;b.title="Copy the full lesson plan as the school's table (Learning Clarity, Explain, Activities, Reflect, Next steps)";}
+  });
+  document.head.append(s);
+})();
+const lessonKey=les=>les.querySelector(".fld").dataset.k.split("-").slice(0,3).join("-");
+async function copyFullPlan(b,les){
+  const lp=window.LESSON_PLANS[lessonKey(les)];
+  const runs=r=>r.map(([bold,t])=>bold?`<b>${esc(t)}</b>`:esc(t)).join("");
+  const cell=ps=>{let h="",open=false;
+    ps.forEach(p=>{if(p.b&&!open){h+="<ul>";open=true;}if(!p.b&&open){h+="</ul>";open=false;}
+      h+=p.b?`<li>${runs(p.r)}</li>`:`<p style="margin:0 0 6px">${p.n?esc(p.n)+" ":""}${runs(p.r)}</p>`;});
+    return h+(open?"</ul>":"");};
+  const plain=ps=>ps.map(p=>(p.b?"•\t":p.n?p.n+"\t":"")+p.r.map(x=>x[1]).join("")).join("\n");
+  const html=`<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">`+
+    lp.rows.map(r=>`<tr><td style="vertical-align:top"><b>${esc(r.k)}</b></td><td style="vertical-align:top">${esc(r.label)}</td><td>${cell(r.p)}</td></tr>`).join("")+`</table>`;
+  const text=lp.rows.map(r=>r.k+"\t"+r.label+"\t"+plain(r.p)).join("\n");
+  try{ // a table when pasted into Compass or Word, with plain text as the fallback
+    await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);
+    flash(b,"Copied");
+  }catch(err){copyText(b,text);}
+}
 grid.addEventListener("click",async e=>{
   const b=e.target.closest(".cp");if(!b||b.classList.contains("cpu"))return;
+  if(b.classList.contains("cpfull"))return copyFullPlan(b,b.closest(".les"));
   if(b.classList.contains("cpai"))return copyText(b,aiPrompt(b.closest(".les")));
   const les=b.closest(".les"), field=s=>les.querySelector(`.fld[data-k$="-${s}"]`).innerText.trim();
   // success criteria become a bulleted list, one per line

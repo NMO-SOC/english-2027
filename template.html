@@ -244,6 +244,7 @@ document.documentElement.style.setProperty("--wnl",JSON.stringify("Notes / "+ASS
 (PLAN.normalWeeks||[]).forEach(([n,w])=>{const t=TERMS.find(x=>x.n===n);delete t.grey[w];t.noLessons=(t.noLessons||[]).filter(x=>x!==w);t.exam=(t.exam||[]).filter(x=>x!==w);});
 (PLAN.notes||[]).forEach(([n,w,l])=>{const t=TERMS.find(x=>x.n===n);t.notes=t.notes||{};t.notes[w]=l;}); // e.g. [[2,11,"Step-Up"]] labels a week
 (PLAN.greyWeeks||[]).forEach(([n,w,l])=>{const t=TERMS.find(x=>x.n===n);t.grey[w]=l;t.noLessons=(t.noLessons||[]).concat([w]);t.exam=(t.exam||[]).filter(x=>x!==w);}); // e.g. [[1,1,"Induction"]] greys out a week with no lessons
+(PLAN.greyLessons||[]).forEach(([n,w])=>{const t=TERMS.find(x=>x.n===n);t.noLessons=(t.noLessons||[]).filter(x=>x!==w);}); // [[1,3]] keeps the lessons of a grey week (e.g. a PAT test in Induction)
 const DEFAULTS={};
 const SAVED={};
 let store=Object.assign({},DEFAULTS,SAVED);

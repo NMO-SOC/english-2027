@@ -397,6 +397,7 @@ Each plan has one line near its data: `const PLAN={...};`. `build.py` keeps it f
 |---|---|---|
 | `normalWeeks` | `[[2,9]]` | Makes a grey or exam week a normal teaching week. |
 | `greyWeeks` | `[[1,1,"Induction"]]` | Greys out a week with no lessons and labels it. Use `"\u00a0"` for no label. Clears any exam status. |
+| `greyLessons` | `[[1,3]]` | Keeps the lessons of a grey week, so the week is greyed and labelled but still teaches (e.g. a PAT test in Induction). |
 | `notes` | `[[2,11,"Step-Up"]]` | Adds a small label under a week's date. |
 | `noUnit` | `[[2,7],[2,8]]` | Keeps a week's lessons but leaves it out of any unit (e.g. exam revision weeks). |
 | `lessonCount` | `[[1,2,2]]` | Shows only the first *n* lessons in that week. |

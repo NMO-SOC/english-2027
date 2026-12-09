@@ -1,7 +1,7 @@
 # Reads the unit lesson-plan Word files from the shared drive (one L.E.A.R.N table per lesson) and writes
 # lessonplans/<code>.js, which the plan loads so a lesson's "Copy full lesson plan" button works.
 # Run: python sync_lessonplans.py   (then python build.py <plans>, commit and push)
-import os,re,json,zipfile
+import os,re,json,zipfile,base64
 from xml.etree import ElementTree as ET
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
@@ -48,7 +48,8 @@ if __name__=="__main__":
     for code,files in FILES.items():
         d={}
         for f in files: d.update(parse(os.path.join(ROOT,*f.split("/"))))
-        open(f"lessonplans/{code}.js","w",encoding="utf-8").write("window.LESSON_PLANS="+json.dumps(d,ensure_ascii=False,separators=(",",":"))+";\n")
+        logo=base64.b64encode(zipfile.ZipFile(os.path.join(ROOT,*files[0].split("/"))).read("word/media/image1.png")).decode()   # the school logo from the table's header row
+        open(f"lessonplans/{code}.js","w",encoding="utf-8").write('window.LESSON_LOGO="data:image/png;base64,'+logo+'";\nwindow.LESSON_PLANS='+json.dumps(d,ensure_ascii=False,separators=(",",":"))+";\n")
         print(code,len(d),"lessons",sorted(d,key=lambda k:[int(x) for x in k.split("-")])[:3],"...")
     # tell the template which classes have lesson-plan files
     t=open("template.html",encoding="utf-8",newline="").read()

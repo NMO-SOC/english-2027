@@ -48,7 +48,9 @@ if __name__=="__main__":
     for code,files in FILES.items():
         d={}
         for f in files: d.update(parse(os.path.join(ROOT,*f.split("/"))))
-        logo=base64.b64encode(zipfile.ZipFile(os.path.join(ROOT,*files[0].split("/"))).read("word/media/image1.png")).decode()   # the school logo from the table's header row
+        from PIL import Image; import io
+        im=Image.open(io.BytesIO(zipfile.ZipFile(os.path.join(ROOT,*files[0].split("/"))).read("word/media/image1.png"))); im=im.resize((300,round(im.height*300/im.width)),Image.LANCZOS)   # small, so a paste that ignores the display size is still modest
+        buf=io.BytesIO(); im.save(buf,"PNG",optimize=True); logo=base64.b64encode(buf.getvalue()).decode()   # the school logo from the table's header row
         open(f"lessonplans/{code}.js","w",encoding="utf-8").write('window.LESSON_LOGO="data:image/png;base64,'+logo+'";\nwindow.LESSON_PLANS='+json.dumps(d,ensure_ascii=False,separators=(",",":"))+";\n")
         print(code,len(d),"lessons",sorted(d,key=lambda k:[int(x) for x in k.split("-")])[:3],"...")
     # tell the template which classes have lesson-plan files

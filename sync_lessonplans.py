@@ -6,7 +6,8 @@ from xml.etree import ElementTree as ET
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
 # class code -> Word lesson-plan files (the lessons are placed by the "Term N, Week N, Lesson I" line under each lesson heading)
-FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09EN - Presenting Argument - Lesson Plans.docx"]}
+FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09EN - Presenting Argument - Lesson Plans.docx",
+              "Year 9/English/Semester 2/2. Animal Farm/Lesson Plans/09EN - Animal Farm Analytical Essay - Lesson Plans.docx"]}
 ROMAN={"I":1,"II":2,"III":3,"IV":4,"Ad libitum":4}   # the fourth slot of a short week is labelled Ad libitum
 def runs(p):
     out=[]
@@ -43,11 +44,38 @@ def parse(path):
             out[f"{sub.group(1)}-{sub.group(2)}-{slot}"]={"n":int(n),"title":title,"rows":rows}
             cur=sub=None
     return out
+# Second style (Animal Farm): one table per lesson with a Do Now row first, then L, E, A (Application), R and N rows, and no Term/Week
+# labels. Lessons are placed on the plan in order, from AF_SLOTS.
+AF_SLOTS=[(t,w,i) for t,w in [(3,6),(3,7),(3,8),(3,9),(3,10),(4,1),(4,2)] for i in range(1,5)]+[(4,3,1),(4,3,2)]
+# lessons whose plan no longer matches the site (Weeks 1 and 2 of Year 9 were merged into Week 2 once Week 1 was dropped)
+SKIP={"09EN":{f"1-{w}-{i}" for w in (1,2) for i in range(1,5)}}
+RELABEL={"Application":"Activities","Next Steps":"Next steps"}
+def parse_v2(path,slots=AF_SLOTS):
+    body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
+    text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
+    out={};cur=None;n=0
+    for k in body:
+        if k.tag==W+"p" and re.match(r"Lesson \d+: ",text(k)): cur=text(k)
+        elif k.tag==W+"tbl" and cur:
+            trs=k.findall(W+"tr"); cells=[tr.findall(W+"tc") for tr in trs]
+            dn=text(cells[0][1]).strip(); lt=cells[1][1].findall(W+"p")
+            li=re.sub(r"^Learning intention:\s*","",text(lt[0]),flags=re.I).strip()
+            sc=[x.strip() for x in re.split(r"(?<=\.)\s+(?=I can)",re.sub(r"^Success criteria:\s*","",text(lt[1]),flags=re.I))]
+            L=[{"r":[[True,"Learning Intention"]]},{"r":[[False,li]]},{"r":[[True,"Success Criteria"]]}]+[{"b":1,"r":[[False,x]]} for x in sc]+[{"r":[[True,"Do Now (retrieval practice)"]]},{"r":[[False,dn]]}]
+            rows=[{"k":"L","label":"Learning Clarity","p":L}]
+            for tc in cells[2:]:
+                lab=text(tc[0]).strip(); rows.append({"k":lab[0],"label":RELABEL.get(lab[2:],lab[2:]),"p":[para(p) for p in tc[1].findall(W+"p") if text(p).strip()]})
+            num,title=re.match(r"Lesson (\d+): (.*)",cur).groups(); t,w,i=slots[n]; n+=1
+            out[f"{t}-{w}-{i}"]={"n":int(num),"title":title,"li":li,"sc":sc,"dn":dn,"rows":rows}; cur=None
+    return out
+def parse_any(path):
+    return parse_v2(path) if "Animal Farm" in path else parse(path)
 if __name__=="__main__":
     os.makedirs("lessonplans",exist_ok=True)
     for code,files in FILES.items():
         d={}
-        for f in files: d.update(parse(os.path.join(ROOT,*f.split("/"))))
+        for f in files: d.update(parse_any(os.path.join(ROOT,*f.split("/"))))
+        for k in SKIP.get(code,()): d.pop(k,None)
         from PIL import Image; import io
         im=Image.open(io.BytesIO(zipfile.ZipFile(os.path.join(ROOT,*files[0].split("/"))).read("word/media/image1.png"))); im=im.resize((300,round(im.height*300/im.width)),Image.LANCZOS)   # small, so a paste that ignores the display size is still modest
         buf=io.BytesIO(); im.save(buf,"PNG",optimize=True); logo=base64.b64encode(buf.getvalue()).decode()   # the school logo from the table's header row

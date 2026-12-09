@@ -7,7 +7,8 @@ W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
 # class code -> Word lesson-plan files (the lessons are placed by the "Term N, Week N, Lesson I" line under each lesson heading)
 FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09EN - Presenting Argument - Lesson Plans.docx",
-              "Year 9/English/Semester 2/2. Animal Farm/Lesson Plans/09EN - Animal Farm Analytical Essay - Lesson Plans.docx"]}
+              "Year 9/English/Semester 2/2. Animal Farm/Lesson Plans/09EN - Animal Farm Analytical Essay - Lesson Plans.docx",
+              "Year 9/English/Semester 2/1. Creative Writing (Memoir)/Lesson Plans/09EN - Creative Writing (Memoir) - Lesson Plans.docx"]}
 ROMAN={"I":1,"II":2,"III":3,"IV":4,"Ad libitum":4}   # the fourth slot of a short week is labelled Ad libitum
 def runs(p):
     out=[]
@@ -69,7 +70,31 @@ def parse_v2(path,slots=AF_SLOTS):
             out[f"{t}-{w}-{i}"]={"n":int(num),"title":title,"li":li,"sc":sc,"dn":dn,"rows":rows}; cur=None
     return out
 def parse_any(path):
-    return parse_v2(path) if "Animal Farm" in path else parse(path)
+    return parse_v2(path) if "Animal Farm" in path else parse_v3(path) if "Memoir" in path else parse(path)
+def parse_v3(path):
+    # Third style (Memoir): one table per lesson; row 0 holds the title and a "Term N, Week N, Lesson X" line, then L, E, A, R and N rows
+    body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
+    text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
+    out={}
+    for k in body:
+        if k.tag!=W+"tbl": continue
+        trs=k.findall(W+"tr"); head=[text(p) for p in trs[0].iter(W+"p")]
+        m=re.search(r"Term (\d+), Week (\d+), (Lesson (?:I{1,3}|IV)|Ad libitum)\b"," ".join(head)); n=re.match(r"Lesson (\d+) \W+ (.*)",head[0])
+        if not m or not n: continue
+        rows=[]
+        for tr in trs[1:]:
+            tc=tr.findall(W+"tc")
+            if len(tc)<3: continue
+            ps=[]
+            for p in tc[2].findall(W+"p"):
+                if not text(p).strip(): continue
+                d=para(p); ppr=p.find(W+"pPr"); st=ppr.find(W+"pStyle") if ppr is not None else None
+                if st is not None and st.get(W+"val")=="ListBullet": d={"b":1,"r":d["r"]}
+                d["r"]=[[b,t.strip() if i in (0,len(d["r"])-1) else t] for i,(b,t) in enumerate(d["r"])]
+                ps.append(d)
+            rows.append({"k":text(tc[0]),"label":RELABEL.get(text(tc[1]),text(tc[1])),"p":ps})
+        out[f"{m.group(1)}-{m.group(2)}-{ROMAN[m.group(3).replace('Lesson ','')]}"]={"n":int(n.group(1)),"title":n.group(2),"rows":rows}
+    return out
 if __name__=="__main__":
     os.makedirs("lessonplans",exist_ok=True)
     for code,files in FILES.items():

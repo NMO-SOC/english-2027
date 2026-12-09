@@ -8,7 +8,8 @@ ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Fa
 # class code -> Word lesson-plan files (the lessons are placed by the "Term N, Week N, Lesson I" line under each lesson heading)
 FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09EN - Presenting Argument - Lesson Plans.docx",
               "Year 9/English/Semester 2/2. Animal Farm/Lesson Plans/09EN - Animal Farm Analytical Essay - Lesson Plans.docx",
-              "Year 9/English/Semester 2/1. Creative Writing (Memoir)/Lesson Plans/09EN - Creative Writing (Memoir) - Lesson Plans.docx"]}
+              "Year 9/English/Semester 2/1. Creative Writing (Memoir)/Lesson Plans/09EN - Creative Writing (Memoir) - Lesson Plans.docx"],
+       "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx"]}
 ROMAN={"I":1,"II":2,"III":3,"IV":4,"Ad libitum":4}   # the fourth slot of a short week is labelled Ad libitum
 def runs(p):
     out=[]
@@ -69,8 +70,55 @@ def parse_v2(path,slots=AF_SLOTS):
             num,title=re.match(r"Lesson (\d+): (.*)",cur).groups(); t,w,i=slots[n]; n+=1
             out[f"{t}-{w}-{i}"]={"n":int(num),"title":title,"li":li,"sc":sc,"dn":dn,"rows":rows}; cur=None
     return out
+def parse_v4(path):
+    # Fourth style (His Name was Walter): paragraphs, not tables. A "TERM n / WEEK n / LESSON n" line starts each lesson, Heading2 lines
+    # "L -", "E -", "A -", "R -", "N -" start its rows, and "TEACHING RESOURCE" sections after a lesson are added to its Activities row.
+    body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
+    text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
+    sty=lambda p:(lambda s:s.get(W+"val") if s is not None else "")((p.find(W+"pPr").find(W+"pStyle") if p.find(W+"pPr") is not None else None))
+    out={};cur=None;res=None;sec=None
+    for p in body:
+        if p.tag!=W+"p": continue
+        t=text(p).strip(); s=sty(p)
+        m=re.match(r"TERM (\d+)\s*/\s*WEEK (\d+)\s*/\s*LESSON (\d)(\s*•\s*TEACHING RESOURCE)?",t)
+        if s=="Meta" and m:
+            key=f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+            if m.group(4): res=key; cur=None; sec=2; out[key]["rows"][2]["p"].append({"r":[[True,"Teaching resource"]]}); continue
+            cur=out[key]={"n":0,"title":"","rows":[{"k":k,"label":l,"p":[]} for k,l in zip("LEARN",["Learning Clarity","Explain","Activities","Reflect","Next steps"])]}; res=None; sec=None; continue
+        if cur is None and res is None: continue
+        if not t: continue
+        tgt=cur or out[res]
+        if s=="Heading1": 
+            if cur is not None and not cur["title"]: cur["title"]=t
+            else: tgt["rows"][2]["p"].append({"r":[[True,t]]})
+            continue
+        if s=="Meta" or t.startswith("Curriculum codes:"): continue
+        if s=="Heading2":
+            sec="LEARN".index(t[0]) if cur is not None else 2
+            continue
+        if sec is None: continue
+        rows=tgt["rows"]
+        if cur is not None and sec==0: rows[0]["p"].append({"x":t,"r":runs(p)}); continue
+        d=para(p)
+        if s=="ClassroomStep":
+            mm=re.match(r"(\d+)\.\s*",t)
+            if mm: r=runs(p); r[0][1]=re.sub(r"^\s*\d+\.\s*","",r[0][1]); d={"n":mm.group(1)+".","r":r}
+        elif s=="Heading3": d={"r":[[True,t]]}
+        rows[sec]["p"].append(d)
+    for key,l in out.items():
+        P=l["rows"][0]["p"]; li=[];sc=[];dn=[];mode=None
+        for q in P:
+            x=q["x"]
+            if x.lower().startswith("learning intention:"): mode="li"; li.append(x.split(":",1)[1].strip()); continue
+            if x.lower().startswith("success criteria"): mode="sc"; continue
+            if x.lower().startswith("do now:"): mode="dn"; dn.append(re.sub(r"^\s*Do Now:\s*","","".join(b[1] for b in q["r"]))); continue
+            (sc if mode=="sc" else dn if mode=="dn" else li).append(x)
+        H=lambda t:{"r":[[True,t]]}
+        l["rows"][0]["p"]=[H("Learning Intention")]+[{"r":[[False,x]]} for x in li]+[H("Success Criteria")]+[{"b":1,"r":[[False,x]]} for x in sc]+[H("Do Now (retrieval practice)")]+[{"r":[[False,x]]} for x in dn]
+        l["n"]=int(re.sub(r"\D","",key.split("-")[2]) or 0)
+    return out
 def parse_any(path):
-    return parse_v2(path) if "Animal Farm" in path else parse_v3(path) if "Memoir" in path else parse(path)
+    return parse_v4(path) if "Walter" in path else parse_v2(path) if "Animal Farm" in path else parse_v3(path) if "Memoir" in path else parse(path)
 def parse_v3(path):
     # Third style (Memoir): one table per lesson; row 0 holds the title and a "Term N, Week N, Lesson X" line, then L, E, A, R and N rows
     body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
@@ -102,7 +150,7 @@ if __name__=="__main__":
         for f in files: d.update(parse_any(os.path.join(ROOT,*f.split("/"))))
         for k in SKIP.get(code,()): d.pop(k,None)
         from PIL import Image; import io
-        im=Image.open(io.BytesIO(zipfile.ZipFile(os.path.join(ROOT,*files[0].split("/"))).read("word/media/image1.png"))); im=im.resize((300,round(im.height*300/im.width)),Image.LANCZOS)   # small, so a paste that ignores the display size is still modest
+        im=Image.open(io.BytesIO(zipfile.ZipFile(os.path.join(ROOT,*FILES["09EN"][0].split("/"))).read("word/media/image1.png"))); im=im.resize((300,round(im.height*300/im.width)),Image.LANCZOS)   # small, so a paste that ignores the display size is still modest
         buf=io.BytesIO(); im.save(buf,"PNG",optimize=True); logo=base64.b64encode(buf.getvalue()).decode()   # the school logo from the table's header row
         open(f"lessonplans/{code}.js","w",encoding="utf-8").write('window.LESSON_LOGO="data:image/png;base64,'+logo+'";\nwindow.LESSON_PLANS='+json.dumps(d,ensure_ascii=False,separators=(",",":"))+";\n")
         print(code,len(d),"lessons",sorted(d,key=lambda k:[int(x) for x in k.split("-")])[:3],"...")

@@ -83,5 +83,5 @@ if __name__=="__main__":
         print(code,len(d),"lessons",sorted(d,key=lambda k:[int(x) for x in k.split("-")])[:3],"...")
     # tell the template which classes have lesson-plan files
     t=open("template.html",encoding="utf-8",newline="").read()
-    t=re.sub(r"const LESSON_PLAN_CODES=\[[^\]]*\];","const LESSON_PLAN_CODES="+json.dumps(list(FILES))+";",t,count=1)
+    t=re.sub(r"const LESSON_PLAN_CODES=\[[^\]]*\];","const LESSON_PLAN_CODES="+json.dumps(["08EN"]+list(FILES))  # 08EN comes from build_08en_plans.py+";",t,count=1)
     open("template.html","w",encoding="utf-8",newline="").write(t)

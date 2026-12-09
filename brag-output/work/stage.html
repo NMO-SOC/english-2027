@@ -1,0 +1,87 @@
+<!DOCTYPE html><meta charset="utf-8"><title>stage</title>
+<style>
+:root{--navy:#1d2b4f;--t1:#2a5f9e;--t2:#2e7d32;--t3:#a8532a;--t4:#7e3f84;--serif:"Source Serif 4",Georgia,serif;--sans:"Atkinson Hyperlegible",Arial,sans-serif}
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy)}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+iframe{width:1920px;height:1080px;border:0;background:#f7f7f5;display:block}
+#hook,#end{background:var(--navy);color:#fff;font-family:var(--serif);font-weight:700}
+.l{position:absolute;left:0;right:0;text-align:center;opacity:0}
+#hook .l{font-size:112px}
+#end .l{font-size:96px}
+#end .u{font-family:var(--sans);font-weight:400;font-size:52px;letter-spacing:.5px}
+#strip{position:absolute;left:0;bottom:0;height:22px;width:1920px;display:flex}
+#strip i{flex:1;transform-origin:0 0;transform:scaleX(0)}
+#cap{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:var(--navy);color:#fff;font-family:var(--serif);font-weight:600;font-size:46px;padding:20px 44px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.28);white-space:nowrap;opacity:0;display:none}
+#dip{position:absolute;inset:0;background:var(--navy);opacity:0;pointer-events:none}
+</style>
+<div id="hook" class="scene">
+ <div class="l" style="top:340px">Every English class.</div>
+ <div class="l" style="top:490px">Every week of 2027.</div>
+ <div id="strip"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i></div>
+</div>
+<div id="s2" class="scene"><div class="cam" id="c2"><iframe id="f2" src="/index.html?today=2027-05-12"></iframe></div></div>
+<div id="s3" class="scene"><div class="cam" id="c3"><iframe id="f3" src="/10ADVEN1.html?today=2027-05-12"></iframe></div></div>
+<div id="s4" class="scene"><div class="cam" id="c4"><iframe id="f4" src="/english.html?today=2027-05-12"></iframe></div></div>
+<div id="end" class="scene">
+ <div class="l" style="top:260px">One HTML file per plan.</div>
+ <div class="l" style="top:410px">No server. No database.</div>
+ <div class="l u" style="top:640px">nmo-soc.github.io/english-2027</div>
+</div>
+<div id="cap"></div>
+<div id="dip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const out=x=>1-Math.pow(1-clamp(x),3);
+const CUTS=[3,7,12,16.5];
+function cam(el,s,fx,fy){el.style.transform=`translate(${960-fx*s}px,${540-fy*s}px) scale(${s})`}
+function line(el,t,t0){const k=out((t-t0)/.5);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*28}px)`}
+let ready=false;
+async function init(){
+ 
+ await document.fonts.ready;
+ for(const f of document.querySelectorAll('iframe'))await f.contentWindow.document.fonts.ready;
+ // freeze each page: plan lessons all closed
+ const p=$('f3').contentDocument;p.querySelectorAll('.les.open').forEach(x=>x.classList.remove('open'));
+ ready=true}
+window.init=init;
+function capShow(txt,t,t0,t1){const c=$('cap');if(t>=t0&&t<t1){c.style.display='block';c.textContent=txt;c.style.opacity=clamp((t-t0)/.35)*clamp((t1-t)/.2)}else if(c.dataset.on!==txt&&false){}}
+window.render=function(t){
+ const sc=[['hook',0,3],['s2',3,7],['s3',7,12],['s4',12,16.5],['end',16.5,99]];
+ for(const [id,a,b] of sc)$(id).style.display=(t>=a&&t<b)?'block':'none';
+ // hook
+ const L=document.querySelectorAll('#hook .l');line(L[0],t,.25);line(L[1],t,1.5);
+ document.querySelectorAll('#strip i').forEach((e,i)=>e.style.transform=`scaleX(${out((t-.5-i*.35)/.7)})`);
+ // s2 homepage
+ const d2=$('f2').contentDocument;
+ const cards=[...d2.querySelectorAll('a.plan')];
+ cards.forEach((c,i)=>{const k=out((t-3.5-i*.13)/.4);c.style.opacity=k;c.style.transform=`translateY(${(1-k)*30}px)`});
+ $('f2').contentWindow.scrollTo(0,0);
+ cam($('c2'),1+.04*ease((t-3)/4),960,540+ -30*ease((t-3)/4)+30);
+ // s3 plan
+ const w3=$('f3').contentWindow,d3=$('f3').contentDocument;
+ const nouns=[...d3.querySelectorAll('.les')].find(x=>/Nouns, pronouns/.test(x.textContent));
+ if(nouns){const want=t>=9.5,has=nouns.classList.contains('open');if(want!==has)nouns.querySelector('.lh').click();}
+ w3.scrollTo(0,0);
+ const z=ease((t-7.2)/1.4);
+ const pan=ease((t-10.6)/1.4);
+ cam($('c3'),1+.75*z,960+z*0+pan*20,540+z*120+pan*30);
+ // s4 overview
+ const w4=$('f4').contentWindow;
+ w4.scrollTo(0,420*ease((t-12.3)/4));
+ cam($('c4'),1,960,540);
+ // captions
+ const c=$('cap');c.style.display='none';
+ if(t>=4.5&&t<7)capShow('Years 7 to 12. One homepage.',t,4.5,7);
+ if(t>=8.5&&t<12)capShow('Every lesson: intention, criteria, Do Now.',t,8.5,12);
+ if(t>=13&&t<16.5)capShow('Every class, term by week, on one page.',t,13,16.5);
+ // end
+ const E=document.querySelectorAll('#end .l');line(E[0],t,16.9);line(E[1],t,17.8);line(E[2],t,19);
+ // dip
+ let dp=0;for(const c of CUTS){if(t>c-.2&&t<=c)dp=Math.max(dp,(t-(c-.2))/.2);else if(t>c&&t<c+.3)dp=Math.max(dp,1-(t-c)/.3)}
+ $('dip').style.opacity=dp;
+}
+</script>

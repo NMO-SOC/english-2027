@@ -1,0 +1,155 @@
+<!DOCTYPE html><meta charset="utf-8"><title>stage</title>
+<style>
+:root{--navy:#1d2b4f;--t1:#2a5f9e;--t2:#2e7d32;--t3:#a8532a;--t4:#7e3f84;--gold:#f2b705;--serif:"Source Serif 4",Georgia,serif;--sans:"Atkinson Hyperlegible",Arial,sans-serif}
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy)}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+iframe{width:1920px;height:1080px;border:0;background:#f7f7f5;display:block}
+#hook,#end{background:var(--navy);color:#fff;font-family:var(--serif);font-weight:700}
+.l{position:absolute;left:0;right:0;text-align:center;opacity:0}
+#hook .l{font-size:112px}
+#end .l{font-size:96px}
+#end .u{font-family:var(--sans);font-weight:400;font-size:52px;letter-spacing:.5px}
+#strip{position:absolute;left:0;bottom:0;height:22px;width:1920px;display:flex}
+#strip i{flex:1;transform-origin:0 0;transform:scaleX(0)}
+#cap{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:var(--navy);color:#fff;font-family:var(--serif);font-weight:600;font-size:46px;padding:20px 44px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.28);white-space:nowrap;opacity:0;display:none}
+#dip{position:absolute;inset:0;background:var(--navy);opacity:0;pointer-events:none}
+#cur{position:absolute;left:0;top:0;width:44px;height:44px;display:none;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#rip{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:5px solid var(--gold);display:none;pointer-events:none}
+#sheet{position:absolute;right:60px;top:160px;width:900px;height:830px;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);display:none;overflow:hidden;font-family:var(--sans)}
+#sheet .hd{background:var(--navy);color:#fff;font-family:var(--serif);font-weight:700;font-size:34px;padding:22px 32px}
+#sheet .chips{display:flex;gap:8px;flex-wrap:wrap;padding:16px 32px 6px}
+#sheet .chips b{font-weight:400;font-size:17px;background:#e3e8f4;color:var(--navy);padding:5px 11px;border-radius:20px}
+#sheet .body{position:absolute;left:32px;right:32px;top:150px;bottom:0;overflow:hidden}
+#sheet .txt{padding-top:6px;font-size:25px;line-height:1.42;color:#1b1f2a;white-space:pre-wrap}
+#sheet .txt h{display:block;font-family:var(--serif);font-weight:700;color:var(--navy);margin-top:16px;border-bottom:3px solid var(--gold);padding-bottom:2px}
+#sheet .fade{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#fff)}
+#chip{position:absolute;right:70px;bottom:130px;width:780px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:none;font-family:var(--sans);padding:26px 30px;align-items:center;gap:24px}
+#chip .w{width:84px;height:84px;border-radius:14px;background:#185abd;color:#fff;font:700 54px var(--serif);display:flex;align-items:center;justify-content:center;flex:none}
+#chip .n{font-size:28px;color:#1b1f2a;font-weight:700;line-height:1.25}
+#chip .s{font-size:22px;color:#4a5568;margin-top:4px}
+#chip .bar{height:8px;border-radius:4px;background:#e3e8f4;margin-top:12px;overflow:hidden}#chip .bar i{display:block;height:100%;background:#185abd;width:0}
+</style>
+<div id="hook" class="scene">
+ <div class="l" style="top:340px">Every English class.</div>
+ <div class="l" style="top:490px">Every week of 2027.</div>
+ <div id="strip"><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i></div>
+</div>
+<div id="s2" class="scene"><div class="cam" id="c2"><iframe id="f2" src="/index.html?today=2027-03-02"></iframe></div></div>
+<div id="s3" class="scene"><div class="cam" id="c3"><iframe id="f3" src="/10ADVEN1.html?today=2027-03-02"></iframe></div>
+ <div id="sheet"><div class="hd">Copy AI prompt</div><div class="chips"><b>L.E.A.R.N brief</b><b>This unit</b><b>Lessons before</b><b>This lesson</b><b>Lessons to come</b><b>Assessment</b></div><div class="body"><div class="txt" id="ptxt"></div></div><div class="fade"></div></div>
+ <div id="chip"><div class="w">W</div><div><div class="n" id="chipn"></div><div class="s">Word document</div><div class="bar"><i id="chipb"></i></div></div></div>
+</div>
+<div id="s4" class="scene"><div class="cam" id="c4"><iframe id="f4" src="/english.html?today=2027-03-02"></iframe></div></div>
+<div id="end" class="scene">
+ <div class="l" style="top:260px">Open it on any device.</div>
+ <div class="l" style="top:410px">Nothing to install.</div>
+ <div class="l u" style="top:640px">nmo-soc.github.io/english-2027</div>
+</div>
+<div id="cap"></div>
+<svg id="cur" viewBox="0 0 44 44"><path d="M6 3 L6 33 L14 26 L20 40 L26 37 L20 24 L31 24 Z" fill="#1d2b4f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+<div id="rip"></div>
+<div id="dip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const out=x=>1-Math.pow(1-clamp(x),3);
+const CUTS=[3,8.5,24,27];
+let CAM={};
+function cam(id,s,fx,fy){CAM[id]=[s,fx,fy];$(id).style.transform=`translate(${960-fx*s}px,${540-fy*s}px) scale(${s})`}
+const P=(id,x,y)=>{const [s,fx,fy]=CAM[id];return [960+(x-fx)*s,540+(y-fy)*s]};
+function line(el,t,t0){const k=out((t-t0)/.5);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*28}px)`}
+let PROMPT="",FILE="";
+async function init(){
+ await document.fonts.ready;
+ for(const f of document.querySelectorAll('iframe'))await f.contentWindow.document.fonts.ready;
+ // wait for the homepage to read each plan's next assessment
+ for(let i=0;i<60;i++){if(document.getElementById('f2').contentDocument.querySelectorAll('.next').length>=10)break;await new Promise(r=>setTimeout(r,200));}
+ const w=$('f3').contentWindow,d=$('f3').contentDocument;
+ d.querySelectorAll('.les.open').forEach(x=>x.classList.remove('open'));
+ const les=lesson(1,6,2);
+ PROMPT=w.aiPrompt(les); // the real prompt the button copies
+ FILE=w.eval("ASSESS_FILES['10ADVEN1']['English Conventions']").split('/').pop();
+ const i=PROMPT.indexOf("THIS LESSON'S CONTEXT"), body=PROMPT.slice(i);
+ $('ptxt').innerHTML=body.split('\n').map(l=>/^[A-Z][A-Z' ]+(\(.*\))?:?.*$/.test(l)&&l===l.toUpperCase().replace(/\(.*$/,m=>m)&&l.length>3&&!/^- /.test(l)?`<h>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</h>`:l.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('\n');
+ $('chipn').textContent=FILE;
+}
+window.init=init;
+function lesson(t,w,n){return [...$('f3').contentDocument.querySelectorAll('.les')].find(l=>l.querySelector('.fld').dataset.k===`${t}-${w}-${n}-li`)}
+function capShow(txt,t,t0,t1){const c=$('cap');if(t>=t0&&t<t1){c.style.display='block';c.textContent=txt;c.style.opacity=clamp((t-t0)/.35)*clamp((t1-t)/.2)}}
+// cursor glides from a start point to a target between t0 and t1, then rests there until tEnd
+function cursor(t,pts){ // pts: [[t,x,y],...]
+ const c=$('cur');if(t<pts[0][0]||t>pts[pts.length-1][0]){c.style.display='none';return}
+ let a=pts[0],b=pts[pts.length-1];for(let i=0;i<pts.length-1;i++)if(t<=pts[i+1][0]){a=pts[i];b=pts[i+1];break}
+ const k=b[0]>a[0]?ease((t-a[0])/(b[0]-a[0])):1;c.style.display='block';c.style.left=(a[1]+(b[1]-a[1])*k-6)+'px';c.style.top=(a[2]+(b[2]-a[2])*k-4)+'px';
+}
+function ripple(t,tc,x,y){const r=$('rip'),k=(t-tc)/.5;if(k>=0&&k<1){r.style.display='block';r.style.left=x+'px';r.style.top=y+'px';r.style.opacity=1-k;r.style.transform=`scale(${.3+k*1.1})`;return true}return false}
+window.render=function(t){
+ const sc=[['hook',0,3],['s2',3,8.5],['s3',8.5,24],['s4',24,27],['end',27,99]];
+ for(const [id,a,b] of sc)$(id).style.display=(t>=a&&t<b)?'block':'none';
+ $('cur').style.display='none';$('rip').style.display='none';
+ // hook
+ const L=document.querySelectorAll('#hook .l');line(L[0],t,.25);line(L[1],t,1.5);
+ document.querySelectorAll('#strip i').forEach((e,i)=>e.style.transform=`scaleX(${out((t-.5-i*.35)/.7)})`);
+ // s2 homepage: cards pop in, then the "next assessment" lines are highlighted
+ const d2=$('f2').contentDocument;
+ [...d2.querySelectorAll('a.plan')].forEach((c,i)=>{const k=out((t-3.5-i*.13)/.4);c.style.opacity=k;c.style.transform=`translateY(${(1-k)*30}px)`});
+ const hl=clamp((t-6.5)/.6);
+ d2.querySelectorAll('.next').forEach(n=>{n.style.background=`rgba(242,183,5,${hl})`;n.style.color='#1d2b4f';n.style.padding='6px 10px';n.style.borderRadius='6px';n.style.fontWeight=hl>.5?'700':'400';n.style.fontSize='15px'});
+ $('f2').contentWindow.scrollTo(0,0);
+ const z2=ease((t-6.0)/1.2);
+ cam('c2',1+.55*z2,960,540+ (130)*z2);
+ // s3 plan
+ const w3=$('f3').contentWindow,d3=$('f3').contentDocument;
+ const les=lesson(1,6,2), want=t>=9.5&&t<20;
+ if(les&&want!==les.classList.contains('open'))les.querySelector('.lh').click();
+ w3.scrollTo(0,0);
+ const btns=les.querySelectorAll('.cp'), bCopy=btns[0], bAI=btns[1];
+ const tile=[...d3.querySelectorAll('.wn.cat')].find(x=>/English Conventions/.test(x.textContent));
+ const R=e=>e.getBoundingClientRect();
+ // camera: week 6 column for the lesson and buttons, then the assessment tile
+ let s,fx,fy;
+ if(t<20){const z=ease((t-8.7)/1.2), sh=ease((t-14.6)/.8);
+   s=1+1.05*z; fx=960-sh*0+(1-z)*0+ (1-z)*0 + z*0; fx=960+(1-sh)*0; fx=(1-z)*960+z*(1040+ sh*(-60)); fy=(1-z)*540+z*740;
+   // shift the column to the left so the prompt sheet has room
+   cam('c3',s,fx+sh*330,fy);
+ } else {const z=ease((t-20.2)/1.0);cam('c3',1+1.4*z,960+(R(tile).x+R(tile).width/2-960)*z,540+(R(tile).y+R(tile).height/2-540)*z)}
+ // buttons: press feedback
+ const press=(b,tc)=>{const on=t>=tc&&t<tc+.25;b.style.transform=on?'scale(.96)':'';b.style.background=on?'#dfe4f1':''};
+ press(bCopy,12.5);press(bAI,15.0);
+ bCopy.textContent=(t>=12.5&&t<13.9)?'Copied':'Copy lesson';bCopy.classList.toggle('done',t>=12.5&&t<13.9);
+ bAI.textContent=(t>=15.0&&t<16.2)?'Copied':'Copy AI prompt';bAI.classList.toggle('done',t>=15.0&&t<16.2);
+ if(t>=20)tile.style.outline=t>=21.5&&t<22.2?'6px solid #f2b705':'';else tile.style.outline='';
+ // cursor paths (stage coordinates, from live element positions)
+ const ctr=(id,e)=>P(id,R(e).x+R(e).width*.55,R(e).y+R(e).height*.5);
+ if(t>=9.0&&t<10.2){const h=les.querySelector('.lh');const a=ctr('c3',h);cursor(t,[[9.0,1500,800],[9.5,a[0],a[1]],[10.2,a[0],a[1]]]);ripple(t,9.5,a[0],a[1])}
+ if(t>=11.5&&t<14.2){const a=ctr('c3',bCopy);cursor(t,[[11.5,1500,900],[12.5,a[0],a[1]],[14.2,a[0],a[1]]]);ripple(t,12.5,a[0],a[1])}
+ if(t>=14.0&&t<16.2){const a=ctr('c3',bAI);cursor(t,[[14.0,bAI?ctr('c3',bCopy)[0]:0,ctr('c3',bCopy)[1]],[15.0,a[0],a[1]],[16.2,a[0],a[1]]]);ripple(t,15.0,a[0],a[1])}
+ if(t>=20.5&&t<23){const a=ctr('c3',tile);cursor(t,[[20.5,1500,800],[21.5,a[0],a[1]],[23,a[0],a[1]]]);ripple(t,21.5,a[0],a[1])}
+ // prompt sheet slides in at 15.0
+ const sh=$('sheet');if(t>=15.0&&t<20){sh.style.display='block';const k=out((t-15.0)/.6);sh.style.opacity=k;sh.style.transform=`translateX(${(1-k)*140}px)`;
+   const max=$('ptxt').scrollHeight-640;$('ptxt').style.transform=`translateY(${-max*ease((t-16.2)/3.3)}px)`}else sh.style.display='none';
+ // download chip after the tile click
+ const ch=$('chip');if(t>=21.6&&t<24){ch.style.display='flex';const k=out((t-21.6)/.5);ch.style.opacity=k;ch.style.transform=`translateY(${(1-k)*60}px)`;$('chipb').style.width=(100*clamp((t-21.8)/1.0))+'%'}else ch.style.display='none';
+ // s4 overview
+ $('f4').contentWindow.scrollTo(0,420*ease((t-24.3)/2.7));cam('c4',1,960,540);
+ // captions
+ const c=$('cap');c.style.display='none';const top=t>=8.5&&t<24;c.style.bottom=top?'auto':'58px';c.style.top=top?'46px':'auto';
+ capShow('Years 7 to 12. One homepage.',t,4.0,6.5);
+ capShow('See what is due next, and when.',t,6.5,8.5);
+ capShow('Every lesson: intention, criteria, Do Now.',t,10.0,12.5);
+ capShow('Copy lesson: all three, one click.',t,12.5,14.5);
+ capShow('Copy AI prompt: written for your unit.',t,15.5,18);
+ capShow('It knows the lessons before, and after.',t,18,20);
+ capShow('Click an assessment. Get the Word file.',t,21.0,24);
+ capShow('Every class, term by week, one page.',t,24.5,27);
+ // end
+ const E=document.querySelectorAll('#end .l');line(E[0],t,27.4);line(E[1],t,28.2);line(E[2],t,29.0);
+ let dp=0;for(const k of CUTS){if(t>k-.2&&t<=k)dp=Math.max(dp,(t-(k-.2))/.2);else if(t>k&&t<k+.3)dp=Math.max(dp,1-(t-k)/.3)}
+ // the cut inside the plan (20.0): dip too
+ if(t>19.8&&t<=20)dp=Math.max(dp,(t-19.8)/.2);else if(t>20&&t<20.3)dp=Math.max(dp,1-(t-20)/.3);
+ $('dip').style.opacity=dp;
+}
+</script>

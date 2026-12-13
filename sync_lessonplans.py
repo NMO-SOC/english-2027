@@ -48,7 +48,7 @@ def parse(path):
     return out
 # Second style (Animal Farm): one table per lesson with a Do Now row first, then L, E, A (Application), R and N rows, and no Term/Week
 # labels. Lessons are placed on the plan in order, from AF_SLOTS.
-AF_SLOTS=[(t,w,i) for t,w in [(3,6),(3,7),(3,8),(3,9),(3,10),(4,1),(4,2)] for i in range(1,5)]+[(4,3,1),(4,3,2)]
+AF_SLOTS=[(t,w,i) for t,w in [(3,6),(3,7),(3,8),(3,9),(3,10),(4,1),(4,2)] for i in range(1,5)]+[(4,3,i) for i in range(1,5)]
 # lessons whose plan no longer matches the site (Weeks 1 and 2 of Year 9 were merged into Week 2 once Week 1 was dropped)
 SKIP={"09EN":{f"1-{w}-{i}" for w in (1,2) for i in range(1,5)}}
 RELABEL={"Application":"Activities","Next Steps":"Next steps"}
@@ -67,7 +67,9 @@ def parse_v2(path,slots=AF_SLOTS):
             rows=[{"k":"L","label":"Learning Clarity","p":L}]
             for tc in cells[2:]:
                 lab=text(tc[0]).strip(); rows.append({"k":lab[0],"label":RELABEL.get(lab[2:],lab[2:]),"p":[para(p) for p in tc[1].findall(W+"p") if text(p).strip()]})
-            num,title=re.match(r"Lesson (\d+): (.*)",cur).groups(); t,w,i=slots[n]; n+=1
+            num,title=re.match(r"Lesson (\d+): (.*)",cur).groups()
+            if n>=len(slots): cur=None; continue   # the plan has more lessons than the site has slots; the extras stay in the Word file only
+            t,w,i=slots[n]; n+=1
             out[f"{t}-{w}-{i}"]={"n":int(num),"title":title,"li":li,"sc":sc,"dn":dn,"rows":rows}; cur=None
     return out
 def parse_v4(path):

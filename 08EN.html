@@ -70,6 +70,9 @@
   .lh:hover{background:#eef1f6}
   .cch:hover{background:rgba(0,0,0,.12)}
   .wn.cat:hover,.wn.dev:hover{background:#2c3f6b}
+  /* a CAT, SAC or exam tile with a Word file to download */
+  .wn.cat.hasfile{position:relative;padding-right:26px}
+  .wn.cat.hasfile::after{content:"";position:absolute;right:7px;top:50%;width:14px;height:14px;margin-top:-7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
   .wn.dev{background:#0f6e6a}
   .wn.dev:hover{background:#15807b}
   .lh::before,.cch::before{content:"\25B8  ";content:"\25B8  " / ""}
@@ -621,6 +624,7 @@ if(LIVE){
   document.querySelectorAll(".wn.cat").forEach(w=>{
     const f=af[nm[w.dataset.k]]||af[w.dataset.k];
     if(!f)return;
+    w.classList.add("hasfile");
     w.addEventListener("click",()=>{const a=document.createElement("a");a.href=f.split("/").map(encodeURIComponent).join("/");a.download=f.split("/").pop();document.body.append(a);a.click();a.remove();});
     w.title=w.dataset.k&&/^EXAM/.test(store[w.dataset.k]||"")?"Click to download the exam (Word)":"Click to download the assessment (Word)";
   });

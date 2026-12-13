@@ -1,6 +1,8 @@
 # Year 8 "Week 2" lessons 1-4 (docx) -> site T1 W3 slots 1-4 in lessonplans/08EN.js. Run: python build_08en_w3.py
 import re,json,docx
-F=r"C:/Users/NMO/Downloads/year8english_week2_lessons.docx"
+import sys
+F=sys.argv[1] if len(sys.argv)>1 else r"C:/Users/NMO/Downloads/year8english_week2_lessons.docx"
+WK=sys.argv[2] if len(sys.argv)>2 else "3"   # site week the four lessons go to
 cl=lambda s:re.sub(r"[ \t]+"," ",s.replace("\xa0"," ").replace("\n"," ")).strip()
 def runs(p):
     out=[]
@@ -21,8 +23,12 @@ def conv(cell):
         if num: P.append({"b":1,"r":r})
         elif all(x[0] for x in r): P.append({"r":[[True,"".join(x[1] for x in r).strip()]]})
         else: P.append({"r":r})
-        if p.text.startswith("The words below") and cell.tables:
-            P.append({"r":[[False,"Words to upgrade: "+", ".join(cl(x.cells[0].text) for x in cell.tables[0].rows[1:])+"."]]})
+        if cell.tables and ((p.text.startswith("The words below")) or (p.text.startswith("Students will practice turning") ) or (p.text.startswith("Giving Helpful") and False)):
+            T=cell.tables[0]
+            if all(not cl(x.cells[1].text) for x in T.rows[1:]): P.append({"r":[[False,"Words to upgrade: "+", ".join(cl(x.cells[0].text) for x in T.rows[1:])+"."]]})
+            else:
+                P.append({"r":[[True,cl(T.rows[0].cells[0].text)+" / "+cl(T.rows[0].cells[1].text)]]})
+                for x in T.rows[1:]: P.append({"b":1,"r":[[False,cl(x.cells[0].text)+(" \u2192 "+cl(x.cells[1].text) if cl(x.cells[1].text) else "")]]})
     return P
 d=docx.Document(F); D=json.loads(re.search(r"window\.LESSON_PLANS=(\{.*\});",open("lessonplans/08EN.js",encoding="utf-8").read()).group(1))
 for i,t in enumerate(d.tables):
@@ -38,7 +44,7 @@ for i,t in enumerate(d.tables):
     H=lambda x:{"r":[[True,x]]}
     Lp=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,s]]} for s in sc]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]+[{"b":1,"r":[[False,m]]} for m in more]
     rows=[("L","Learning Clarity",Lp)]+[(k,l,conv(t.rows[j].cells[2])) for j,(k,l) in zip(range(2,6),[("E","Explain"),("A","Activities"),("R","Reflect"),("N","Next steps")])]
-    D[f"1-3-{i+1}"]={"n":i+1,"title":title,"li":li,"sc":sc,"dn":dn,"rows":[{"k":k,"label":l,"p":p} for k,l,p in rows]}
+    D[f"1-{WK}-{i+1}"]={"n":i+1,"title":title,"li":li,"sc":sc,"dn":dn,"rows":[{"k":k,"label":l,"p":p} for k,l,p in rows]}
     print(i+1,title,len(sc),len(dn),len(more))
 logo=re.search(r'window\.LESSON_LOGO="[^"]*";',open("lessonplans/08EN.js",encoding="utf-8").read()).group(0)
 open("lessonplans/08EN.js","w",encoding="utf-8").write(logo+"\nwindow.LESSON_PLANS="+json.dumps(D,ensure_ascii=False,separators=(",",":"))+";\n")

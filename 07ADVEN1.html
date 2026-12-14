@@ -87,6 +87,11 @@
   .lb{min-height:50px;padding:4px;border:1px solid var(--line);border-top:none;background:#fff;word-wrap:break-word}
   .fl{font-size:12px;font-weight:bold;color:var(--muted);margin:6px 0 1px}
   .cpall{margin:8px 0 2px;display:flex;flex-direction:column;gap:5px}
+  .adjp{margin:6px 0 2px;font-size:13px;line-height:1.4;border:1px solid #aab3bf;border-radius:3px;background:#fff;padding:6px 8px}
+  .adjp h4{margin:6px 0 2px;font-size:12.5px;color:var(--navy)}
+  .adjp h4:first-child{margin-top:0}
+  .adjp ul{margin:0 0 4px;padding-left:16px}
+  .adjp li{margin:0 0 4px}
   .cp{font:inherit;font-size:12.5px;font-weight:600;line-height:1.25;min-height:32px;width:100%;padding:5px 8px;text-align:center;border:1px solid #aab3bf;background:#e6e9ee;color:var(--navy);border-radius:3px;cursor:pointer}
   .cp:disabled{opacity:.6;cursor:not-allowed}
   .cp:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
@@ -194,7 +199,7 @@
     section+section{break-before:page}
     .lb,.lb[hidden]{display:block!important;content-visibility:visible!important;min-height:30px!important;padding:4px!important;border:1px solid var(--line)!important;border-top:none!important}
     .lh::before,.cch::before,.wn:empty::before,.fld:empty::before{content:""}
-    .cpall{display:none}
+    .cpall,.adjp{display:none}
     .codes:not(:empty),.wn.cat + .info:not(:empty){display:block!important;content-visibility:visible!important;padding:3px 4px!important;border:1px solid var(--line)!important;margin:0 0 4px!important}
     .ccw:has(.codes:empty){display:none}
     .fld ul{padding:0;list-style:none}.fld li{display:inline}.fld li+li::before{content:" | "}
@@ -304,7 +309,7 @@ TERMS.forEach(t=>{
          `<div class="fl">Learning Intention</div><div class="fld" contenteditable="true" data-k="${k}-li" data-ph="What students will learn (student-friendly)"></div>`+
          `<div class="fl">Success Criteria</div><div class="fld" contenteditable="true" data-k="${k}-sc" data-ph="Observable, specific steps to show learning"></div>`+
          `<div class="fl">Do Now</div><div class="fld" contenteditable="true" data-k="${k}-dn" data-ph="Starter task at the start of the lesson"></div>`+
-         `<div class="cpall"><button type="button" class="cp" title="Copy this lesson's learning intention, success criteria and Do Now">Copy Learning Clarity</button> <button type="button" class="cp cpai" title="Copy an AI prompt that writes this lesson plan, with the unit, the lessons before and after it, and the assessment">Copy AI prompt</button> <button type="button" class="cp cpfull" disabled title="Coming soon: the full lesson plan in the school's table format, once this unit's lesson plans have been added">Copy full lesson plan</button></div>`+
+         `<div class="cpall"><button type="button" class="cp" title="Copy this lesson's learning intention, success criteria and Do Now">Copy Learning Clarity</button> <button type="button" class="cp cpai" title="Copy an AI prompt that writes this lesson plan, with the unit, the lessons before and after it, and the assessment">Copy AI prompt</button> <button type="button" class="cp cpfull" disabled title="Coming soon: the full lesson plan in the school's table format, once this unit's lesson plans have been added">Copy full lesson plan</button> <button type="button" class="cp cpadj" disabled title="Adjustments for this lesson: support and extension">Adjustments</button></div><div class="adjp" hidden></div>`+
          `</div></div>`;
     });
     h+="</td>";
@@ -504,6 +509,13 @@ const LESSON_PLAN_CODES=["08EN", "EN12", "09EN", "10ADVEN1", "09ADVEN1", "07EN"]
     if(b&&window.LESSON_PLANS[lessonKey(les)]){b.disabled=false;b.title="Copy the full lesson plan as the school's table (Learning Clarity, Explain, Application, Reflect, Next steps)";}
   });
   document.head.append(s);
+  // Adjustments (support and extension for each full lesson plan), adjustments/<code>.js written by build_adjustments.py
+  const a=document.createElement("script");a.src="adjustments/"+code+".js?v="+Math.floor(Date.now()/36e5);
+  a.onload=()=>document.querySelectorAll(".les").forEach(les=>{
+    const b=les.querySelector(".cpadj");
+    if(b&&window.ADJUSTMENTS&&window.ADJUSTMENTS[lessonKey(les)])b.disabled=false;
+  });
+  document.head.append(a);
 })();
 const lessonKey=les=>les.querySelector(".fld").dataset.k.split("-").slice(0,3).join("-");
 async function copyFullPlan(b,les){
@@ -525,6 +537,11 @@ async function copyFullPlan(b,les){
 }
 grid.addEventListener("click",async e=>{
   const b=e.target.closest(".cp");if(!b||b.classList.contains("cpu"))return;
+  if(b.classList.contains("cpadj")){
+    const les=b.closest(".les"), p=les.querySelector(".adjp"), a=window.ADJUSTMENTS[lessonKey(les)];
+    if(!p.innerHTML)p.innerHTML=`<h4>Support</h4><ul>${a.s.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><h4>Extension</h4><ul>${a.x.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+    p.hidden=!p.hidden;return;
+  }
   if(b.classList.contains("cpfull"))return copyFullPlan(b,b.closest(".les"));
   if(b.classList.contains("cpai"))return copyText(b,aiPrompt(b.closest(".les")));
   const les=b.closest(".les"), field=s=>les.querySelector(`.fld[data-k$="-${s}"]`).innerText.trim();

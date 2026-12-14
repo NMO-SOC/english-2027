@@ -143,3 +143,73 @@ S: Provide a planning scaffold (prompt breakdown, contention, three ideas) that 
 S: Allow a pre-agreed reading of the prompt before writing starts, in line with the student's adjustment plan.
 X: Choose the more challenging prompt and plan an argument that qualifies it.
 X: Use the last few minutes for a read-back, marking one sentence to sharpen.
+## 1-2-3
+S: Give the Prologue as a line-by-line translation table (Shakespeare's line, a blank modern line) and a word bank for "star-cross'd", "ancient grudge" and "civil blood".
+S: Offer a choice of three predictions with a sentence starter ("I predict ... because the Prologue says ...") and a ready-made storyboard grid for the Act 1, Scene 1 brawl.
+X: Write the news report in the voice of a tabloid and a broadsheet and explain what each version keeps or leaves out.
+X: Explain how Romeo's oxymorons ("loving hate", "cold fire") show he is in love with the idea of love more than with Rosaline.
+## 1-2-4
+S: Give a relationship-map template for the Capulet household and the book metaphor with a glossary for the hard words.
+S: Provide a Queen Mab sentence frame ("Mab is ... because the quotation '...' shows ...") and a character-profile organiser for Mercutio.
+X: Compare how Lady Capulet and the Nurse speak about marriage and what each reveals about what is expected of Juliet.
+X: Explain why Romeo and Juliet's first conversation is written as a shared sonnet and what the religious imagery adds.
+## 1-3-1
+S: Provide a labelled map of the Capulet orchard wall and a diary-entry frame for Benvolio ("First ... then ... finally ...").
+S: Give a modern-slang glossary for Mercutio's speech before students write the group chat.
+X: Argue why Romeo leaving his friends and climbing the wall is the first sign he is willing to break the feud's rules.
+X: Rewrite part of Mercutio's speech in two registers (formal and slang) and explain what changes in tone.
+## 1-3-2
+S: Give a two-column table (light imagery, dark imagery) with the key quotations already placed, and a sentence frame for annotating them.
+S: Provide a short script starter for the modern balcony scene with the first three lines written.
+X: Explain how the contrast between Juliet's caution and Romeo's passion shows two attitudes to love.
+X: Write Juliet's diary entry in blank verse and justify one choice of imagery.
+## 1-3-3
+S: Give a character-profile organiser for the Friar with prompts: job, personality, motive, risk.
+S: Provide the herb speech with a metaphor glossary and a sentence frame for explaining it.
+X: Evaluate whether the Friar acts wisely or recklessly, using two pieces of evidence.
+X: Explain how the Friar's "violent delights" idea foreshadows the ending.
+## 1-3-4
+S: Give a pun glossary for Mercutio and the Nurse and a comic-strip template with six frames already outlined.
+S: Provide a timeline strip for the events so far with the first two entries filled.
+X: Analyse how the Nurse's comic delay builds tension before she reveals the news to Juliet.
+X: Compare the tone of Act 2, Scene 4 with the wedding in Act 2, Scene 6 and explain how Shakespeare prepares for the turn in Act 3.
+## 1-4-1
+S: Give a witness-statement frame for Benvolio (who, where, what happened, what I saw) and a short quotation bank for the fight.
+S: Provide a turning-point sentence starter ("This scene is the turning point because before ... but now ...").
+X: Argue who is most responsible for Mercutio's death (Tybalt, Romeo, or the feud) using evidence.
+X: Explain how the shift from comedy to tragedy in this scene is created through language and tone.
+## 1-4-2
+S: Give an emotion graph template with the key lines of Juliet's speech placed along the axis to rate.
+S: Provide an oxymoron comparison table with two of Juliet's and two of Romeo's already filled.
+X: Analyse how Juliet's mixed feelings about Romeo (as husband and as Tybalt's killer) are shown through contrast and oxymoron.
+X: Write Juliet's interior monologue in iambic pentameter for four lines and explain two choices.
+## 1-4-3
+S: Give a step-by-step list frame for the Friar's plan and a Venn diagram template for Romeo's and Juliet's reactions.
+S: Provide a short advice-letter frame ("Dear Romeo, I understand ... but you should ...").
+X: Evaluate whether the Friar's advice to Romeo is sensible or too hasty.
+X: Explain the dramatic irony in Capulet's rushed wedding plans, given what the audience knows.
+## 1-4-4
+S: Give Capulet's angry speech with the key insults highlighted and a sentence frame for explaining what each shows about his attitude.
+S: Provide a letter frame for Juliet's letter to Romeo (what happened, how I feel, what I plan).
+X: Analyse how Juliet is progressively isolated by her father, mother and Nurse and what each response shows.
+X: Compare Capulet at the party in Act 1 with Capulet here and explain what changed.
+## 1-5-1
+S: Provide a flowchart template for the Friar's plan with space to add the risk at each step.
+S: Give sentence starters for predictions ("I think ... could go wrong because ...").
+X: Explain how Paris's gentle courtship makes Juliet's situation harder, not easier.
+X: Argue whether the Friar's plan is brave or irresponsible, referring to the risks.
+## 1-5-2
+S: Give a dramatic irony table with two columns: what the audience knows, what each character believes.
+S: Provide Juliet's apology with her real feelings in a second column to complete.
+X: Explain how Juliet's pretence of obedience shows her growing independence.
+X: Analyse how the imagery of Juliet's soliloquy turns her fear into a real decision.
+## 1-5-3
+S: Give a contrast chart template (Act 4, Scene 3 against Act 4, Scene 4) with two quotations in each column.
+S: Provide a comparison table for the mourners' reactions with names and a sentence frame.
+X: Write a paragraph explaining how Shakespeare uses dramatic irony and a shift in mood across these two scenes.
+X: Argue which character's grief seems most genuine and why, using evidence.
+## 1-5-4
+S: Give a timeline template for how the message goes wrong, with the first two events filled and the rest as gaps.
+S: Provide a cause-and-effect chain with arrows and a word bank ("because", "as a result", "so").
+X: Argue whether the tragedy is caused by fate, chance or human choices using three scenes.
+X: Evaluate the reconciliation of the two families as a resolution: is it enough, and why?

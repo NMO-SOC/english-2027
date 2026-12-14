@@ -5,7 +5,7 @@ from docx import Document
 from docx.shared import Pt,Cm
 CODE=sys.argv[1]
 BASE=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
-ROOT=BASE+("\\Year 7\\English" if CODE=="07EN" else "\\Year "+("9" if CODE.startswith("09") else "10")+"\\Advanced English")
+ROOT=BASE+("\\Year 7\\English" if CODE=="07EN" else "\\Year 10\\English" if CODE=="10EN" else "\\Year "+("9" if CODE.startswith("09") else "10")+"\\Advanced English")
 LOGO_SRC=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year 9\Advanced English"  # unused; logo comes from the site file
 js=open(f"lessonplans/{CODE}.js",encoding="utf-8").read()
 logo=re.search(r'LESSON_LOGO="data:image/png;base64,([^"]+)"',js).group(1)
@@ -32,7 +32,8 @@ UNITS09=[("Semester 1/1. NAPLAN Practice","09ADVEN1 - NAPLAN Practice - Lesson P
  ("Semester 2/3. Julius Caesar","09ADVEN1 - Semester 2 Exam Revision and Creative Writing - Lesson Plans.docx","4-5-1","4-7-4")]
 UNITS07=[("Semester 1/1. Coraline Comprehension Questions","07EN - Coraline - Comprehension Questions - Lesson Plans.docx","1-3-1","2-3-4"),
  ("Semester 1/2. Persuasive Poster","07EN - Persuasive Poster - Lesson Plans.docx","2-4-1","2-9-4")]
-UNITS={"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
+UNITS10EN=[("Semester 1/2. Romeo and Juliet","10EN - Romeo and Juliet - Lesson Plans.docx","1-2-1","2-1-3")]
+UNITS={"10EN":UNITS10EN,"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
 # lessons with no full plan yet get only their Learning Clarity row, from the site's own entries
 site=json.loads(re.search(r"const SAVED=(\{.*\});\r?\n",open(f"{CODE}.html",encoding="utf-8").read()).group(1))
 def only_l(k):

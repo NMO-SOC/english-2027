@@ -1,7 +1,7 @@
-# Year 9 Advanced 2027: draft L.E.A.R.N lesson content (Explain, Activities, Reflect, Next steps) for the lessons that have no 2026 plan.
+# Year 9 Advanced 2027: draft L.E.A.R.N lesson content (Explain, Application, Reflect, Next steps) for the lessons that have no 2026 plan.
 # DRAFT, written by Claude from the 2026 lesson style and the 2027 units and assessments; teachers to check. The Learning Clarity row comes from the site.
 # Item syntax: "#Heading", "-bullet", plain paragraph.
-def L(E,A,R,N): return [("E","Explain",E),("A","Activities",A),("R","Reflect",R),("N","Next steps",N)]
+def L(E,A,R,N): return [("E","Explain",E),("A","Application",A),("R","Reflect",R),("N","Next steps",N)]
 MORE={}
 def add(key,*a): MORE[key]=L(*a)
 def timed(key,what,step1,step2,goal,nxt):

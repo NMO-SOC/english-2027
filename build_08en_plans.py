@@ -5,7 +5,7 @@ SILENT="Five minutes of silent reading. (This must be a physical book, digital b
 H=lambda t:{"r":[[True,t]]}; P=lambda t:{"r":[[False,t]]}; B=lambda t:{"b":1,"r":[[False,t]]}
 def lesson(n,title,li,sc,E,A,R,N):
     L=[H("Learning Intention"),P(li),H("Success Criteria")]+[B(x) for x in sc]+[H("Do Now (retrieval practice)"),P(SILENT)]
-    rows=[("L","Learning Clarity",L),("E","Explain",E),("A","Activities",A),("R","Reflect",[P(R)]),("N","Next steps",[P(N)])]
+    rows=[("L","Learning Clarity",L),("E","Explain",E),("A","Application",A),("R","Reflect",[P(R)]),("N","Next steps",[P(N)])]
     return {"n":n,"title":title,"li":li,"sc":sc,"dn":SILENT,"rows":[{"k":k,"label":l,"p":p} for k,l,p in rows]}
 D={}
 D["1-2-1"]=lesson(1,"Welcome to Year 8 English!","We will understand the Year 8 English routines and assessment tasks.",

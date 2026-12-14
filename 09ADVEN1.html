@@ -491,7 +491,7 @@ function unitPrompt(u){
   parts.push("","TASK","Write a full lesson plan for every lesson above, one after the other, each in the L.E.A.R.N structure. Use the Learning Intention, Success Criteria and Do Now of each lesson exactly as written; do not reword, merge, add or drop any of them. Make every explanation, example and activity specific to this unit of work and pitched at the year level above. Make the lessons build on each other in order, so that nothing is taught before students are ready for it, nothing is repeated, and by the last lesson students are prepared for the "+ASSESS+". Name the lesson number and title at the top of each plan.");
   return parts.join("\n");
 }
-// Full lesson plan: the school's L.E.A.R.N table (Learning Clarity, Explain, Activities, Reflect, Next steps) from the unit's Lesson Plans Word file.
+// Full lesson plan: the school's L.E.A.R.N table (Learning Clarity, Explain, Application, Reflect, Next steps) from the unit's Lesson Plans Word file.
 // lessonplans/<code>.js is written by sync_lessonplans.py; classes without a file keep the faded button.
 const LESSON_PLAN_CODES=["08EN", "EN12", "09EN", "10ADVEN1", "09ADVEN1", "07EN"];
 (()=>{
@@ -501,7 +501,7 @@ const LESSON_PLAN_CODES=["08EN", "EN12", "09EN", "10ADVEN1", "09ADVEN1", "07EN"]
   
   s.onload=()=>document.querySelectorAll(".les").forEach(les=>{
     const b=les.querySelector(".cpfull");
-    if(b&&window.LESSON_PLANS[lessonKey(les)]){b.disabled=false;b.title="Copy the full lesson plan as the school's table (Learning Clarity, Explain, Activities, Reflect, Next steps)";}
+    if(b&&window.LESSON_PLANS[lessonKey(les)]){b.disabled=false;b.title="Copy the full lesson plan as the school's table (Learning Clarity, Explain, Application, Reflect, Next steps)";}
   });
   document.head.append(s);
 })();

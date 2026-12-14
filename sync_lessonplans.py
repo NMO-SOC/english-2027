@@ -13,7 +13,9 @@ FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09
        "09ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\09ADVEN1\End of Year\LPs.docx"],
        "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx",
               r"C:\Users\NMO\Downloads\year7week4\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 3.docx",
-              r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 3.docx"]}
+              r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 3.docx",
+              *[rf"C:\Users\NMO\Downloads\year7week4\week 5 term 2\Week6Term2\L{i}.docx" for i in (1,2,3,4)],
+              *[rf"C:\Users\NMO\Downloads\year7week4\week 5 term 2\Week6Term2\week7term2\L{i}.docx" for i in (1,2,3,4)]]}
 ROMAN={"I":1,"II":2,"III":3,"IV":4,"Ad libitum":4}   # the fourth slot of a short week is labelled Ad libitum
 def runs(p):
     out=[]
@@ -192,7 +194,7 @@ DRAFT_10ADV={
 def parse_v6(path):
     # Sixth style (Year 7 Persuasive Poster, Term 2 Weeks 4-5): one Word file per lesson, paragraphs and tables, sections headed "L —", "E —", "A —", "R —", "N —".
     # The Learning Clarity row keeps the site's learning intention, success criteria and Do Now, then the file's Do Now detail, teacher preparation and lesson purpose.
-    wk=5 if "week 5" in path else 4; n=int(re.search(r"LESSON (\d)",path).group(1)); key=f"2-{wk}-{n}"
+    wk=7 if "week7term2" in path else 6 if "Week6Term2" in path else 5 if "week 5" in path else 4; n=int(re.search(r"(?:LESSON |\\L)(\d)\.docx",path).group(1)); key=f"2-{wk}-{n}"
     site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open("07EN.html",encoding="utf-8").read()).group(1))
     body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
     text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
@@ -201,6 +203,8 @@ def parse_v6(path):
     def add(d,t):
         nonlocal keep
         if sec=="L":
+            if not keep and t.startswith("Retrieval Practice"): keep=True; return   # heading and Do Now are already in the rows above
+            if not keep and t.startswith("Retrieval Practice"): keep=True; return   # heading and Do Now are already in the rows above
             if not keep and ((t.startswith("Do Now") and len(t)<40) or t.startswith("Teacher preparation")): keep=True
             if not keep: return
         rows[sec].append(d)

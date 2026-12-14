@@ -11,7 +11,9 @@ FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09
               "Year 9/English/Semester 2/1. Creative Writing (Memoir)/Lesson Plans/09EN - Creative Writing (Memoir) - Lesson Plans.docx"],
        "10ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\10ADVEN\End of Year\LP.docx"],
        "09ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\09ADVEN1\End of Year\LPs.docx"],
-       "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx"]}
+       "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx",
+              r"C:\Users\NMO\Downloads\year7week4\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 3.docx",
+              r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 3.docx"]}
 ROMAN={"I":1,"II":2,"III":3,"IV":4,"Ad libitum":4}   # the fourth slot of a short week is labelled Ad libitum
 def runs(p):
     out=[]
@@ -187,7 +189,41 @@ DRAFT_10ADV={
  ("A","Activities",["#Step 1: finish writing","Complete your body paragraphs and write a conclusion that returns to the prompt.","#Step 2: proofread","Read your response aloud quietly or in your head. Check that each paragraph has Explanation, Evidence and Connection, and correct spelling, punctuation and capital letters."]),
  ("R","Reflect",["What part of your response are you proudest of? What would you improve with more time?"]),
  ("N","Next steps",["Hand in your work. Next lessons begin the English conventions unit: sentence types."])]}
+def parse_v6(path):
+    # Sixth style (Year 7 Persuasive Poster, Term 2 Weeks 4-5): one Word file per lesson, paragraphs and tables, sections headed "L —", "E —", "A —", "R —", "N —".
+    # The Learning Clarity row keeps the site's learning intention, success criteria and Do Now, then the file's Do Now detail, teacher preparation and lesson purpose.
+    wk=5 if "week 5" in path else 4; n=int(re.search(r"LESSON (\d)",path).group(1)); key=f"2-{wk}-{n}"
+    site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open("07EN.html",encoding="utf-8").read()).group(1))
+    body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
+    text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
+    HEAD=re.compile(r"^(Teacher [a-z ]+|Part [A-Z][^.]*|Possible student responses|Teacher answers|Activity \d.*|Do Now.*Retrieval Practice|Teacher Assessment and Differentiation|Purpose of the Lesson):?$")
+    rows={k:[] for k in "LEARN"}; sec="L"; keep=False
+    def add(d,t):
+        nonlocal keep
+        if sec=="L":
+            if not keep and ((t.startswith("Do Now") and len(t)<40) or t.startswith("Teacher preparation")): keep=True
+            if not keep: return
+        rows[sec].append(d)
+    for k in body:
+        if k.tag==W+"tbl":
+            for i,tr in enumerate(k.findall(W+"tr")):
+                cells=["; ".join(text(p).strip() for p in tc.findall(W+"p") if text(p).strip()) for tc in tr.findall(W+"tc")]
+                if sec!="L" or keep: rows[sec].append({"r":[[True," | ".join(cells)]]} if i==0 else {"b":1,"r":[[False," | ".join(cells)]]})
+            continue
+        if k.tag!=W+"p": continue
+        t=text(k).strip()
+        if not t: continue
+        m=re.match(r"([LEARN])\s*[\u2014\u2013-]\s*\w",t) or re.match(r"(E)-EXPLAIN:?$",t)
+        if m: sec=m.group(1); keep=False; continue
+        d=para(k)
+        if not d.get("b") and not d.get("n") and len(t)<=70 and (HEAD.match(t) or re.match(r"Activity \d",t) or t[-1] not in '.?!:\u201d"'): d={"r":[[True,t]]}
+        add(d,t)
+    li,sc,dn=(site[f"{key}-{x}"] for x in ("li","sc","dn")); H=lambda t:{"r":[[True,t]]}
+    L=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]+rows["L"]
+    labels=dict(L="Learning Clarity",E="Explain",A="Activities",R="Reflect",N="Next steps")
+    return {key:{"n":n,"title":site.get(f"{key}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":[{"k":k,"label":labels[k],"p":(L if k=="L" else rows[k])} for k in "LEARN"]}}
 def parse_any(path):
+    if "year7week4" in path: return parse_v6(path)
     if path.endswith(("LP.docx","LPs.docx")): return parse_v5(path)
     return parse_v4(path) if "Walter" in path else parse_v2(path) if "Animal Farm" in path else parse_v3(path) if "Memoir" in path else parse(path)
 def parse_v3(path):

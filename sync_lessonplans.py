@@ -9,6 +9,7 @@ ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Fa
 FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09EN - Presenting Argument - Lesson Plans.docx",
               "Year 9/English/Semester 2/2. Animal Farm/Lesson Plans/09EN - Animal Farm Analytical Essay - Lesson Plans.docx",
               "Year 9/English/Semester 2/1. Creative Writing (Memoir)/Lesson Plans/09EN - Creative Writing (Memoir) - Lesson Plans.docx"],
+       "10ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\10ADVEN\End of Year\LP.docx"],
        "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx"]}
 ROMAN={"I":1,"II":2,"III":3,"IV":4,"Ad libitum":4}   # the fourth slot of a short week is labelled Ad libitum
 def runs(p):
@@ -119,7 +120,30 @@ def parse_v4(path):
         l["rows"][0]["p"]=[H("Learning Intention")]+[{"r":[[False,x]]} for x in li]+[H("Success Criteria")]+[{"b":1,"r":[[False,x]]} for x in sc]+[H("Do Now (retrieval practice)")]+[{"r":[[False,x]]} for x in dn]
         l["n"]=int(re.sub(r"\D","",key.split("-")[2]) or 0)
     return out
+# Fifth style (Year 10 Advanced 2026, a Compass export): the Nth dated lesson in the file holds one table, row 0 the logo, then L, E, A, R, N rows.
+# MAP_10ADV says which 2026 lesson fills which 2027 slot (only lessons whose content is the same); the Learning Clarity row is rebuilt from the site's own entries.
+MAP_10ADV={26:"1-4-3",27:"1-4-4",28:"1-5-1",29:"1-5-2",30:"1-5-3",31:"1-5-4",32:"1-6-1",33:"1-6-2",34:"1-6-3",35:"1-6-4",36:"1-7-1",41:"1-7-2",37:"1-7-3",
+           3:"1-9-2",43:"1-9-1",44:"2-1-1",45:"2-1-2",46:"2-1-3",47:"2-2-1"}
+def parse_v5(path):
+    body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
+    text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
+    site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open("10ADVEN1.html",encoding="utf-8").read()).group(1))
+    out={};i=-1;want=None
+    for k in body:
+        if k.tag==W+"p" and re.match(r"\w+day, \d",text(k).replace("\xa0"," ")): i+=1; want=MAP_10ADV.get(i)
+        elif k.tag==W+"tbl" and want:
+            rows=[]
+            for tr in k.findall(W+"tr")[1:]:
+                tc=tr.findall(W+"tc")
+                if len(tc)<3: continue
+                lab=text(tc[1]).strip(); ps=[para(p) for p in tc[2].findall(W+"p") if text(p).strip()]
+                rows.append({"k":text(tc[0]).strip(),"label":RELABEL.get(lab,lab),"p":ps})
+            li,sc,dn=(site[f"{want}-{x}"] for x in ("li","sc","dn")); H=lambda t:{"r":[[True,t]]}
+            rows[0]["p"]=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]
+            out[want]={"n":int(want.split("-")[2]),"title":site.get(f"{want}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":rows}; want=None
+    return out
 def parse_any(path):
+    if path.endswith("LP.docx"): return parse_v5(path)
     return parse_v4(path) if "Walter" in path else parse_v2(path) if "Animal Farm" in path else parse_v3(path) if "Memoir" in path else parse(path)
 def parse_v3(path):
     # Third style (Memoir): one table per lesson; row 0 holds the title and a "Term N, Week N, Lesson X" line, then L, E, A, R and N rows
@@ -149,7 +173,7 @@ if __name__=="__main__":
     os.makedirs("lessonplans",exist_ok=True)
     for code,files in FILES.items():
         d={}
-        for f in files: d.update(parse_any(os.path.join(ROOT,*f.split("/"))))
+        for f in files: d.update(parse_any(f if os.path.isabs(f) else os.path.join(ROOT,*f.split("/"))))
         for k in SKIP.get(code,()): d.pop(k,None)
         from PIL import Image; import io
         im=Image.open(io.BytesIO(zipfile.ZipFile(os.path.join(ROOT,*FILES["09EN"][0].split("/"))).read("word/media/image1.png"))); im=im.resize((300,round(im.height*300/im.width)),Image.LANCZOS)   # small, so a paste that ignores the display size is still modest

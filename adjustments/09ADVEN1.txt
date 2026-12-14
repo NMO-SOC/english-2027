@@ -1,0 +1,675 @@
+## 1-2-1
+S: Provide a prompt-decoding card (text type / audience / position) with one prompt decoded as a model.
+S: Offer the criteria as "I can" statements with a plain-English example for each.
+X: Rewrite a criterion for a younger student and explain what a top response would show.
+X: Decode a second prompt that argues the opposite position and compare plans.
+## 1-2-2
+S: Provide a five-minute plan template (position / three reasons / ending) and a timing guide to keep beside the draft.
+S: Give a final-check checklist with three items per line.
+X: Plan with a counter-argument built into one paragraph.
+X: Mark one sentence to rewrite for sharper vocabulary in the last five minutes.
+## 1-2-3
+S: Give a text-type sorting table with a clue bank (layout / tone / audience) and highlight the literal answer in the text before students find the inferential ones.
+S: Provide inference starters ("The text suggests ... because ...").
+X: Write two literal and two inferential questions for a partner.
+X: Explain how a different text type would change the answer to a question.
+## 1-2-4
+S: Provide an inference frame ("The clue is ...; so I infer ...") and a worked model.
+S: Allow students to mark the test with a partner and record the reason for any lost marks.
+X: Choose the hardest question you got right and explain how you reasoned.
+X: Write an inference question that a classmate might get wrong and explain the trap.
+## 1-3-1
+S: Provide a spelling pattern chart (double letters / suffixes / vowels / roots) with one example in each column.
+S: Offer a mnemonic list for common errors.
+X: Create a rule of your own for a pattern you found and test it on new words.
+X: Find the origin of three words and explain how it helps spelling.
+## 1-3-2
+S: Provide a subject-and-verb checklist for fragments and a punctuation key with an example of each mark.
+S: Correct the board paragraph together before the independent one.
+X: Explain why a given punctuation choice changes meaning.
+X: Write your own paragraph with deliberate errors for a partner to correct.
+## 1-3-3
+S: Provide a word-upgrade bank and a link-word list sorted by purpose (addition / contrast / result).
+S: Offer a sentence frame to link ideas across sentences.
+X: Rewrite a paragraph so it flows without link words by repeating key ideas.
+X: Choose one word to upgrade and justify why it is the most precise.
+## 1-3-4
+S: Provide the test in two shorter sections with a break, and a marking sheet with error types.
+S: Use a quick key to record why a question was lost.
+X: Group lost questions by pattern and set one target for each.
+X: Write two practice questions on your weakest area.
+## 1-4-1
+S: Provide a prompt-analysis card and a plan template (position / supporting ideas / structure) with a model completed.
+S: Offer a partner sentence for comparing plans ("My plan has ... yours has ...").
+X: Merge the best parts of both plans into a stronger one.
+X: Plan for a different text type and note what changes.
+## 1-4-2
+S: Provide a five-minute plan card and a criteria checklist with tick boxes.
+S: Offer a paragraph starter list.
+X: Use the review time to rewrite your weakest paragraph.
+X: Check the response for a consistent tone and note one change.
+## 1-4-3
+S: Provide a timing card for the practice CAT (reading / planning / writing / checking) and a question-type reminder sheet.
+S: Allow planned breaks consistent with adjustment plans.
+X: Note which strategy saved the most time and why.
+X: After the practice, write a revised timing plan for your own use.
+## 1-4-4
+S: Provide a marked sample with comments for the first criterion, and a goal frame ("Next time I will ... to improve ...").
+S: Highlight the criteria you will mark first.
+X: Mark the sample against a higher achievement level and explain the difference.
+X: Choose goals that can be checked in the next timed task.
+## 1-5-1
+S: Provide an observation table with CAMELS + D headings and one filled row, and a clip with captions.
+S: Replay the clip once for sound and once for visuals.
+X: Choose the feature that most shapes your response and explain why.
+X: Compare what the clip shows with what it suggests.
+## 1-5-2
+S: Provide the CAMELS + D table pre-labelled and a What / How / Why frame with a completed model.
+S: Offer a technique word bank.
+X: Write a sentence in which two features work together.
+X: Rewrite your Why so that it links to the film's wider message.
+## 1-5-3
+S: Provide a technique-and-effect matching sheet with the first match completed, and the analysis sentence frame.
+S: Choose one feature at a time for the second clip.
+X: Explain why the same technique can have different effects in different clips.
+X: Choose a technique not on the list and justify its effect.
+## 1-5-4
+S: Provide a comparison table with headings (feature / clip 1 / clip 2 / effect) and a comparison starter ("While clip 1 ..., clip 2 ...").
+S: Write the first sentence together.
+X: Add a judgement about which clip is more effective for its audience.
+X: Link the comparison to a theme.
+## 1-6-1
+S: Provide a short fact sheet for each context area and a note-taking template with three headings.
+S: Pair students so each researches one area and teaches the other.
+X: Find a fact that complicates the usual story and explain how.
+X: Predict how context will shape a character's behaviour.
+## 1-6-2
+S: Provide the headings and a linking frame ("Because ..., the film shows ...").
+S: Offer an example of one context-to-film link.
+X: Explain which context fact does the most to explain the film's tension.
+X: Write one link that is surprising and justify it.
+## 1-6-3
+S: Provide a tracking table (moment / technique / effect) with one completed row and a list of tension techniques.
+S: Pause every few minutes so students can complete a row.
+X: Identify the moment where tension peaks and explain why.
+X: Compare the tension built by sound with the tension built by camera.
+## 1-6-4
+S: Provide a positioning frame ("The film positions us to side with Juror 8 by ...") and a quote list for him.
+S: Offer a paragraph plan (What / How / Why).
+X: Challenge the film's position by finding a moment where we could doubt Juror 8.
+X: Explain how a different viewpoint would change the film.
+## 1-7-1
+S: Provide a short list of candidate moments and a justification starter using one CAMELS + D feature.
+S: Replay the scene once.
+X: Choose moments from different parts of the scene and explain how they connect.
+X: Argue which moment is most important and why.
+## 1-7-2
+S: Provide a model paragraph with What / How / Why colour-coded and a plan template.
+S: Write the first sentence together.
+X: Add a link to the film's wider message.
+X: Rewrite the paragraph in a more concise form.
+## 1-7-3
+S: Provide a still-frame checklist (colour / angle / mise-en-scène / body language) and a paragraph frame.
+S: Offer extra time on the frame before writing, in line with adjustment plans.
+X: Predict the scene before and after the frame and use it in your analysis.
+X: Analyse the frame as though it had no dialogue.
+## 1-7-4
+S: Provide a criteria checklist in "I can" language and a goal frame.
+S: Review the marked paragraph with a partner.
+X: Set goals linked to the higher level of the criteria.
+X: Write one goal for planning and one for timing.
+## 1-8-1
+S: Provide a table (dialogue / staging / effect) with a model entry.
+S: Offer the scene with subtitles.
+X: Explain how staging shows power without dialogue.
+X: Compare how two characters use the same space.
+## 1-8-2
+S: Provide a plan card (What / How / Why / quote) and a timer guide.
+S: Offer the criteria card beside the task.
+X: Use a precise technique and link to a wider idea.
+X: Revise your Why to be more specific in the check time.
+## 1-8-3
+S: Provide a letter frame (greeting / introduction / details / questions / sign-off) with sentence starters, and a detail bank.
+S: Read the model aloud before labelling.
+X: Add a specific anecdote that shows your school's character.
+X: Write questions that invite a personal response.
+## 1-8-4
+S: Provide an editing checklist (greeting / tone / paragraphs / punctuation) and a peer suggestion starter.
+S: Edit one paragraph first.
+X: Edit for voice, so the letter sounds like you.
+X: Suggest a change to your partner's letter that improves the connection.
+## 1-9-1
+S: Provide a mind map template with branches and a paragraph plan frame.
+S: Offer a list of possible topics.
+X: Plan a letter that responds to a question the penpal might ask.
+X: Plan one paragraph in a different tone and decide which suits the letter.
+## 1-9-2
+S: Provide a draft frame with a starter for each paragraph and a slang-and-replacement list.
+S: Draft in dot points then expand.
+X: Keep one informal phrase and justify it.
+X: Rewrite the opening so it sounds warmer.
+## 1-9-3
+S: Provide a final checklist and a reflection starter ("I improved ... by ...").
+S: Share a paragraph with a trusted partner.
+X: Suggest an improvement to the partner's paragraph.
+X: Reflect on how the letter would change for a different reader.
+## 2-1-1
+S: Provide a place-memory organiser (place / feeling / detail) and a note-taking frame for Country.
+S: Offer a short glossary for the reading.
+X: Explain how Country differs from landscape.
+X: Link one of your places to the idea of identity.
+## 2-1-2
+S: Provide the poem with landscape and bushman words pre-highlighted and a What / How / Why frame.
+S: Read together before annotating.
+X: Compare the poem's view of the landscape with your own.
+X: Explain who the poem includes and excludes.
+## 2-1-3
+S: Provide the extract with setting highlighted and a comparison table with headings.
+S: Offer a description starter using one technique.
+X: Contrast Lawson's attitude to the bush with Paterson's using precise vocabulary.
+X: Write the description so that the place has an attitude to the person.
+## 2-1-4
+S: Provide a catch-up checklist with each missing item and a first step.
+S: Offer a conference.
+X: Compare the two writers' representations in a short paragraph with a judgement.
+X: Argue which writer is more convincing.
+## 2-2-1
+S: Provide the poem with Country, loss and voice shaded in colours, and a What / How / Why frame.
+S: Read the poem with a recording.
+X: Explain how the poem uses tone to challenge the reader.
+X: Link a single image to the poem's whole message.
+## 2-2-2
+S: Provide a short fact summary with key terms explained, and a table matching facts to lines.
+S: Offer a sentence starter for linking.
+X: Explain how knowing the context changes your first reading.
+X: Choose the line most changed by the context.
+## 2-2-3
+S: Provide a speaker-and-audience organiser and a perspective comparison table with one row completed.
+S: Offer a sentence frame for comparison.
+X: Explain how the audience shapes the voice.
+X: Compare two perspectives on one event.
+## 2-2-4
+S: Provide a plan frame (place / moment / feeling / technique) and a model reflective passage.
+S: Offer a bank of reflective phrases.
+X: Move from description to insight in the final paragraph.
+X: Experiment with a technique from another mentor text.
+## 2-3-1
+S: Provide the extract with images of Country marked and a What / How / Why frame.
+S: Offer a glossary of difficult words.
+X: Explain how making Country alive changes how the reader sees it.
+X: Compare Wright's image with Oodgeroo's.
+## 2-3-2
+S: Provide the model with highlighted links and a before/after frame.
+S: Offer verbs that show a setting acting.
+X: Rewrite so that the setting changes the character's decision.
+X: Explain how the weather or place can reveal feeling.
+## 2-3-3
+S: Provide a CAMELS + D table and a What / How / Why frame with an example.
+S: Replay the scene once.
+X: Compare how the film and the written texts represent place.
+X: Link a feature to the idea of belonging.
+## 2-3-4
+S: Provide a model with the time shift marked and a transition-phrase list.
+S: Plan the two time periods in a two-box organiser.
+X: Make the shift happen through an object or sound.
+X: Explain how the shift changes meaning.
+## 2-4-1
+S: Provide a comparison table with the three texts and headings, and a starter ("Both ... however ...").
+S: Share one idea orally first.
+X: Judge which text represents Country most powerfully and why.
+X: Find a similarity that the writers might not have intended.
+## 2-4-2
+S: Provide a narrative plan (place / character / problem / turning point / ending) with a model completed.
+S: Offer a partner sentence ("This could only happen here because ...").
+X: Plan a setting that reflects the character's feeling.
+X: Rewrite your plan to use a different place and compare.
+## 2-4-3
+S: Provide a recount and reflection pair, with a reflective phrase bank.
+S: Offer a rewrite frame (what happened / what I understand now).
+X: Write a reflection that avoids stating the lesson directly.
+X: Compare two reflective endings.
+## 2-4-4
+S: Provide a catch-up checklist.
+S: Offer a quick conference to restart.
+X: Write the second opening for a different mood and compare.
+X: Explain which opening you would choose for the CAT.
+## 2-5-1
+S: Provide titles with a prompt chart for interpretation (literal / figurative / emotional).
+S: Offer a first interpretation as a model.
+X: Choose an unusual interpretation and justify how it can be sustained.
+X: Link the interpretation to a technique.
+## 2-5-2
+S: Provide the plan frame with prompts and a timer.
+S: Offer a title-to-idea starter.
+X: Plan a twist that fits the title.
+X: Plan a motif.
+## 2-5-3
+S: Provide the plan and a paragraph-starter bank.
+S: Allow a planned break.
+X: Use a technique you have not used before.
+X: Revisit the opening once finished.
+## 2-5-4
+S: Provide a criteria checklist and a redraft frame for one paragraph.
+S: Offer a goal-setting starter.
+X: Redraft a paragraph to a higher level and explain how.
+X: Link goals to the CAT.
+## 2-6-1
+S: Provide the plan frame and a timing guide, and the criteria card.
+S: Offer a starter bank.
+X: Open with a distinctive hook.
+X: Keep a motif visible in the first section.
+## 2-6-2
+S: Provide a proofreading checklist and a timer.
+S: Allow the ending to be planned in dot points first.
+X: Use the check time to sharpen one sentence for imagery.
+X: Reread for consistency of voice.
+## 2-6-3
+S: Provide the criteria in "I can" language and a self-assessment table.
+S: Compare with a model annotated for the first two criteria.
+X: Identify what would lift your piece to the next level.
+X: Link your own piece to the criteria with a quote.
+## 2-6-4
+S: Provide a comparison frame (first piece / CAT) and a reflection starter.
+S: Offer a list of skills to choose from.
+X: Explain how a specific technique improved your writing.
+X: Predict what you will focus on next.
+## 2-7-1
+S: Provide a checklist starter with five items to build from, and a marked sample with one item checked.
+S: Pair students to compare checklists.
+X: Add features that distinguish strong narratives.
+X: Mark a sample against your own checklist and note the gaps.
+## 2-7-2
+S: Provide titles with a quick interpretation grid.
+S: Offer a first interpretation as a model.
+X: Compare interpretations by how many techniques they allow.
+X: Justify your choice in one sentence.
+## 2-7-3
+S: Provide a plan frame and a timer guide.
+S: Offer a starter bank.
+X: Use the first minute to choose an unusual structure.
+X: Reread for a consistent motif.
+## 2-7-4
+S: Provide the criteria checklist and a goal starter.
+S: Review one paragraph first.
+X: Mark your piece against a higher level.
+X: Choose goals that include a specific technique.
+## 2-8-1
+S: Provide the grid with names and one row completed and a timeline with cards to order.
+S: Offer a quote list.
+X: Link turning points to changes in a juror's attitude.
+X: Explain which turning point matters most.
+## 2-8-2
+S: Provide the still frame with CAMELS + D checklist and the What / How / Why frame.
+S: Complete one feature together.
+X: Use two features in one analytical sentence.
+X: Link the analysis to the film's message.
+## 2-8-3
+S: Provide a paragraph frame and a timer.
+S: Offer a checklist for the three parts.
+X: Use precise metalanguage.
+X: Link the paragraph to context.
+## 2-8-4
+S: Provide the criteria checklist and a next-steps frame.
+S: Review with a partner.
+X: Choose next steps that target the higher level.
+X: Rewrite one sentence to improve it.
+## 2-10-1
+S: Provide a labelled model speech and the criteria in student-friendly language.
+S: Read the model aloud.
+X: Explain how the model's structure serves its message.
+X: Predict which criterion will be hardest.
+## 2-10-2
+S: Provide a rating grid (interest / evidence / audience) and a list of possible topics.
+S: Offer a reason starter ("This is worth arguing for because ...").
+X: Choose the topic that needs the strongest evidence and plan how to find it.
+X: Consider the audience's likely view.
+## 2-10-3
+S: Provide a central message frame ("I want my audience to believe ... because ...").
+S: Offer a model.
+X: Make the message more specific by adding who it affects.
+X: Test it against an objection.
+## 2-10-4
+S: Provide a feedback starter ("Your message was clear when ... I wonder ...").
+S: Share in a small group.
+X: Record the feedback and decide which to act on.
+X: Offer feedback linked to the criteria.
+## 2-11-1
+S: Provide a source checklist (author / purpose / date / evidence) and a recording frame.
+S: Pre-select two sources.
+X: Compare two sources on bias.
+X: Find evidence that answers an objection.
+## 2-11-2
+S: Provide the plan with prompts and an evidence check box beside each argument.
+S: Complete one argument together.
+X: Rank the arguments and justify the order.
+X: Plan the counter-argument.
+## 2-11-3
+S: Provide an opening starter and a feedback frame for the pair.
+S: Practise in a smaller group.
+X: Deliver the opening without notes.
+X: Adjust tone for the audience.
+## 2-11-4
+S: Provide a catch-up checklist.
+S: Offer a conference.
+X: Practise the opening with a different tone and compare.
+X: Add a hook and test it.
+## 3-1-1
+S: Provide the criteria in "I can" language and a change starter.
+S: Offer a conference on the hardest criterion.
+X: Plan how to show the hardest criterion in the speech.
+X: Write a second change.
+## 3-1-2
+S: Provide a cue-card template with headings and a rehearsal timer.
+S: Practise the first card only.
+X: Reduce cue cards to keywords and rehearse.
+X: Time and adjust each section.
+## 3-1-3
+S: Provide a delivery card (pace / volume / pause) and a feedback frame.
+S: Choose one paragraph first.
+X: Match each delivery style to an emotion.
+X: Choose which style best suits your message.
+## 3-1-4
+S: Provide a cue-card checklist and a calming routine card.
+S: Offer a smaller audience or an early slot.
+X: Respond to an audience question after the speech.
+X: Reflect on one change you would make.
+## 3-2-1
+S: Provide a match-up with picture clues and a highlighter for the contention.
+S: Offer a tone card (calm / angry / urgent).
+X: Explain how tone changes the contention's effect.
+X: Rewrite the paragraph in a different tone.
+## 3-2-2
+S: Provide the contention frame ("The writer contends that ...") and an argument map.
+S: Read the article aloud first.
+X: Explain how the writer's choice of arguments supports the contention.
+X: Identify an argument that is weaker and explain why.
+## 3-2-3
+S: Provide a rating grid (evidence / logic / audience appeal) and a justification starter.
+S: Offer one argument as a model.
+X: Rewrite a weak argument to be stronger.
+X: Rank the arguments and defend it.
+## 3-2-4
+S: Provide a contention frame and a list of issues.
+S: Improve one weak contention together.
+X: Write a contention that is arguable both ways.
+X: Make a contention more precise.
+## 3-3-1
+S: Provide a list of techniques with definitions and a purpose-matching sheet.
+S: Offer a first match as a model.
+X: Explain why a technique can serve different purposes.
+X: Choose the technique you would use for a teenage audience.
+## 3-3-2
+S: Provide technique cards with examples and a strong/weak frame.
+S: Pair for the picture reading.
+X: Explain when a technique fails.
+X: Link a technique to a feeling.
+## 3-3-3
+S: Provide the scaffold for the analytical sentence (technique / example / effect) and a model.
+S: Offer a word bank of effects.
+X: Evaluate how well the image persuades and justify.
+X: Rewrite the sentence with a more precise effect.
+## 3-3-4
+S: Provide a paragraph frame and a technique list with examples.
+S: Write one technique at a time.
+X: Use two techniques in one sentence.
+X: Identify the technique your partner used that you would not choose.
+## 3-4-1
+S: Provide an element list (colour / layout / people / words) and a description frame.
+S: Annotate the image together.
+X: Explain how the elements work together.
+X: Predict how the image would change with one element removed.
+## 3-4-2
+S: Provide a positioning frame (gaze / angle / distance) and a What / How / Why model.
+S: Complete one element together.
+X: Compare how two elements position the viewer.
+X: Explain how the viewer is invited to feel.
+## 3-4-3
+S: Provide a before/after table for the cover-and-uncover task.
+S: Offer a sentence starter for the analysis.
+X: Explain what each adds that the other cannot.
+X: Choose the stronger element and justify.
+## 3-4-4
+S: Provide a plan frame and a paragraph starter.
+S: Write the first sentence together.
+X: Link the visual to the intended audience.
+X: Evaluate how effective the visual is.
+## 3-5-1
+S: Provide the annotation guide (contention / tone / audience) and a tone word bank.
+S: Read the article in sections.
+X: Evaluate how well the contention fits the audience.
+X: Compare tone words precisely.
+## 3-5-2
+S: Provide the technique table and a sentence frame with a model.
+S: Complete two annotations together.
+X: Choose the techniques that most affect the audience and justify.
+X: Link the effects to the contention.
+## 3-5-3
+S: Provide the planning frame and a What / How / Why paragraph model.
+S: Plan together first.
+X: Choose a less obvious argument to analyse.
+X: Integrate a quote smoothly.
+## 3-5-4
+S: Provide a technique list and a paragraph frame.
+S: Annotate one section first.
+X: Compare two techniques in one paragraph.
+X: Link the paragraph to the audience.
+## 3-6-1
+S: Provide the annotation and plan frame and the criteria card.
+S: Allow planned breaks in line with adjustment plans.
+X: Choose the most persuasive moments and justify the ranking.
+X: Link each paragraph to a change in tone.
+## 3-6-2
+S: Provide the board reminder and a checkpoint list.
+S: Offer a conclusion starter.
+X: Use the last fifteen minutes to strengthen one explanation.
+X: Check that each effect is linked to the audience.
+## 3-6-3
+S: Provide a fact-finding sheet with headings and a source.
+S: Offer a sentence starter for sharing.
+X: Explain how one fact shaped his writing.
+X: Compare his world with ours.
+## 3-6-4
+S: Provide a timeline template with key dates and a fact sheet.
+S: Pair for the research.
+X: Explain which event matters most to the play.
+X: Connect context to the opening scene.
+## 3-7-1
+S: Provide a modern-language summary of the scene and the quote with key words glossed, and a What / How / Why frame.
+S: Assign parts so every student has a short role.
+X: Explain how the metaphor insults the crowd.
+X: Perform the line two ways and discuss.
+## 3-7-2
+S: Provide a summary and a gloss for the quote, and a What / How / Why frame.
+S: Offer a persuasion tracker for Cassius.
+X: Explain how Cassius uses flattery and challenge together.
+X: Judge whether Brutus is persuaded or already convinced.
+## 3-7-3
+S: Provide a summary of the storm and a gloss for the quote, and a What / How / Why frame.
+S: Offer a mood list.
+X: Explain how the storm reflects the political storm.
+X: Compare two characters' responses to the storm.
+## 3-7-4
+S: Provide a summary and a gloss for the quote, and a Brutus's reasons list.
+S: Offer a frame for the close reading.
+X: Explain how Brutus justifies murder to himself.
+X: Judge whether his reasons are convincing.
+## 3-8-1
+S: Provide a scene summary and a gloss for the quote, and a persuasion tracker for Decius.
+S: Offer a frame for the close reading.
+X: Explain how Decius flatters Caesar.
+X: Compare Caesar's fear with his public image.
+## 3-8-2
+S: Provide a summary of the assassination and a gloss for the quote, and a frame.
+S: Offer a list of Antony's emotions.
+X: Explain how Antony's words foreshadow what follows.
+X: Compare how Antony and Brutus speak after the death.
+## 3-8-3
+S: Provide a technique list and the speeches with techniques highlighted, and a comparison table.
+S: Offer a starter for the quote.
+X: Explain how Antony's speech turns the crowd and which technique does the most.
+X: Compare the effect of the two speeches on the crowd.
+## 3-8-4
+S: Provide a scene summary and a gloss for the quote, and a frame.
+S: Offer a cause-and-effect chain.
+X: Explain how Antony's speech leads to violence.
+X: Judge who is responsible.
+## 3-9-1
+S: Provide a summary and a gloss for the quote, and a frame.
+S: Offer a leadership word bank.
+X: Explain how the strain shows Brutus's weakness.
+X: Compare Brutus and Cassius as leaders.
+## 3-9-2
+S: Provide a summary and a gloss for the quote, and a frame.
+S: Offer a list of emotions in the quarrel.
+X: Explain how the reconciliation changes our view of Brutus.
+X: Compare the quarrel with the earlier meeting.
+## 3-9-3
+S: Provide a summary and a gloss for the quote, and a frame.
+S: Offer a list of the battle plans.
+X: Explain how the farewell shows the characters' fate.
+X: Judge whether the tension is between armies or friends.
+## 3-9-4
+S: Provide a summary and a gloss for the quote, and a frame.
+S: Offer a timeline of the battle.
+X: Explain how misunderstanding drives the tragedy.
+X: Judge whether Cassius's death is avoidable.
+## 3-10-1
+S: Provide a summary and a gloss for the quote, and a frame.
+S: Offer a loyalty word bank.
+X: Explain how Lucilius's action shows loyalty.
+X: Compare loyalty here with earlier scenes.
+## 3-10-2
+S: Provide a summary and a gloss for the quote, and a frame.
+S: Offer a list of judgements on Brutus.
+X: Explain whether Antony's judgement of Brutus is fair.
+X: Link the ending to the title's tragedy.
+## 3-10-3
+S: Provide a table (camera / setting / costume / sound) with an example and a list of questions.
+S: Pause after each scene for notes.
+X: Judge whether the film's interpretation is faithful.
+X: Compare two directors' choices.
+## 3-10-4
+S: Provide a comparison table with headings and an evaluation frame.
+S: Offer a starter ("The film interprets ... differently by ...").
+X: Evaluate which version better serves the play's themes.
+X: Argue for a different casting or setting.
+## 4-1-1
+S: Provide a ten-sentence frame with act headings and a timeline template with quote prompts.
+S: Retell in pairs by act.
+X: Retell in five sentences and decide what is essential.
+X: Choose the quote that best sums up each act.
+## 4-1-2
+S: Provide the theme grid with a completed row and a list of themes.
+S: Offer a quote bank.
+X: Link two themes together.
+X: Argue which theme is most relevant now.
+## 4-1-3
+S: Provide a prompt breakdown frame and a contention starter.
+S: Complete one prompt together.
+X: Write a contention that qualifies the prompt.
+X: Choose arguments that build in order.
+## 4-1-4
+S: Provide a planning frame with each box labelled and a model plan.
+S: Offer a link-back sentence starter.
+X: Plan with a counter-argument.
+X: Choose evidence that links two themes.
+## 4-2-1
+S: Provide a model introduction with parts labelled and a frame.
+S: Offer sentence starters for the contention.
+X: Write the introduction with an original hook.
+X: Compare two introductions and justify.
+## 4-2-2
+S: Provide a model paragraph with parts coloured and a frame.
+S: Offer a quote with a gloss.
+X: Embed the quote smoothly.
+X: Extend the Why to link to the contention.
+## 4-2-3
+S: Provide a strong and weak conclusion with notes and a frame.
+S: Offer a starter bank.
+X: End with a final judgement.
+X: Echo the introduction.
+## 4-2-4
+S: Provide the model with the parts labelled and an improvement list.
+S: Pair for the comparison.
+X: Evaluate the model's weak spot.
+X: Plan a rewrite of your own draft.
+## 4-3-1
+S: Provide an introduction frame and a timer.
+S: Offer a model.
+X: Write for a harder prompt.
+X: Give feedback linked to criteria.
+## 4-3-2
+S: Provide a paragraph frame and a checklist.
+S: Write one paragraph first.
+X: Make the second paragraph link back to the first.
+X: Use a quote from a different act.
+## 4-3-3
+S: Provide a plan frame and a timing guide.
+S: Offer a checklist for the response.
+X: Use the last minutes to strengthen the conclusion.
+X: Check each paragraph links to the contention.
+## 4-3-4
+S: Provide the criteria checklist and a goal starter.
+S: Review one paragraph first.
+X: Choose goals linked to the higher level.
+X: Mark with a partner and compare.
+## 4-4-1
+S: Provide a theme plan frame and the criteria card.
+S: Offer a starter bank.
+X: Choose an original theme angle.
+X: Open with a distinctive hook.
+## 4-4-2
+S: Provide the paragraph frame and quote bank within reach.
+S: Allow planned breaks in line with adjustment plans.
+X: Use evidence from different acts.
+X: Link paragraphs with a developing argument.
+## 4-4-3
+S: Provide a proofreading checklist and a conclusion starter.
+S: Offer a quiet space.
+X: Use the proofreading time to improve a sentence's precision.
+X: Check the contention is sustained.
+## 4-4-4
+S: Provide feedback in a highlighted form and a goal frame, and a revision sheet template.
+S: Select two quotes to learn.
+X: Link feedback to a specific change.
+X: Create a revision question for a partner.
+## 4-5-1
+S: Provide a plan frame and a structure checklist.
+S: Offer a model plan.
+X: Plan with a counter-argument.
+X: Compare two plans.
+## 4-5-2
+S: Provide a quiz with word banks and a revision sheet template.
+S: Pair for the quiz.
+X: Write quiz questions for a partner.
+X: Link characters and themes in the sheet.
+## 4-5-3
+S: Provide a plan frame and a timer.
+S: Offer a checklist.
+X: Plan for the harder prompt.
+X: Give peer feedback that links to criteria.
+## 4-5-4
+S: Provide a reflection grid (confident / unsure) and a goal starter.
+S: Offer a conference.
+X: Set goals that include a specific quote or technique.
+X: Choose a final practice task.
+## 4-7-1
+S: Provide an elements checklist (character / setting / problem / ending) and a brainstorm template.
+S: Offer a list of idea prompts.
+X: Choose elements for an unusual story.
+X: Explain why the story would not work with one element changed.
+## 4-7-2
+S: Provide a character profile template and a sensory prompt list.
+S: Offer a model description.
+X: Reveal character through a setting detail.
+X: Write the setting so it changes during the story.
+## 4-7-3
+S: Provide a plan and a paragraph-starter bank.
+S: Draft in sections with a checkpoint.
+X: Use a technique from a mentor text.
+X: Experiment with an unconventional structure.
+## 4-7-4
+S: Provide a revision checklist and a feedback frame.
+S: Revise one paragraph first.
+X: Revise for voice.
+X: Offer feedback that suggests a technique.

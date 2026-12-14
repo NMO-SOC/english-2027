@@ -1,7 +1,10 @@
 # Copy the newest Word file from each unit's "Assessments & Rubrics" folder into assessments/<plan>/ and
 # write the unit -> file map into template.html (ASSESS_FILES). Then run build.py on the plans.
 # Usage: python sync_assessments.py
-import re,json,shutil,os,glob
+import re,json,shutil,os,glob,docx
+# a guide-only stub (a short document with no task or rubric) is not offered for download
+def is_stub(p):
+    d=docx.Document(p); return len(d.paragraphs)<=12 and not d.tables
 ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
 tpl=open("template.html",encoding="utf-8",newline="").read()
 fol=json.loads(re.search(r"const CM_FOLDERS=(\{.*?\n\});",tpl,re.S).group(1))
@@ -16,7 +19,9 @@ for code,units in fol.items():
            if not os.path.basename(p).startswith("~$")]
         if (code,unit) in PICK: c=[os.path.join(base,*PICK[(code,unit)].split("/"))]
         if not c: print("none ",code,unit); continue
-        p=max(c,key=os.path.getmtime); d=os.path.join("assessments",code); os.makedirs(d,exist_ok=True)
+        p=max(c,key=os.path.getmtime)
+        if is_stub(p): print("stub ",code,unit); continue
+        d=os.path.join("assessments",code); os.makedirs(d,exist_ok=True)
         shutil.copy2(p,d); out.setdefault(code,{})[unit]=f"assessments/{code}/{os.path.basename(p)}"
         print("ok   ",code,unit,"<-",os.path.basename(p))
 # Years 11 and 12: files are chosen by hand, keyed by the SAC tile's week (term--week)

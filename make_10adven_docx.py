@@ -1,18 +1,19 @@
-# Writes the Year 10 Advanced lesson plans (lessonplans/10ADVEN1.js) as Word files, one per unit, into the drive's Lesson Plans folders.
-# Same layout the school's files use: "Lesson N: title", a "Term N, Week N, Lesson I" line, then a logo row and L/E/A/R/N rows. Run: python make_10adven_docx.py [--write]
+# Writes the Year 9 or Year 10 Advanced lesson plans (lessonplans/<code>.js) as Word files, one per unit, into the drive's Lesson Plans folders.
+# Same layout the school's files use: "Lesson N: title", a "Term N, Week N, Lesson I" line, then a logo row and L/E/A/R/N rows. Run: python make_10adven_docx.py 09ADVEN1|10ADVEN1 [--write]
 import json,re,sys,os,zipfile,io
 from docx import Document
 from docx.shared import Pt,Cm
-ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year 10\Advanced English"
+CODE=sys.argv[1]
+ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year "+("9" if CODE.startswith("09") else "10")+"\Advanced English"
 LOGO_SRC=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year 9\Advanced English"  # unused; logo comes from the site file
-js=open("lessonplans/10ADVEN1.js",encoding="utf-8").read()
+js=open(f"lessonplans/{CODE}.js",encoding="utf-8").read()
 logo=re.search(r'LESSON_LOGO="data:image/png;base64,([^"]+)"',js).group(1)
 plans=json.loads(re.search(r"window\.LESSON_PLANS=(\{.*\});",js,re.S).group(1))
 import base64
 key=lambda k:[int(x) for x in k.split("-")]
 ordered=sorted(plans,key=key)
 # (folder under ROOT, file name, first slot, last slot)
-UNITS=[("Semester 1/1. Rear Window","10ADVEN1 - Personal Text Response Essay (Rear Window) - Lesson Plans.docx","1-2-1","1-4-2"),
+UNITS10=[("Semester 1/1. Rear Window","10ADVEN1 - Personal Text Response Essay (Rear Window) - Lesson Plans.docx","1-2-1","1-4-2"),
  ("Semester 1/2. English Conventions","10ADVEN1 - English Conventions - Lesson Plans.docx","1-4-3","1-8-4"),
  ("Semester 1/3. Love Framework of Ideas","10ADVEN1 - Love Framework of Ideas - Lesson Plans.docx","1-9-1","2-6-4"),
  ("Semester 1/3. Love Framework of Ideas","10ADVEN1 - Semester 1 Exam Revision - Lesson Plans.docx","2-7-1","2-8-4"),
@@ -20,6 +21,15 @@ UNITS=[("Semester 1/1. Rear Window","10ADVEN1 - Personal Text Response Essay (Re
  ("Semester 2/2. Early Modern English","10ADVEN1 - Early Modern English - Lesson Plans.docx","3-3-1","3-5-4"),
  ("Semester 2/3. Macbeth","10ADVEN1 - Analytical Text Response Essay (Macbeth) - Lesson Plans.docx","3-6-1","4-3-4"),
  ("Semester 2/3. Macbeth","10ADVEN1 - Semester 2 Exam Revision and Film Analysis - Lesson Plans.docx","4-4-1","4-7-4")]
+UNITS09=[("Semester 1/1. NAPLAN Practice","09ADVEN1 - NAPLAN Practice - Lesson Plans.docx","1-2-1","1-4-4"),
+ ("Semester 1/2. Scene Analysis (12 Angry Men)","09ADVEN1 - Scene Analysis (12 Angry Men) - Lesson Plans.docx","1-5-1","1-8-2"),
+ ("Semester 1/3. Crafting Texts","09ADVEN1 - Crafting Texts - Lesson Plans.docx","1-8-3","2-6-4"),
+ ("Semester 1/3. Crafting Texts","09ADVEN1 - Semester 1 Exam Revision - Lesson Plans.docx","2-7-1","2-8-4"),
+ ("Semester 2/1. Oral Presentation","09ADVEN1 - Oral Presentation - Lesson Plans.docx","2-10-1","3-1-4"),
+ ("Semester 2/2. Analysing Argument","09ADVEN1 - Analysing Argument - Lesson Plans.docx","3-2-1","3-6-2"),
+ ("Semester 2/3. Julius Caesar","09ADVEN1 - Analytical Text Response Essay (Julius Caesar) - Lesson Plans.docx","3-6-3","4-4-4"),
+ ("Semester 2/3. Julius Caesar","09ADVEN1 - Semester 2 Exam Revision and Creative Writing - Lesson Plans.docx","4-5-1","4-7-4")]
+UNITS=UNITS09 if CODE.startswith("09") else UNITS10
 ROM={1:"Lesson I",2:"Lesson II",3:"Lesson III",4:"Lesson IV"}
 def fill(cell,paras):
     cell.paragraphs[0]._element.getparent().remove(cell.paragraphs[0]._element)

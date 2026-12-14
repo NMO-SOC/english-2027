@@ -10,6 +10,7 @@ FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09
               "Year 9/English/Semester 2/2. Animal Farm/Lesson Plans/09EN - Animal Farm Analytical Essay - Lesson Plans.docx",
               "Year 9/English/Semester 2/1. Creative Writing (Memoir)/Lesson Plans/09EN - Creative Writing (Memoir) - Lesson Plans.docx"],
        "10ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\10ADVEN\End of Year\LP.docx"],
+       "09ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\09ADVEN1\End of Year\LPs.docx"],
        "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx"]}
 ROMAN={"I":1,"II":2,"III":3,"IV":4,"Ad libitum":4}   # the fourth slot of a short week is labelled Ad libitum
 def runs(p):
@@ -124,25 +125,34 @@ def parse_v4(path):
 # MAP_10ADV says which 2026 lesson fills which 2027 slot (only lessons whose content is the same); the Learning Clarity row is rebuilt from the site's own entries.
 MAP_10ADV={26:"1-4-3",27:"1-4-4",28:"1-5-1",29:"1-5-2",30:"1-5-3",31:"1-5-4",32:"1-6-1",33:"1-6-2",34:"1-6-3",35:"1-6-4",36:"1-7-1",41:"1-7-2",37:"1-7-3",
            3:"1-9-2",43:"1-9-1",44:"2-1-1",45:"2-1-2",46:"2-1-3",47:"2-2-1"}
+MAP_09ADV={"1-2-3":18,"1-3-1":19,"1-3-2":20,"1-4-3":24,"3-1-4":57,"3-2-1":71,"3-2-2":75,"3-3-2":72,"3-3-3":73,"3-5-1":80,"3-5-2":81,"3-5-3":85,"3-6-1":90,"3-6-2":91}
+FIX_09ADV=[(" is due today, Monday 3 August"," is due today"),("S2_09ADVEN_CAT1: Analysing Argument, due today, Monday 3 August","CAT 2: Analysing Argument"),("S2_09ADVEN_CAT1","CAT 2")]
 def parse_v5(path):
+    code,html,mp,more,fix=("09ADVEN1","09ADVEN1.html",{v:k for k,v in MAP_09ADV.items()},"lp_09adven_draft",FIX_09ADV) if path.endswith("LPs.docx") else ("10ADVEN1","10ADVEN1.html",MAP_10ADV,"lp_10adven_draft",[])
     body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
     text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
-    site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open("10ADVEN1.html",encoding="utf-8").read()).group(1))
+    site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open(html,encoding="utf-8").read()).group(1))
     out={};i=-1;want=None
     for k in body:
-        if k.tag==W+"p" and re.match(r"\w+day, \d",text(k).replace("\xa0"," ")): i+=1; want=MAP_10ADV.get(i)
+        if k.tag==W+"p" and re.match(r"\w+day, \d",text(k).replace("\xa0"," ")): i+=1; want=mp.get(i)
         elif k.tag==W+"tbl" and want:
             rows=[]
             for tr in k.findall(W+"tr")[1:]:
                 tc=tr.findall(W+"tc")
                 if len(tc)<3: continue
                 lab=text(tc[1]).strip(); ps=[para(p) for p in tc[2].findall(W+"p") if text(p).strip()]
-                rows.append({"k":text(tc[0]).strip(),"label":RELABEL.get(lab,lab),"p":ps})
+                rows.append({"k":text(tc[0]).strip() or "LEARN"[len(rows)],"label":RELABEL.get(lab,lab),"p":ps})
+            for r_ in rows:
+                for p_ in r_["p"]:
+                    for run in p_["r"]:
+                        for a_,b_ in fix: run[1]=run[1].replace(a_,b_)
+                    if code=="09ADVEN1" and "To Kill a Mockingbird" in "".join(x[1] for x in p_["r"]):   # 2026's next unit; 2027's is Julius Caesar
+                        p_["r"]=[[False,"Looking ahead: our next unit is Julius Caesar by William Shakespeare. In the next lesson we research Shakespeare and his times."]]
             li,sc,dn=(site[f"{want}-{x}"] for x in ("li","sc","dn")); H=lambda t:{"r":[[True,t]]}
             rows[0]["p"]=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]
             out[want]={"n":int(want.split("-")[2]),"title":site.get(f"{want}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":rows}; want=None
-    from lp_10adven_draft import MORE
-    for key,rs in {**DRAFT_10ADV,**MORE}.items():
+    MORE=__import__(more).MORE
+    for key,rs in {**(DRAFT_10ADV if code=="10ADVEN1" else {}),**MORE}.items():
         li,sc,dn=(site[f"{key}-{x}"] for x in ("li","sc","dn")); H=lambda t:{"r":[[True,t]]}
         L={"k":"L","label":"Learning Clarity","p":[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]}
         out[key]={"n":int(key.split("-")[2]),"title":site.get(f"{key}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":[L]+[_row(*r) for r in rs]}
@@ -178,7 +188,7 @@ DRAFT_10ADV={
  ("R","Reflect",["What part of your response are you proudest of? What would you improve with more time?"]),
  ("N","Next steps",["Hand in your work. Next lessons begin the English conventions unit: sentence types."])]}
 def parse_any(path):
-    if path.endswith("LP.docx"): return parse_v5(path)
+    if path.endswith(("LP.docx","LPs.docx")): return parse_v5(path)
     return parse_v4(path) if "Walter" in path else parse_v2(path) if "Animal Farm" in path else parse_v3(path) if "Memoir" in path else parse(path)
 def parse_v3(path):
     # Third style (Memoir): one table per lesson; row 0 holds the title and a "Term N, Week N, Lesson X" line, then L, E, A, R and N rows

@@ -1,0 +1,54 @@
+# Writes the Year 10 Advanced lesson plans (lessonplans/10ADVEN1.js) as Word files, one per unit, into the drive's Lesson Plans folders.
+# Same layout the school's files use: "Lesson N: title", a "Term N, Week N, Lesson I" line, then a logo row and L/E/A/R/N rows. Run: python make_10adven_docx.py [--write]
+import json,re,sys,os,zipfile,io
+from docx import Document
+from docx.shared import Pt,Cm
+ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year 10\Advanced English"
+LOGO_SRC=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year 9\Advanced English"  # unused; logo comes from the site file
+js=open("lessonplans/10ADVEN1.js",encoding="utf-8").read()
+logo=re.search(r'LESSON_LOGO="data:image/png;base64,([^"]+)"',js).group(1)
+plans=json.loads(re.search(r"window\.LESSON_PLANS=(\{.*\});",js,re.S).group(1))
+import base64
+key=lambda k:[int(x) for x in k.split("-")]
+ordered=sorted(plans,key=key)
+# (folder under ROOT, file name, first slot, last slot)
+UNITS=[("Semester 1/1. Rear Window","10ADVEN1 - Personal Text Response Essay (Rear Window) - Lesson Plans.docx","1-2-1","1-4-2"),
+ ("Semester 1/2. English Conventions","10ADVEN1 - English Conventions - Lesson Plans.docx","1-4-3","1-8-4"),
+ ("Semester 1/3. Love Framework of Ideas","10ADVEN1 - Love Framework of Ideas - Lesson Plans.docx","1-9-1","2-6-4"),
+ ("Semester 1/3. Love Framework of Ideas","10ADVEN1 - Semester 1 Exam Revision - Lesson Plans.docx","2-7-1","2-8-4"),
+ ("Semester 2/1. Oral Presentation","10ADVEN1 - Oral Presentation - Lesson Plans.docx","2-10-1","3-2-4"),
+ ("Semester 2/2. Early Modern English","10ADVEN1 - Early Modern English - Lesson Plans.docx","3-3-1","3-5-4"),
+ ("Semester 2/3. Macbeth","10ADVEN1 - Analytical Text Response Essay (Macbeth) - Lesson Plans.docx","3-6-1","4-3-4"),
+ ("Semester 2/3. Macbeth","10ADVEN1 - Semester 2 Exam Revision and Film Analysis - Lesson Plans.docx","4-4-1","4-7-4")]
+ROM={1:"Lesson I",2:"Lesson II",3:"Lesson III",4:"Lesson IV"}
+def fill(cell,paras):
+    cell.paragraphs[0]._element.getparent().remove(cell.paragraphs[0]._element)
+    for p in paras or [{"r":[]}]:
+        para=cell.add_paragraph(style="List Bullet" if p.get("b") else None)
+        if p.get("n"): para.add_run(p["n"]+" ")
+        for b,t in p["r"]:
+            r=para.add_run(t); r.bold=bool(b)
+        if not p["r"]: para.add_run("")
+def make(first,last,fn):
+    d=Document(); d.styles["Normal"].font.size=Pt(10); n=0
+    for k in ordered:
+        if not (key(first)<=key(k)<=key(last)): continue
+        n+=1; p=plans[k]; t,w,i=map(int,k.split("-"))
+        title=p.get("title") or re.sub(r"^We will ","",p.get("li","")).rstrip(".").capitalize()
+        d.add_heading(f"Lesson {n}: {title}",level=2)
+        d.add_paragraph(f"Term {t}, Week {w}, {ROM[i] if i<4 or True else ''}")
+        tb=d.add_table(rows=1+len(p["rows"]),cols=3); tb.style="Table Grid"
+        c=tb.rows[0].cells[0].merge(tb.rows[0].cells[2]); c.paragraphs[0].add_run().add_picture(io.BytesIO(base64.b64decode(logo)),width=Cm(4))
+        for r,row in zip(tb.rows[1:],p["rows"]):
+            r.cells[0].text=row["k"]; r.cells[1].text=row["label"]; fill(r.cells[2],row["p"])
+            for c in r.cells[:2]:
+                for run in c.paragraphs[0].runs: run.bold=True
+            r.cells[0].width=Cm(1.2); r.cells[1].width=Cm(2.8); r.cells[2].width=Cm(12.5)
+        d.add_page_break()
+    d.save(fn); return n
+write="--write" in sys.argv
+for folder,name,a,b in UNITS:
+    dest=os.path.join(ROOT,*folder.split("/"),"Lesson Plans",name)
+    print(("WRITE " if write else "DRY   ")+dest.replace(ROOT,"…"),"(exists!)" if os.path.exists(dest) else "")
+    if write:  # replaces the earlier generated LI/SC/Do Now files of the same name
+        os.makedirs(os.path.dirname(dest),exist_ok=True); print("  lessons:",make(a,b,dest))

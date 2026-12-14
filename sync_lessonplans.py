@@ -12,6 +12,7 @@ FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09
        "10ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\10ADVEN\End of Year\LP.docx"],
        "09ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\09ADVEN1\End of Year\LPs.docx"],
        "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx",
+              r"C:\Users\NMO\Downloads\Year 7 Term 1 English lessons Coraline.docx",
               r"C:\Users\NMO\Downloads\year7week4\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 3.docx",
               r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 3.docx",
               *[rf"C:\Users\NMO\Downloads\year7week4\week 5 term 2\Week6Term2\L{i}.docx" for i in (1,2,3,4)],
@@ -226,7 +227,53 @@ def parse_v6(path):
     L=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]+rows["L"]
     labels=dict(L="Learning Clarity",E="Explain",A="Application",R="Reflect",N="Next steps")
     return {key:{"n":n,"title":site.get(f"{key}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":[{"k":k,"label":labels[k],"p":(L if k=="L" else rows[k])} for k in "LEARN"]}}
+def parse_v7(path):
+    # Seventh style (Year 7 Coraline, Term 1): one Word file of 22 lessons in order; each has a "Learning Clarity" heading (the title heading before it, if any, starts the lesson)
+    # and E / A / R / N marker headings. The lessons fill the Coraline slots in SLOTS_CORALINE in order; the plan keeps the document's own Learning Clarity content.
+    body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
+    text=lambda e:"".join(t.text or "" for t in e.iter(W+"t"))
+    def sty(k):
+        p=k.find(W+"pPr"); s=p.find(W+"pStyle") if p is not None else None
+        return s.get(W+"val") if s is not None else ""
+    items=[]
+    for k in body:
+        if k.tag==W+"p":
+            if text(k).strip(): items.append(("p",sty(k),text(k).strip(),k))
+        elif k.tag==W+"tbl":
+            items.append(("t","",[["; ".join(text(p).strip() for p in tc.findall(W+"p") if text(p).strip()) for tc in tr.findall(W+"tc")] for tr in k.findall(W+"tr")],k))
+    LS=lambda x:x[0]=="p" and re.match(r"(L \u2014 )?Learning Clarity$|\u2014 Learning Clarity$",x[2])
+    TI=lambda x:x[0]=="p" and x[1]=="Heading1" and re.match(r"(Lesson (\d+|[IV]+)\s*[:\u2014]|Coraline\u2019s Character$)",x[2])
+    ls=[i for i,x in enumerate(items) if LS(x)]; bounds=[]
+    for n,i in enumerate(ls):
+        tt=[j for j in range(max(0,i-8),i) if TI(items[j])]
+        bounds.append(tt[-1] if tt and (n==0 or tt[-1]>ls[n-1]) else i)
+    bounds.append(len(items))
+    site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open("07EN.html",encoding="utf-8").read()).group(1))
+    H=lambda t:{"r":[[True,t]]}; out={}
+    for n,key in enumerate(SLOTS_CORALINE):
+        rows={k:[] for k in "LEARN"}; sec="L"; first=True
+        for x in items[bounds[n]:bounds[n+1]]:
+            if x[0]=="t":
+                for i,r in enumerate(x[2]): rows[sec].append({"r":[[True," | ".join(r)]]} if i==0 else {"b":1,"r":[[False," | ".join(r)]]})
+                continue
+            tx=x[2]
+            if first and (TI(x) or LS(x)): first=False; 
+            if TI(x) or LS(x): continue
+            m=re.match(r"([EARN]) \u2014 ",tx)
+            if m: sec=m.group(1); continue
+            if re.match(r"L \u2014 ",tx): continue
+            m=re.match(r"Learning Intention:\s*(.+)",tx)
+            if sec=="L" and m and x[1] in ("","Normal"): rows["L"]+= [H("Learning Intention"),{"r":[[False,m.group(1)]]}]; continue
+            d=para(x[3]); bul=x[1].startswith("List")
+            if x[1].startswith("Heading"): d={"r":[[True,tx]]}
+            elif bul and not d.get("b"): d={"b":1,"r":d["r"]}
+            rows[sec].append(d)
+        labels=dict(L="Learning Clarity",E="Explain",A="Application",R="Reflect",N="Next steps")
+        out[key]={"n":n+1,"title":site.get(f"{key}-title",""),"li":site.get(f"{key}-li",""),"sc":[],"dn":"","rows":[{"k":k,"label":labels[k],"p":rows[k]} for k in "LEARN"]}
+    return out
+SLOTS_CORALINE=["1-3-1","1-4-1","1-4-2","1-4-3","1-4-4","1-5-1","1-5-2","1-6-1","1-6-2","1-6-3","1-6-4","1-7-1","1-7-2","1-7-3","1-7-4","1-8-1","1-8-2","1-8-3","1-8-4","1-9-1","1-9-2","1-9-3"]
 def parse_any(path):
+    if "Coraline.docx" in path: return parse_v7(path)
     if "year7week4" in path: return parse_v6(path)
     if path.endswith(("LP.docx","LPs.docx")): return parse_v5(path)
     return parse_v4(path) if "Walter" in path else parse_v2(path) if "Animal Farm" in path else parse_v3(path) if "Memoir" in path else parse(path)

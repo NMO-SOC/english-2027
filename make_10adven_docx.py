@@ -30,7 +30,8 @@ UNITS09=[("Semester 1/1. NAPLAN Practice","09ADVEN1 - NAPLAN Practice - Lesson P
  ("Semester 2/2. Analysing Argument","09ADVEN1 - Analysing Argument - Lesson Plans.docx","3-2-1","3-6-2"),
  ("Semester 2/3. Julius Caesar","09ADVEN1 - Analytical Text Response Essay (Julius Caesar) - Lesson Plans.docx","3-6-3","4-4-4"),
  ("Semester 2/3. Julius Caesar","09ADVEN1 - Semester 2 Exam Revision and Creative Writing - Lesson Plans.docx","4-5-1","4-7-4")]
-UNITS07=[("Semester 1/2. Persuasive Poster","07EN - Persuasive Poster - Lesson Plans.docx","2-4-1","2-9-4")]
+UNITS07=[("Semester 1/1. Coraline Comprehension Questions","07EN - Coraline - Comprehension Questions - Lesson Plans.docx","1-3-1","2-3-4"),
+ ("Semester 1/2. Persuasive Poster","07EN - Persuasive Poster - Lesson Plans.docx","2-4-1","2-9-4")]
 UNITS={"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
 # lessons with no full plan yet get only their Learning Clarity row, from the site's own entries
 site=json.loads(re.search(r"const SAVED=(\{.*\});\r?\n",open(f"{CODE}.html",encoding="utf-8").read()).group(1))

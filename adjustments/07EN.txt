@@ -358,3 +358,103 @@ S: Provide the choices table with the first row completed and a starter ("This c
 S: Offer a list of themes to match.
 X: Judge which choice matters most to the story.
 X: Predict what a different choice would have changed.
+## 3-9-1
+S: Give a table of the five texts with a purpose bank (inform, entertain, persuade, explain) and an audience bank to match from.
+S: Provide a sentence frame for the audience task ("This is aimed at ... because the writer uses the words ...").
+X: Rewrite one statement for three audiences and explain which word choices change and why.
+X: Explain how the same issue could be both informative and persuasive, using an example.
+## 3-9-2
+S: Give a topic-versus-contention sorting grid with two examples already placed.
+S: Provide a sentence starter for rewriting the contention ("The writer believes that ...") and highlight the clue words.
+X: Rewrite a weak contention so it takes a clear, arguable position.
+X: Find a contention in an article that is not stated directly and explain how you worked it out.
+## 3-9-3
+S: Provide a three-column organiser (contention, argument, evidence) with one row completed.
+S: Give a short article with the arguments already numbered so students find the evidence for each.
+X: Judge which argument in the article is strongest and which evidence is weakest, giving reasons.
+X: Add a counter-argument the writer ignores and explain how it could change the article.
+## 3-9-4
+S: Provide a colour key for annotation (purpose, audience, contention, arguments, evidence, conclusion) and a model annotated paragraph.
+S: Give a sentence frame for the structure ("The writer begins by ..., then ..., and ends by ...").
+X: Explain why the writer orders the arguments the way they do and whether a different order would work.
+X: Compare the structure of two articles on the same topic.
+## 3-10-1
+S: Give a technique glossary with an example of each (emotive language, rhetorical question, inclusive language) and a labelling checklist.
+S: Provide a persuasive sentence starter for each technique.
+X: Find a technique that is not on the list, name it and explain its effect.
+X: Write a short paragraph that uses three techniques and label them for a partner to check.
+## 3-10-2
+S: Give the effect sentence frame with the first blank pre-filled and a bank of feelings (angry, hopeful, worried, proud).
+S: Provide one worked weak and strong analysis side by side with the differences highlighted.
+X: Explain how two techniques working together strengthen the writer's argument.
+X: Rewrite a strong analysis to be even more precise about the audience's reaction.
+## 3-10-3
+S: Provide a tone word bank with example sentences and highlight clue words in the first two.
+S: Give a vocabulary swap list (neutral to frustrated, optimistic and concerned) to use when rewriting.
+X: Explain how one word choice changes the tone of a whole sentence by replacing it with another.
+X: Analyse the tone of a full paragraph and track how it shifts from start to end.
+## 3-10-4
+S: Give the analytical paragraph as a scaffold: position, technique, quotation, effect, link.
+S: Provide the article with three language choices already underlined to analyse.
+X: Choose the three most powerful language choices and justify your selection.
+X: Compare the language choices of the article with those in another article on the same issue.
+## 4-1-1
+S: Give the comparison frame with each blank labelled and the two statements highlighted for their positions.
+S: Provide a short list of viewpoint words (believes, argues, claims, supports, opposes).
+X: Explain why two writers might hold opposing views on the same issue, thinking about their experiences and audiences.
+X: Find a point on which both writers actually agree and explain it.
+## 4-1-2
+S: Give the comparison table with the headings and one similarity already filled in.
+S: Provide comparative connectives ("whereas", "similarly", "in contrast", "both") to use in the sentences.
+X: Compare how the two writers use language to reach their audiences, not just what they argue.
+X: Judge which article is more convincing and justify it with evidence from both.
+## 4-1-3
+S: Give a short list of quotations to choose from for each purpose, with a sorting grid.
+S: Provide a strong and weak evidence example with the differences explained.
+X: Explain why one quotation is more useful than another for the podcast's comparison.
+X: Choose a quotation to leave out and justify why it does not help the podcast.
+## 4-1-4
+S: Provide the research organiser with the first section completed as a model.
+S: Give a three-colour highlighter key (essential, useful, unnecessary) and a checklist for the check.
+X: Group the evidence into two or three themes that could structure the podcast.
+X: Identify a gap in the research and find evidence that fills it.
+## 4-2-1
+S: Provide the planning template with sentence starters for the opening, each viewpoint and the conclusion.
+S: Give the sequence as numbered cards that students cut and order.
+X: Plan an engaging hook for the podcast and explain what it does for the audience.
+X: Justify the order of the podcast so that the comparison builds to a clear conclusion.
+## 4-2-2
+S: Provide the script scaffold with the opening lines and linking phrases ("Now let's turn to ...") already written.
+S: Give a language-check list (names, quotations, comparison words) to tick off.
+X: Vary sentence length and tone so the script sounds natural when spoken.
+X: Add one rhetorical question or direct address to engage the listener and explain why it works.
+## 4-2-3
+S: Give a rehearsal checklist (pace, volume, pauses, pronunciation) and mark pause points on the script.
+S: Provide a phonetic list of hard names and words to practise.
+X: Rehearse with two different paces and decide which suits each section best.
+X: Record a section, listen back and write one targeted improvement.
+## 4-2-4
+S: Give a recording checklist (quiet room, distance, test clip, steady voice) and a reminder card of the steps.
+S: Allow extra time to re-record a section that was missed rather than the full podcast.
+X: Edit the recording or add one sound feature if approved, and explain its effect.
+X: Write a short review of your recording against the criteria with one next step.
+## 4-3-1
+S: Provide the rubric in plain language with the key words highlighted and a tick-list of requirements.
+S: Give a timing sheet with target minutes for each section.
+X: Rewrite the success criteria in your own words and identify which one is hardest for you.
+X: Predict the grade of your current script against the rubric and give two pieces of evidence.
+## 4-3-2
+S: Provide a feedback card (one thing that worked, one thing to fix) for the listener.
+S: Mark the difficult sections on the script with a symbol and practise those first.
+X: Rehearse using only notes instead of the full script.
+X: Practise adapting your tone for each article and give a reason for each change.
+## 4-3-3
+S: Give a checklist for the quotations (right words, right writer, right article) and the sections to confirm.
+S: Provide a final-minute checklist for timing, volume and clarity before the CAT.
+X: Verify a classmate's quotations and give one improvement.
+X: Review your whole podcast and decide the single change that would most improve it.
+## 4-3-4
+S: Provide the same checklist as in the earlier lessons and allow the planned adjustments to recording or timing in line with the student's plan.
+S: Give a prompt card of the podcast's sections to keep beside the script during recording.
+X: Include an additional comparison point or piece of evidence that deepens the analysis.
+X: Add a short reflection on how persuasive techniques shape both articles.

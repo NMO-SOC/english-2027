@@ -13,6 +13,7 @@ FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09
        "09ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\09ADVEN1\End of Year\LPs.docx"],
        "07EN":["Year 7/English/Semester 2/1. His Name was Walter TEEL Paragraph/Lesson Plans/07EN - His Name was Walter TEEL Paragraph - Lesson Plans.docx",
               r"C:\Users\NMO\Downloads\Year 7 Term 1 English lessons Coraline.docx",
+              r"C:\Users\NMO\Downloads\Term 4 article analysis year 7 lesson plans.docx",
               r"C:\Users\NMO\Downloads\year7week4\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\LESSON 3.docx",
               r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 1.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 2.docx",r"C:\Users\NMO\Downloads\year7week4\week 5 term 2\LESSON 3.docx",
               *[rf"C:\Users\NMO\Downloads\year7week4\week 5 term 2\Week6Term2\L{i}.docx" for i in (1,2,3,4)],
@@ -272,7 +273,45 @@ def parse_v7(path):
         out[key]={"n":n+1,"title":site.get(f"{key}-title",""),"li":site.get(f"{key}-li",""),"sc":[],"dn":"","rows":[{"k":k,"label":labels[k],"p":rows[k]} for k in "LEARN"]}
     return out
 SLOTS_CORALINE=["1-3-1","1-4-1","1-4-2","1-4-3","1-4-4","1-5-1","1-5-2","1-6-1","1-6-2","1-6-3","1-6-4","1-7-1","1-7-2","1-7-3","1-7-4","1-8-1","1-8-2","1-8-3","1-8-4","1-9-1","1-9-2","1-9-3"]
+def parse_v8(path):
+    # Eighth style (Year 7 Article Analysis Podcast, Term 3 Week 9 to Term 4 Week 3): flat paragraphs. A "LESSON n" heading starts each lesson; "L/E/A/R/N \u2014" Heading2s start the rows.
+    # Plain short paragraphs inside a row are sub-headings (bold); a "\u2022" inside one paragraph splits it into bullets. The 20 lessons fill ART_SLOTS in order.
+    body=ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W+"body")
+    text=lambda e:"".join(t.text or "" for t in e.iter(W+"t")).strip()
+    def sty(k):
+        p=k.find(W+"pPr"); s=p.find(W+"pStyle") if p is not None else None
+        return s.get(W+"val") if s is not None else ""
+    ls=[];
+    for k in body:
+        if k.tag==W+"p" and text(k) and not re.match(r"End of Unit|Assessment note",text(k)): ls.append((sty(k),text(k),k))
+        elif k.tag==W+"p" and text(k): ls.append(("END",text(k),k))
+    idx=[i for i,x in enumerate(ls) if x[0]=="Heading1" and re.match(r"LESSON \d+",x[1])]
+    end=next((i for i,x in enumerate(ls) if x[0]=="END" or x[1].startswith("End of Unit")),len(ls))
+    idx.append(end); out={}; labels=dict(L="Learning Clarity",E="Explain",A="Application",R="Reflect",N="Next steps")
+    site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open("07EN.html",encoding="utf-8").read()).group(1))
+    H=lambda s:{"r":[[True,s]]}
+    for n,key in enumerate(ART_SLOTS):
+        rows={k:[] for k in "LEARN"}; sec=None; li="";sc=[];dn=[];mode=None
+        for sy,tx,el in ls[idx[n]+1:idx[n+1]]:
+            if re.match(r"Term \d, Week \d+, Lesson",tx): continue
+            m=re.match(r"([LEARN]) \u2014 ",tx)
+            if sy=="Heading2" and m: sec=m.group(1); mode=None; continue
+            if sec=="L":
+                if tx in("Learning Intention","Success Criteria","Do Now"): rows["L"].append(H(tx)); mode={"Learning Intention":"li","Success Criteria":"sc","Do Now":"dn"}[tx]; continue
+                if mode=="li": li=tx
+                elif mode=="sc": sc.append(tx)
+                elif mode=="dn": dn.append(tx)
+                rows["L"].append({"b":1,"r":[[False,tx]]} if sy.startswith("List") else {"r":[[False,tx]]}); continue
+            d=para(el)
+            if sy.startswith("List"):
+                for x in [y.strip() for y in tx.split("\u2022") if y.strip()]: rows[sec].append({"b":1,"r":[[False,x]]})
+            elif len(tx)<45 and not tx.endswith((".","?","!",":")) and sec in "EA": rows[sec].append(H(tx))
+            else: rows[sec].append(d)
+        out[key]={"n":int(key.split("-")[2]),"title":site.get(key+"-title",""),"li":li,"sc":sc,"dn":" ".join(dn),"rows":[{"k":k,"label":labels[k],"p":rows[k]} for k in "LEARN"]}
+    return out
+ART_SLOTS=["3-9-1","3-9-2","3-9-3","3-9-4","3-10-1","3-10-2","3-10-3","3-10-4","4-1-1","4-1-2","4-1-3","4-1-4","4-2-1","4-2-2","4-2-3","4-2-4","4-3-1","4-3-2","4-3-3","4-3-4"]
 def parse_any(path):
+    if "article analysis" in path.lower(): return parse_v8(path)
     if "Coraline.docx" in path: return parse_v7(path)
     if "year7week4" in path: return parse_v6(path)
     if path.endswith(("LP.docx","LPs.docx")): return parse_v5(path)

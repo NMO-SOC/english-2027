@@ -2,7 +2,10 @@
 import re,json,docx
 import sys
 F=sys.argv[1] if len(sys.argv)>1 else r"C:/Users/NMO/Downloads/year8english_week2_lessons.docx"
-WK=sys.argv[2] if len(sys.argv)>2 else "3"   # site week the four lessons go to
+WK=sys.argv[2] if len(sys.argv)>2 else "3"   # site week the four lessons go to; or "5:4,6:4,7:2" = lessons per site week, in file order
+KEYS=[]
+for part in WK.split(","):
+    w,_,n=part.partition(":"); KEYS+=[f"1-{w}-{j}" for j in range(1,int(n or 4)+1)]
 cl=lambda s:re.sub(r"[ \t]+"," ",s.replace("\xa0"," ").replace("\n"," ")).strip()
 def runs(p):
     out=[]
@@ -44,7 +47,15 @@ for i,t in enumerate(d.tables):
     H=lambda x:{"r":[[True,x]]}
     Lp=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,s]]} for s in sc]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]+[{"b":1,"r":[[False,m]]} for m in more]
     rows=[("L","Learning Clarity",Lp)]+[(k,l,conv(t.rows[j].cells[2])) for j,(k,l) in zip(range(2,6),[("E","Explain"),("A","Activities"),("R","Reflect"),("N","Next steps")])]
-    D[f"1-{WK}-{i+1}"]={"n":i+1,"title":title,"li":li,"sc":sc,"dn":dn,"rows":[{"k":k,"label":l,"p":p} for k,l,p in rows]}
+    D[KEYS[i]]={"n":int(KEYS[i][-1]),"title":title,"li":li,"sc":sc,"dn":dn,"rows":[{"k":k,"label":l,"p":p} for k,l,p in rows]}
     print(i+1,title,len(sc),len(dn),len(more))
 logo=re.search(r'window\.LESSON_LOGO="[^"]*";',open("lessonplans/08EN.js",encoding="utf-8").read()).group(0)
 open("lessonplans/08EN.js","w",encoding="utf-8").write(logo+"\nwindow.LESSON_PLANS="+json.dumps(D,ensure_ascii=False,separators=(",",":"))+";\n")
+
+if ":" in WK:   # also sync title, learning intention, success criteria and Do Now on the site page (multi-week form only)
+    h=open("08EN.html",encoding="utf-8",newline="").read()
+    m=re.search(r"const SAVED=(\{.*\});",h); S=json.loads(m.group(1)); old=m.group(1)
+    for k in KEYS:
+        l=D[k]; S[k+"-title"]=l["title"]; S[k+"-li"]=l["li"]; S[k+"-sc"]=" | ".join(l["sc"]); S[k+"-dn"]=l["dn"]
+    new=json.dumps(S,ensure_ascii=False,separators=(",",":")) if ": " not in old[:40] else json.dumps(S,ensure_ascii=False)
+    open("08EN.html","w",encoding="utf-8",newline="").write(h.replace(old,new,1))

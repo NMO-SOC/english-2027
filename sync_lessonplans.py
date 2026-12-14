@@ -141,7 +141,8 @@ def parse_v5(path):
             li,sc,dn=(site[f"{want}-{x}"] for x in ("li","sc","dn")); H=lambda t:{"r":[[True,t]]}
             rows[0]["p"]=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]
             out[want]={"n":int(want.split("-")[2]),"title":site.get(f"{want}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":rows}; want=None
-    for key,rs in DRAFT_10ADV.items():
+    from lp_10adven_draft import MORE
+    for key,rs in {**DRAFT_10ADV,**MORE}.items():
         li,sc,dn=(site[f"{key}-{x}"] for x in ("li","sc","dn")); H=lambda t:{"r":[[True,t]]}
         L={"k":"L","label":"Learning Clarity","p":[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]}
         out[key]={"n":int(key.split("-")[2]),"title":site.get(f"{key}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":[L]+[_row(*r) for r in rs]}

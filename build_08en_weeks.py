@@ -2,10 +2,10 @@
 import re,json,docx
 import sys
 F=sys.argv[1] if len(sys.argv)>1 else r"C:/Users/NMO/Downloads/year8english_week2_lessons.docx"
-WK=sys.argv[2] if len(sys.argv)>2 else "3"   # site week the four lessons go to; or "5:4,6:4,7:2" = lessons per site week, in file order
+WK=sys.argv[2] if len(sys.argv)>2 else "3"   # site week the four lessons go to; or "5:4,6:4,7:2@3" = lessons per site week, in file order
 KEYS=[]
 for part in WK.split(","):
-    w,_,n=part.partition(":"); KEYS+=[f"1-{w}-{j}" for j in range(1,int(n or 4)+1)]
+    w,_,n=part.partition(":"); n,_,st=n.partition("@"); st=int(st or 1); KEYS+=[f"1-{w}-{j}" for j in range(st,st+int(n or 4))]   # "7:2@3" = site week 7, 2 lessons starting at slot 3
 cl=lambda s:re.sub(r"[ \t]+"," ",s.replace("\xa0"," ").replace("\n"," ")).strip()
 def runs(p):
     out=[]
@@ -44,6 +44,7 @@ for i,t in enumerate(d.tables):
     # Do Now may continue in later paragraphs
     idx=[p.text for p in t.rows[1].cells[2].paragraphs].index(dnp[0].text)
     more=[cl(p.text) for p in t.rows[1].cells[2].paragraphs[idx+1:] if p.text.strip()]
+    if dn.endswith(":") and more: dn=dn+" "+" ".join(more)   # Do Now that introduces questions: keep the questions on the site too
     H=lambda x:{"r":[[True,x]]}
     Lp=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,s]]} for s in sc]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]+[{"b":1,"r":[[False,m]]} for m in more]
     rows=[("L","Learning Clarity",Lp)]+[(k,l,conv(t.rows[j].cells[2])) for j,(k,l) in zip(range(2,6),[("E","Explain"),("A","Activities"),("R","Reflect"),("N","Next steps")])]

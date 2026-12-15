@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 W="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 ROOT=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
 # class code -> Word lesson-plan files (the lessons are placed by the "Term N, Week N, Lesson I" line under each lesson heading)
-FILES={"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09EN - Presenting Argument - Lesson Plans.docx",
+FILES={"07ADVEN1":["draft:07ADVEN1"],"08ADVEN1":["draft:08ADVEN1"],"09EN":["Year 9/English/Semester 1/1. Presenting Argument/Lesson Plans/09EN - Presenting Argument - Lesson Plans.docx",
               "Year 9/English/Semester 2/2. Animal Farm/Lesson Plans/09EN - Animal Farm Analytical Essay - Lesson Plans.docx",
               "Year 9/English/Semester 2/1. Creative Writing (Memoir)/Lesson Plans/09EN - Creative Writing (Memoir) - Lesson Plans.docx"],
        "10ADVEN1":[r"C:\Users\NMO\OneDrive - Department of Education\_2026\10ADVEN\End of Year\LP.docx"],
@@ -310,7 +310,17 @@ def parse_v8(path):
         out[key]={"n":int(key.split("-")[2]),"title":site.get(key+"-title",""),"li":li,"sc":sc,"dn":" ".join(dn),"rows":[{"k":k,"label":labels[k],"p":rows[k]} for k in "LEARN"]}
     return out
 ART_SLOTS=["3-9-1","3-9-2","3-9-3","3-9-4","3-10-1","3-10-2","3-10-3","3-10-4","4-1-1","4-1-2","4-1-3","4-1-4","4-2-1","4-2-2","4-2-3","4-2-4","4-3-1","4-3-2","4-3-3","4-3-4"]
+def parse_draft(code):
+    # Year 7 and 8 Advanced: every lesson is drafted in lp_<code>_draft.py (the Learning Clarity row comes from the site)
+    MORE=__import__("lp_"+code[:2]+"adven_draft").MORE
+    site=json.loads(re.search(r"const SAVED=(\{.*\});\n",open(code+".html",encoding="utf-8").read()).group(1)); out={}; H=lambda t:{"r":[[True,t]]}
+    for key,rs in MORE.items():
+        li,sc,dn=(site[f"{key}-{x}"] for x in ("li","sc","dn"))
+        L={"k":"L","label":"Learning Clarity","p":[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,x.strip()]]} for x in sc.split(" | ")]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]}
+        out[key]={"n":int(key.split("-")[2]),"title":site.get(f"{key}-title",""),"li":li,"sc":sc.split(" | "),"dn":dn,"rows":[L]+[_row(*r) for r in rs]}
+    return out
 def parse_any(path):
+    if path.startswith("draft:"): return parse_draft(path[6:])
     if "article analysis" in path.lower(): return parse_v8(path)
     if "Coraline.docx" in path: return parse_v7(path)
     if "year7week4" in path: return parse_v6(path)
@@ -344,7 +354,7 @@ if __name__=="__main__":
     os.makedirs("lessonplans",exist_ok=True)
     for code,files in FILES.items():
         d={}
-        for f in files: d.update(parse_any(f if os.path.isabs(f) else os.path.join(ROOT,*f.split("/"))))
+        for f in files: d.update(parse_any(f if os.path.isabs(f) or f.startswith("draft:") else os.path.join(ROOT,*f.split("/"))))
         for k in SKIP.get(code,()): d.pop(k,None)
         from PIL import Image; import io
         im=Image.open(io.BytesIO(zipfile.ZipFile(os.path.join(ROOT,*FILES["09EN"][0].split("/"))).read("word/media/image1.png"))); im=im.resize((300,round(im.height*300/im.width)),Image.LANCZOS)   # small, so a paste that ignores the display size is still modest

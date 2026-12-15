@@ -5,7 +5,7 @@ from docx import Document
 from docx.shared import Pt,Cm
 CODE=sys.argv[1]
 BASE=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
-ROOT=BASE+("\\Year 7\\English" if CODE=="07EN" else "\\Year 10\\English" if CODE=="10EN" else "\\Year "+("9" if CODE.startswith("09") else "10")+"\\Advanced English")
+ROOT=BASE+"\\Year "+str(int(CODE[:2]))+("\\Advanced English" if "ADV" in CODE else "\\English")
 LOGO_SRC=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year 9\Advanced English"  # unused; logo comes from the site file
 js=open(f"lessonplans/{CODE}.js",encoding="utf-8").read()
 logo=re.search(r'LESSON_LOGO="data:image/png;base64,([^"]+)"',js).group(1)
@@ -34,7 +34,21 @@ UNITS07=[("Semester 1/1. Coraline Comprehension Questions","07EN - Coraline - Co
  ("Semester 1/2. Persuasive Poster","07EN - Persuasive Poster - Lesson Plans.docx","2-4-1","2-9-4"),
  ("Semester 2/2. Article Analysis Podcast","07EN - Article Analysis Podcast - Lesson Plans.docx","3-9-1","4-3-4")]
 UNITS10EN=[("Semester 1/2. Romeo and Juliet","10EN - Romeo and Juliet - Lesson Plans.docx","1-2-1","2-1-3")]
-UNITS={"10EN":UNITS10EN,"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
+UNITS07A=[("Semester 1/1. Creative Writing - Newspaper Report","07ADVEN1 - Creative Writing - Newspaper Report - Lesson Plans.docx","1-3-1","1-6-4"),
+ ("Semester 1/2. Trash Chapter Expert Task","07ADVEN1 - Trash Chapter Expert Task - Lesson Plans.docx","1-7-1","2-5-4"),
+ ("Semester 1/3. Trash Passage Analysis","07ADVEN1 - Trash Passage Analysis - Lesson Plans.docx","2-6-1","2-8-4"),
+ ("Semester 2/1. Visual Persuasion","07ADVEN1 - Visual Persuasion - Lesson Plans.docx","2-9-1","3-4-4","Semester 1/4. Visual Persuasion"),
+ ("Semester 2/2. Back to the Future - Film Study","07ADVEN1 - Back to the Future - Film Study - Lesson Plans.docx","3-5-1","4-2-4"),
+ ("Semester 2/2. Back to the Future - Film Study","07ADVEN1 - Semester 2 Exam Revision - Lesson Plans.docx","4-3-1","4-5-4")]
+UNITS08A=[("Semester 1/1. Creative Writing - Developing a Character","08ADVEN1 - Creative Writing - Developing a Character - Lesson Plans.docx","1-2-1","1-6-4"),
+ ("Semester 1/2. Understanding Neurodivergence","08ADVEN1 - Understanding Neurodivergence - Lesson Plans.docx","1-7-1","2-4-3"),
+ ("Semester 1/3. Passage Analysis - The Curious Incident of the Dog","08ADVEN1 - Passage Analysis - The Curious Incident of the Dog - Lesson Plans.docx","2-5-1","2-7-4"),
+ ("Semester 1/3. Passage Analysis - The Curious Incident of the Dog","08ADVEN1 - Semester 1 Exam Revision and Reflection - Lesson Plans.docx","2-8-1","2-10-4"),
+ ("Semester 2/1. Dystopian Reading Journal","08ADVEN1 - Dystopian Reading Journal - Lesson Plans.docx","3-1-1","3-7-4"),
+ ("Semester 2/2. Dystopian Research Project","08ADVEN1 - Dystopian Research Project - Lesson Plans.docx","3-8-1","3-9-4"),
+ ("Semester 2/3. Oral Issues Presentation","08ADVEN1 - Oral Issues Presentation - Lesson Plans.docx","3-10-1","4-4-4"),
+ ("Semester 2/3. Oral Issues Presentation","08ADVEN1 - Semester 2 Exam Revision - Lesson Plans.docx","4-5-1","4-5-4")]
+UNITS={"07ADVEN1":UNITS07A,"08ADVEN1":UNITS08A,"10EN":UNITS10EN,"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
 # lessons with no full plan yet get only their Learning Clarity row, from the site's own entries
 site=json.loads(re.search(r"const SAVED=(\{.*\});\r?\n",open(f"{CODE}.html",encoding="utf-8").read()).group(1))
 def only_l(k):
@@ -68,8 +82,10 @@ def make(first,last,fn):
         d.add_page_break()
     d.save(fn); return n
 write="--write" in sys.argv
-for folder,name,a,b in UNITS:
+for folder,name,a,b,*copies in UNITS:
     dest=os.path.join(ROOT,*folder.split("/"),"Lesson Plans",name)
     print(("WRITE " if write else "DRY   ")+dest.replace(ROOT,"…"),"(exists!)" if os.path.exists(dest) else "")
     if write:  # replaces the earlier generated LI/SC/Do Now files of the same name
         os.makedirs(os.path.dirname(dest),exist_ok=True); print("  lessons:",make(a,b,dest))
+        for c in copies:
+            import shutil; cd=os.path.join(ROOT,*c.split("/"),"Lesson Plans"); os.makedirs(cd,exist_ok=True); shutil.copy2(dest,os.path.join(cd,name)); print("  copy ->",c)

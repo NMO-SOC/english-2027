@@ -498,7 +498,7 @@ function unitPrompt(u){
 }
 // Full lesson plan: the school's L.E.A.R.N table (Learning Clarity, Explain, Application, Reflect, Next steps) from the unit's Lesson Plans Word file.
 // lessonplans/<code>.js is written by sync_lessonplans.py; classes without a file keep the faded button.
-const LESSON_PLAN_CODES=["10EN", "08EN", "EN12", "09EN", "10ADVEN1", "09ADVEN1", "07EN"];
+const LESSON_PLAN_CODES=["10EN", "08EN", "EN12", "07ADVEN1", "08ADVEN1", "09EN", "10ADVEN1", "09ADVEN1", "07EN"];
 (()=>{
   const code=document.title.split(" ")[0];
   if(!LESSON_PLAN_CODES.includes(code))return;

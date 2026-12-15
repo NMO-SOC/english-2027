@@ -32,8 +32,10 @@ UNITS09=[("Semester 1/1. NAPLAN Practice","09ADVEN1 - NAPLAN Practice - Lesson P
  ("Semester 2/3. Julius Caesar","09ADVEN1 - Semester 2 Exam Revision and Creative Writing - Lesson Plans.docx","4-5-1","4-7-4")]
 UNITS07=[("Semester 1/1. Coraline Comprehension Questions","07EN - Coraline - Comprehension Questions - Lesson Plans.docx","1-3-1","2-3-4"),
  ("Semester 1/2. Persuasive Poster","07EN - Persuasive Poster - Lesson Plans.docx","2-4-1","2-9-4"),
+ ("Semester 2/1. His Name was Walter TEEL Paragraph","07EN - His Name was Walter TEEL Paragraph - Lesson Plans (all lessons).docx","2-10-1","3-8-4"),
  ("Semester 2/2. Article Analysis Podcast","07EN - Article Analysis Podcast - Lesson Plans.docx","3-9-1","4-3-4")]
-UNITS10EN=[("Semester 1/2. Romeo and Juliet","10EN - Romeo and Juliet - Lesson Plans.docx","1-2-1","2-1-3")]
+UNITS10EN=[("Semester 1/2. Romeo and Juliet","10EN - Romeo and Juliet - Lesson Plans.docx","1-2-1","2-1-3"),
+ ("Semester 2/2. Film Text Response","10EN - Film Text Response - Lesson Plans.docx","3-6-1","4-4-4")]
 UNITS07A=[("Semester 1/1. Creative Writing - Newspaper Report","07ADVEN1 - Creative Writing - Newspaper Report - Lesson Plans.docx","1-3-1","1-6-4"),
  ("Semester 1/2. Trash Chapter Expert Task","07ADVEN1 - Trash Chapter Expert Task - Lesson Plans.docx","1-7-1","2-5-4"),
  ("Semester 1/3. Trash Passage Analysis","07ADVEN1 - Trash Passage Analysis - Lesson Plans.docx","2-6-1","2-8-4"),
@@ -48,7 +50,8 @@ UNITS08A=[("Semester 1/1. Creative Writing - Developing a Character","08ADVEN1 -
  ("Semester 2/2. Dystopian Research Project","08ADVEN1 - Dystopian Research Project - Lesson Plans.docx","3-8-1","3-9-4"),
  ("Semester 2/3. Oral Issues Presentation","08ADVEN1 - Oral Issues Presentation - Lesson Plans.docx","3-10-1","4-4-4"),
  ("Semester 2/3. Oral Issues Presentation","08ADVEN1 - Semester 2 Exam Revision - Lesson Plans.docx","4-5-1","4-5-4")]
-UNITS={"07ADVEN1":UNITS07A,"08ADVEN1":UNITS08A,"10EN":UNITS10EN,"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
+UNITS08EN=[("Semester 1/1. Oral Language Presentation","08EN - Oral Language Presentation - Lesson Plans.docx","1-2-1","1-7-4")]
+UNITS={"08EN":UNITS08EN,"07ADVEN1":UNITS07A,"08ADVEN1":UNITS08A,"10EN":UNITS10EN,"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
 # lessons with no full plan yet get only their Learning Clarity row, from the site's own entries
 site=json.loads(re.search(r"const SAVED=(\{.*\});\r?\n",open(f"{CODE}.html",encoding="utf-8").read()).group(1))
 def only_l(k):

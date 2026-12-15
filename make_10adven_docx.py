@@ -3,13 +3,14 @@
 import json,re,sys,os,zipfile,io
 from docx import Document
 from docx.shared import Pt,Cm
-CODE=sys.argv[1]
+CODE=sys.argv[1]; UCODE=CODE; CODE=CODE.replace("10ENB","10EN")
 BASE=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder"
-ROOT=BASE+"\\Year "+str(int(CODE[:2]))+("\\Advanced English" if "ADV" in CODE else "\\English")
+ROOT=BASE+("\\Year 12\\English  and EAL Units 3&4" if CODE=="EN34" else "\\Year "+str(int(CODE[:2]))+("\\Advanced English" if "ADV" in CODE else "\\English"))
 LOGO_SRC=r"C:\Users\NMO\Department of Education\8801-it - SouthOakleighCollege\2. Faculties\English\Year Level Folder\Year 9\Advanced English"  # unused; logo comes from the site file
-js=open(f"lessonplans/{CODE}.js",encoding="utf-8").read()
+import os.path as _op
+js=open(f"lessonplans/{CODE}.js" if _op.exists(f"lessonplans/{CODE}.js") else "lessonplans/10EN.js",encoding="utf-8").read()
 logo=re.search(r'LESSON_LOGO="data:image/png;base64,([^"]+)"',js).group(1)
-plans=json.loads(re.search(r"window\.LESSON_PLANS=(\{.*\});",js,re.S).group(1))
+plans=json.loads(re.search(r"window\.LESSON_PLANS=(\{.*\});",js,re.S).group(1)) if _op.exists(f"lessonplans/{CODE}.js") else {}
 import base64
 key=lambda k:[int(x) for x in k.split("-")]
 ordered=sorted(plans,key=key)
@@ -32,7 +33,7 @@ UNITS09=[("Semester 1/1. NAPLAN Practice","09ADVEN1 - NAPLAN Practice - Lesson P
  ("Semester 2/3. Julius Caesar","09ADVEN1 - Semester 2 Exam Revision and Creative Writing - Lesson Plans.docx","4-5-1","4-7-4")]
 UNITS07=[("Semester 1/1. Coraline Comprehension Questions","07EN - Coraline - Comprehension Questions - Lesson Plans.docx","1-3-1","2-3-4"),
  ("Semester 1/2. Persuasive Poster","07EN - Persuasive Poster - Lesson Plans.docx","2-4-1","2-9-4"),
- ("Semester 2/1. His Name was Walter TEEL Paragraph","07EN - His Name was Walter TEEL Paragraph - Lesson Plans (all lessons).docx","2-10-1","3-8-4"),
+ ("Semester 2/1. His Name was Walter TEEL Paragraph","07EN - His Name was Walter TEEL Paragraph - Lesson Plans (all lessons).docx","2-10-1","3-8-4","Semester 1/3. His Name was Walter TEEL Paragraph"),
  ("Semester 2/2. Article Analysis Podcast","07EN - Article Analysis Podcast - Lesson Plans.docx","3-9-1","4-3-4")]
 UNITS10EN=[("Semester 1/2. Romeo and Juliet","10EN - Romeo and Juliet - Lesson Plans.docx","1-2-1","2-1-3"),
  ("Semester 2/2. Film Text Response","10EN - Film Text Response - Lesson Plans.docx","3-6-1","4-4-4")]
@@ -50,8 +51,17 @@ UNITS08A=[("Semester 1/1. Creative Writing - Developing a Character","08ADVEN1 -
  ("Semester 2/2. Dystopian Research Project","08ADVEN1 - Dystopian Research Project - Lesson Plans.docx","3-8-1","3-9-4"),
  ("Semester 2/3. Oral Issues Presentation","08ADVEN1 - Oral Issues Presentation - Lesson Plans.docx","3-10-1","4-4-4"),
  ("Semester 2/3. Oral Issues Presentation","08ADVEN1 - Semester 2 Exam Revision - Lesson Plans.docx","4-5-1","4-5-4")]
-UNITS08EN=[("Semester 1/1. Oral Language Presentation","08EN - Oral Language Presentation - Lesson Plans.docx","1-2-1","1-7-4")]
-UNITS={"08EN":UNITS08EN,"07ADVEN1":UNITS07A,"08ADVEN1":UNITS08A,"10EN":UNITS10EN,"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[CODE]
+UNITS08EN=[("Semester 1/1. Oral Language Presentation","08EN - Oral Language Presentation - Lesson Plans.docx","1-2-1","1-7-4"),
+ ("Semester 1/2. Hunt for the Wilderpeople Film Study (TEEL)","08EN - Hunt for the Wilderpeople Film Study (TEEL) - Lesson Plans.docx","1-8-1","2-6-9"),
+ ("Semester 1/3. The Giver Essay","08EN - The Giver Essay - Lesson Plans.docx","2-10-1","3-6-9","Semester 2/1. The Giver Essay"),
+ ("Semester 2/2. Article Analysis","08EN - Article Analysis - Lesson Plans.docx","3-7-1","4-3-9")]
+UNITS09EN=[("Semester 1/2. Whale Rider","09EN - Whale Rider Analytical Essay - Lesson Plans.docx","1-5-1","2-7-9")]
+UNITS10EN2=[("Semester 1/1. Creative Writing","10EN - Creative Writing - Lesson Plans.docx","2-2-1","2-6-9"),("Semester 2/1. Oral Presentation","10EN - Oral Presentation - Lesson Plans.docx","2-10-1","3-5-9")]
+_U3="Unit 3/Area of Study 2 - Creating Texts (Personal Journeys)"; _U4="Unit 4/Area of Study 1 - Analysing Argument"
+UNITS34=[(_U3,"EN34 - Reflective Commentary on Own Creative Piece - Lesson Plans.docx","2-1-1","2-3-9"),(_U3,"EN34 - Creative Response to a Prompt (exam conditions) - Lesson Plans.docx","2-4-1","2-5-9"),
+ (_U4,"EN34 - Analysing Argument Oral Presentation - Lesson Plans.docx","1-1-1","1-1-9"),(_U4,"EN34 - Issue Language Analysis (exam conditions) - Lesson Plans.docx","2-6-1","3-5-9"),
+ ("Unit 4/Area of Study 2 - The Lottery and Other Stories","EN34 - Shirley Jackson Reading and Responding (exam conditions) - Lesson Plans.docx","3-6-1","3-10-9")]
+UNITS={"EN34":UNITS34,"09EN":UNITS09EN,"10ENB":UNITS10EN2,"08EN":UNITS08EN,"07ADVEN1":UNITS07A,"08ADVEN1":UNITS08A,"10EN":UNITS10EN,"07EN":UNITS07,"09ADVEN1":UNITS09,"10ADVEN1":UNITS10}[UCODE]
 # lessons with no full plan yet get only their Learning Clarity row, from the site's own entries
 site=json.loads(re.search(r"const SAVED=(\{.*\});\r?\n",open(f"{CODE}.html",encoding="utf-8").read()).group(1))
 def only_l(k):

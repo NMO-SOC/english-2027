@@ -122,15 +122,16 @@ function render(){
   const pool=DATA.filter(d=>G(d.code));
   if(FILTER!=="all"&&!pool.some(d=>d.code===FILTER))FILTER="all";
   const vis=pool.filter(d=>FILTER==="all"||d.code===FILTER);
-  const all=pool.flatMap(d=>d.A.map(a=>({...a,plan:d.label,code:d.code})));
+  const tp=pool.filter(d=>d.code!=="EN34");   // the summary tiles leave out Year 12
+  const all=tp.flatMap(d=>d.A.map(a=>({...a,plan:d.label,code:d.code})));
   const cats=all.filter(a=>!a.exam),exams=all.filter(a=>a.exam);
   const ph=cats.filter(a=>!a.file),exnf=exams.filter(a=>!a.file);
-  const units=pool.flatMap(d=>d.U.map(u=>({...u,plan:d.label})));
+  const units=tp.flatMap(d=>d.U.map(u=>({...u,plan:d.label})));
   const tiles=[
     ["CATs and SACs with a real file",`${cats.length-ph.length} of ${cats.length}`,ph.length?"warn":"ok"],
     ["Placeholder CATs (no file)",ph.length,ph.length?"bad":"ok"],
     ["Exams with no paper attached",`${exnf.length} of ${exams.length}`,exnf.length?"warn":"ok"],
-    ["Lessons with a full plan",`${pool.reduce((s,d)=>s+d.full,0)} of ${pool.reduce((s,d)=>s+d.lessons,0)}`,"ok"],
+    ["Lessons with a full plan",`${tp.reduce((s,d)=>s+d.full,0)} of ${tp.reduce((s,d)=>s+d.lessons,0)}`,"ok"],
     ["Units with no full plan at all",units.filter(u=>u.full===0).length+" of "+units.length,"bad"],
     ["Units fully done",units.filter(u=>u.full===u.n).length+" of "+units.length,"ok"]];
   $("#tiles").innerHTML=tiles.map(t=>`<div class="tile ${t[2]}"><b>${t[1]}</b><span>${t[0]}</span></div>`).join("");

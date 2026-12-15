@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – 2027 English plans</title>
+<link rel="icon" href="../logo.png">
+<style>
+:root{--ink:#1f2933;--bg:#f7f7f5;--muted:#4a5562;--navy:#1d2b4f;--line:#d9dde3;--ok:#1f7a4d;--warn:#b35c00;--bad:#b3261e;--okbg:#e4f3ea;--warnbg:#fff1dc;--badbg:#fbe6e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;color:var(--navy);margin:0}
+header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{color:#fff;font-size:22px}header a{color:#cfd8ee;font-size:14px}
+header .sp{flex:1}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}
+#gate{max-width:360px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+#gate label{display:block;margin:12px 0 4px;font-weight:700}
+#gate input{width:100%;padding:10px;border:1px solid #8a94a3;border-radius:4px;font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:4px;padding:9px 16px}
+button.ghost{background:#fff;color:var(--navy)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+#err{color:var(--bad);min-height:1.4em;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:8px 0 24px}
+.tile{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:4px;padding:12px 14px}
+.tile b{display:block;font-size:28px;font-family:"Source Serif 4",Georgia,serif;color:var(--navy);line-height:1.1}
+.tile span{color:var(--muted);font-size:14px}
+.tile.warn{border-left-color:var(--warn)}.tile.bad{border-left-color:var(--bad)}.tile.ok{border-left-color:var(--ok)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.bar button{padding:6px 12px}.bar button[aria-pressed=true]{background:var(--navy);color:#fff}.bar button[aria-pressed=false]{background:#fff;color:var(--navy)}
+section.plan{background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 18px;overflow:hidden}
+section.plan>h2{padding:12px 16px;font-size:19px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+section.plan>h2 small{font:14px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 16px;border-bottom:1px solid #eceef1;vertical-align:middle}
+th{font-size:13px;color:var(--muted);background:#fafafa;font-weight:700}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.meter{height:8px;background:#e6e9ee;border-radius:4px;min-width:90px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+.num{white-space:nowrap}
+.sub{padding:8px 16px 4px;font-weight:700;color:var(--navy);background:#fcfcfc;border-top:1px solid var(--line)}
+.todo li{margin:2px 0}
+.note{color:var(--muted);font-size:14px}
+a.pl{color:var(--navy)}
+@media(max-width:700px){th,td{padding:7px 10px}main{padding:14px}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <h1>Admin</h1>
+  <form id="f" autocomplete="off">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autofocus>
+    <div id="err" role="alert"></div>
+    <button type="submit">Open</button>
+  </form>
+</div>
+<div id="app" hidden>
+<header><h1>2027 English plans: what is left to do</h1><span class="sp"></span><span id="stamp" class="note" style="color:#cfd8ee"></span><a href="../">Back to the plans</a><button class="ghost" id="out" type="button">Lock</button></header>
+<main>
+  <div id="loading" class="note">Reading the plan pages…</div>
+  <div id="tiles" class="tiles"></div>
+  <div id="bar" class="bar" role="group" aria-label="Show"></div>
+  <div id="out2"></div>
+  <p class="note">All of this is read from the live plan pages each time you open it, so it updates when a plan is pushed. A CAT, SAC or exam counts as a placeholder when it has no real Word file attached. A lesson counts as a full plan when "Copy full lesson plan" works for it.</p>
+</main>
+</div>
+<script>
+const HASH="4ceb86317d0d4dac6853663589ef02ccb67134cee75bb886a4410b7aedd0e109";
+const PLANS=[["07EN","Year 7 Mainstream"],["07ADVEN1","Year 7 Advanced"],["08EN","Year 8 Mainstream"],["08ADVEN1","Year 8 Advanced"],["09EN","Year 9 Mainstream"],["09ADVEN1","Year 9 Advanced"],["10EN","Year 10 Mainstream"],["10ADVEN1","Year 10 Advanced"],["EN12","Year 11"],["EN34","Year 12"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function unlock(){$("#gate").hidden=true;$("#app").hidden=false;sessionStorage.setItem("adm","1");load()}
+$("#f").addEventListener("submit",async e=>{e.preventDefault();if(await sha($("#pw").value.trim())===HASH)unlock();else{$("#err").textContent="That password is not right.";$("#pw").select()}});
+$("#out").onclick=()=>{sessionStorage.removeItem("adm");location.reload()};
+if(sessionStorage.getItem("adm"))unlock();
+
+const json=(t,re)=>{const m=t.match(re);return m?JSON.parse(m[1]):null};
+async function getText(u){const r=await fetch(u+"?v="+Date.now());if(!r.ok)throw new Error(u+" "+r.status);return r.text()}
+async function loadPlan([code,label]){
+  const h=await getText("../"+code+".html");
+  const S=json(h,/const SAVED=(\{.*\});/)||{};
+  const AFall=json(h,/^const ASSESS_FILES=(.*);\s*$/m)||{}, AF=AFall[code]||{};
+  const updated=(h.match(/const PLAN=\{"updated":\s*"([^"]*)"/)||[])[1]||"";
+  let LP={};try{const j=await getText("../lessonplans/"+code+".js");LP=json(j,/window\.LESSON_PLANS=(\{.*\});/)||{}}catch(e){}
+  // assessments: week topics that start S1_/S2_ (CAT or SAC) or EXAM
+  const A=[];
+  for(const k in S){const m=k.match(/^(\d)--(\d+)$/);if(!m)continue;const v=S[k]||"";
+    const isCat=/^S[12]_/.test(v),isExam=/^EXAM/i.test(v);if(!isCat&&!isExam)continue;
+    const name=(v.includes(":")?v.split(":").slice(1).join(":"):v).trim();
+    const sem=isCat?v[1]:(+m[1]<3?"1":"2");
+    A.push({t:+m[1],w:+m[2],key:k,name,exam:isExam,sem,file:AF[name]||AF[k]||null})}
+  A.sort((a,b)=>a.t-b.t||a.w-b.w);
+  // lessons
+  const L=Object.keys(S).filter(k=>/^\d-\d+-\d-li$/.test(k)&&S[k]).map(k=>k.slice(0,-3)).sort((a,b)=>{const x=a.split("-").map(Number),y=b.split("-").map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]});
+  const ends=A.filter(a=>!a.exam).map(a=>[a.t,a.w,a]);
+  const unitOf=k=>{const [t,w]=k.split("-").map(Number);for(const [ct,cw,a] of ends)if(ct>t||(ct===t&&cw>=w))return a;return null};
+  const U=[];const idx=new Map();
+  for(const k of L){const a=unitOf(k);const id=a?a.key:"end";let u=idx.get(id);if(!u){u={name:a?a.name:"End of year (after the last CAT)",cat:a,n:0,full:0,noTitle:0,noDn:0,first:k,missing:[]};idx.set(id,u);U.push(u)}
+    u.n++;if(LP[k])u.full++;else u.missing.push(k);if(!S[k+"-title"])u.noTitle++;if(!S[k+"-dn"])u.noDn++}
+  return {code,label,updated,A,U,lessons:L.length,full:L.filter(k=>LP[k]).length}
+}
+let DATA=[],FILTER="all";
+async function load(){
+  try{DATA=await Promise.all(PLANS.map(loadPlan))}catch(e){$("#loading").textContent="Could not read the plan pages: "+e.message;return}
+  $("#loading").hidden=true;
+  const dates=DATA.map(d=>d.updated).filter(Boolean).sort();$("#stamp").textContent=dates.length?"Plans last built "+dates[dates.length-1]:"";
+  render()
+}
+function render(){
+  const vis=DATA.filter(d=>FILTER==="all"||d.code===FILTER);
+  const all=DATA.flatMap(d=>d.A.map(a=>({...a,plan:d.label,code:d.code})));
+  const cats=all.filter(a=>!a.exam),exams=all.filter(a=>a.exam);
+  const ph=cats.filter(a=>!a.file),exnf=exams.filter(a=>!a.file);
+  const units=DATA.flatMap(d=>d.U.map(u=>({...u,plan:d.label})));
+  const tiles=[
+    ["CATs and SACs with a real file",`${cats.length-ph.length} of ${cats.length}`,ph.length?"warn":"ok"],
+    ["Placeholder CATs (no file)",ph.length,ph.length?"bad":"ok"],
+    ["Exams with no paper attached",`${exnf.length} of ${exams.length}`,exnf.length?"warn":"ok"],
+    ["Lessons with a full plan",`${DATA.reduce((s,d)=>s+d.full,0)} of ${DATA.reduce((s,d)=>s+d.lessons,0)}`,"ok"],
+    ["Units with no full plan at all",units.filter(u=>u.full===0).length+" of "+units.length,"bad"],
+    ["Units fully done",units.filter(u=>u.full===u.n).length+" of "+units.length,"ok"]];
+  $("#tiles").innerHTML=tiles.map(t=>`<div class="tile ${t[2]}"><b>${t[1]}</b><span>${t[0]}</span></div>`).join("");
+  $("#bar").innerHTML=[["all","All year levels"],...PLANS].map(([c,l])=>`<button type="button" data-c="${c}" aria-pressed="${FILTER===c}">${esc(l)}</button>`).join("");
+  $("#bar").onclick=e=>{const b=e.target.closest("button");if(b){FILTER=b.dataset.c;render()}};
+  $("#out2").innerHTML=vis.map(d=>{
+    const catRows=d.A.map(a=>{const st=a.file?`<span class="pill ok">Real file</span>`:`<span class="pill ${a.exam?"warn":"bad"}">${a.exam?"No paper attached":"Placeholder"}</span>`;
+      return `<tr><td>${a.exam?"Exam":"CAT/SAC"}</td><td>${esc(a.name)}</td><td class="num">Term ${a.t}, Week ${a.w}</td><td>${st}</td></tr>`}).join("");
+    const unitRows=d.U.map(u=>{const p=u.n?Math.round(100*u.full/u.n):0;const cls=u.full===u.n?"ok":u.full===0?"bad":"warn";const lab=u.full===u.n?"Done":u.full===0?"None yet":"Partly done";
+      const rm=u.missing.length&&u.full?`<div class="note">Still to do: ${u.missing.map(k=>k.replace(/^(\d)-(\d+)-(\d)$/,"T$1 W$2 L$3")).join(", ")}</div>`:"";
+      const cf=u.cat&&!u.cat.exam?(u.cat.file?`<span class="pill ok">Real CAT</span>`:`<span class="pill bad">Placeholder CAT</span>`):"";
+      return `<tr><td>${esc(u.name)}${rm}</td><td class="num">${u.full} of ${u.n}</td><td><div class="meter" role="img" aria-label="${p} percent"><i style="width:${p}%"></i></div></td><td><span class="pill ${cls}">${lab}</span></td><td>${cf}</td></tr>`}).join("");
+    const lp=d.full===d.lessons?"all lessons have full plans":`${d.full} of ${d.lessons} lessons have full plans`;
+    return `<section class="plan"><h2><a class="pl" href="../${d.code}.html">${esc(d.label)}</a><small>${lp}</small></h2>
+      <div class="sub">Lesson plans by unit</div>
+      <table><thead><tr><th>Unit</th><th>Full plans</th><th>Progress</th><th>Status</th><th>CAT file</th></tr></thead><tbody>${unitRows}</tbody></table>
+      <div class="sub">CATs, SACs and exams</div>
+      <table><thead><tr><th>Type</th><th>Title</th><th>When</th><th>Status</th></tr></thead><tbody>${catRows}</tbody></table></section>`}).join("")
+}
+</script>
+</body>
+</html>

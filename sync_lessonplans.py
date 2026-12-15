@@ -94,7 +94,7 @@ def parse_v4(path):
         if s=="Meta" and m:
             key=f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
             if m.group(4): res=key; cur=None; sec=2; out[key]["rows"][2]["p"].append({"r":[[True,"Teaching resource"]]}); continue
-            cur=out[key]={"n":0,"title":"","rows":[{"k":k,"label":l,"p":[]} for k,l in zip("LEARN",["Learning Clarity","Explain","Activities","Reflect","Next steps"])]}; res=None; sec=None; continue
+            cur=out[key]={"n":0,"title":"","rows":[{"k":k,"label":l,"p":[]} for k,l in zip("LEARN",["Learning Clarity","Explain","Application","Reflect","Next steps"])]}; res=None; sec=None; continue
         if cur is None and res is None: continue
         if not t: continue
         tgt=cur or out[res]

@@ -42,7 +42,7 @@ D={}
 for i,t in enumerate(d.tables):
     title,li,sc,dn=T[i]
     L=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,s]]} for s in sc]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]
-    rows=[{"k":"L","label":"Learning Clarity","p":L}]+[{"k":k,"label":l,"p":conv(t.rows[j].cells[1])} for j,(k,l) in zip(range(1,5),[("E","Explain"),("A","Activities"),("R","Reflect"),("N","Next steps")])]
+    rows=[{"k":"L","label":"Learning Clarity","p":L}]+[{"k":k,"label":l,"p":conv(t.rows[j].cells[1])} for j,(k,l) in zip(range(1,5),[("E","Explain"),("A","Application"),("R","Reflect"),("N","Next steps")])]
     D[SLOTS[i]]={"n":i+1,"title":title,"li":li,"sc":sc,"dn":dn,"rows":rows}
 logo=re.search(r'window\.LESSON_LOGO="[^"]*";',open("lessonplans/09EN.js",encoding="utf-8").read()).group(0)
 open("lessonplans/EN12.js","w",encoding="utf-8").write(logo+"\nwindow.LESSON_PLANS="+json.dumps(D,ensure_ascii=False,separators=(",",":"))+";\n")

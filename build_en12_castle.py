@@ -32,7 +32,7 @@ for i,t in enumerate(d.tables[:29]):
     assert sc and "".join(sc).replace(" ","")==m.group(2).replace(" ","")
     li=re.sub(r"^We are learning (to|about|how) ",lambda x:"We will learn "+x.group(1)+" " if x.group(1)!="to" else "We will ",li)
     L=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,s]]} for s in sc]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]
-    rows=[{"k":"L","label":"Learning Clarity","p":L}]+[{"k":k,"label":l,"p":conv(t.rows[j].cells[1])} for j,(k,l) in zip(range(3,7),[("E","Explain"),("A","Activities"),("R","Reflect"),("N","Next steps")])]
+    rows=[{"k":"L","label":"Learning Clarity","p":L}]+[{"k":k,"label":l,"p":conv(t.rows[j].cells[1])} for j,(k,l) in zip(range(3,7),[("E","Explain"),("A","Application"),("R","Reflect"),("N","Next steps")])]
     new[SLOTS[i]]={"n":int(SLOTS[i].split("-")[2]),"title":titles[i],"li":li,"sc":sc,"dn":dn,"rows":rows}
 D.update(new)
 logo=re.search(r'window\.LESSON_LOGO="[^"]*";',J).group(0)

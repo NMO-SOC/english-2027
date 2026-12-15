@@ -47,7 +47,7 @@ for i,t in enumerate(d.tables):
     if dn.endswith(":") and more: dn=dn+" "+" ".join(more)   # Do Now that introduces questions: keep the questions on the site too
     H=lambda x:{"r":[[True,x]]}
     Lp=[H("Learning Intention"),{"r":[[False,li]]},H("Success Criteria")]+[{"b":1,"r":[[False,s]]} for s in sc]+[H("Do Now (retrieval practice)"),{"r":[[False,dn]]}]+[{"b":1,"r":[[False,m]]} for m in more]
-    rows=[("L","Learning Clarity",Lp)]+[(k,l,conv(t.rows[j].cells[2])) for j,(k,l) in zip(range(2,6),[("E","Explain"),("A","Activities"),("R","Reflect"),("N","Next steps")])]
+    rows=[("L","Learning Clarity",Lp)]+[(k,l,conv(t.rows[j].cells[2])) for j,(k,l) in zip(range(2,6),[("E","Explain"),("A","Application"),("R","Reflect"),("N","Next steps")])]
     D[KEYS[i]]={"n":int(KEYS[i][-1]),"title":title,"li":li,"sc":sc,"dn":dn,"rows":[{"k":k,"label":l,"p":p} for k,l,p in rows]}
     print(i+1,title,len(sc),len(dn),len(more))
 logo=re.search(r'window\.LESSON_LOGO="[^"]*";',open("lessonplans/08EN.js",encoding="utf-8").read()).group(0)

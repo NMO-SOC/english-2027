@@ -27,6 +27,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2f6f
 .tile b{display:block;font-size:28px;font-family:"Source Serif 4",Georgia,serif;color:var(--navy);line-height:1.1}
 .tile span{color:var(--muted);font-size:14px}
 .tile.warn{border-left-color:var(--warn)}.tile.bad{border-left-color:var(--bad)}.tile.ok{border-left-color:var(--ok)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);margin:0 0 14px;flex-wrap:wrap}
+.tabs button{background:#e9ecf2;color:var(--navy);border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;padding:9px 18px;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .bar button{padding:6px 12px}.bar button[aria-pressed=true]{background:var(--navy);color:#fff}.bar button[aria-pressed=false]{background:#fff;color:var(--navy)}
 section.plan{background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 18px;overflow:hidden}
@@ -62,14 +65,16 @@ a.pl{color:var(--navy)}
 <main>
   <div id="loading" class="note">Reading the plan pages…</div>
   <div id="tiles" class="tiles"></div>
+  <div id="tabs" class="tabs" role="tablist" aria-label="Class type"></div>
   <div id="bar" class="bar" role="group" aria-label="Show"></div>
   <div id="out2"></div>
-  <p class="note">All of this is read from the live plan pages each time you open it, so it updates when a plan is pushed. A CAT, SAC or exam counts as a placeholder when it has no real Word file attached. A lesson counts as a full plan when "Copy full lesson plan" works for it.</p>
+  <p class="note">All of this is read from the live plan pages each time you open it, so it updates when a plan is pushed. A CAT, SAC or exam counts as a placeholder when it has no real Word file attached. A lesson counts as a full plan when "Copy full lesson plan" works for it. Lessons after the last exam in Term 4 (the post-exam periods) are not counted. Accelerated is the Advanced class.</p>
 </main>
 </div>
 <script>
 const HASH="4ceb86317d0d4dac6853663589ef02ccb67134cee75bb886a4410b7aedd0e109";
-const PLANS=[["07EN","Year 7 Mainstream"],["07ADVEN1","Year 7 Advanced"],["08EN","Year 8 Mainstream"],["08ADVEN1","Year 8 Advanced"],["09EN","Year 9 Mainstream"],["09ADVEN1","Year 9 Advanced"],["10EN","Year 10 Mainstream"],["10ADVEN1","Year 10 Advanced"],["EN12","Year 11"],["EN34","Year 12"]];
+const PLANS=[["07EN","Year 7 Mainstream"],["07ADVEN1","Year 7 Accelerated"],["08EN","Year 8 Mainstream"],["08ADVEN1","Year 8 Accelerated"],["09EN","Year 9 Mainstream"],["09ADVEN1","Year 9 Accelerated"],["10EN","Year 10 Mainstream"],["10ADVEN1","Year 10 Accelerated"],["EN12","Year 11"],["EN34","Year 12"]];
+const GROUPS=[["all","All classes",()=>true],["main","Mainstream (Years 7–12)",c=>!/ADV/.test(c)],["acc","Accelerated (Advanced)",c=>/ADV/.test(c)]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -96,14 +101,16 @@ async function loadPlan([code,label]){
   A.sort((a,b)=>a.t-b.t||a.w-b.w);
   // lessons
   const L=Object.keys(S).filter(k=>/^\d-\d+-\d-li$/.test(k)&&S[k]).map(k=>k.slice(0,-3)).sort((a,b)=>{const x=a.split("-").map(Number),y=b.split("-").map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]});
+  const ex=A.filter(a=>a.exam).sort((a,b)=>a.t-b.t||a.w-b.w).pop();   // last exam: lessons after it (post-exam periods) are not counted
+  if(ex)for(let i=L.length-1;i>=0;i--){const [t,w]=L[i].split("-").map(Number);if(t>ex.t||(t===ex.t&&w>ex.w))L.splice(i,1)}
   const ends=A.filter(a=>!a.exam).map(a=>[a.t,a.w,a]);
   const unitOf=k=>{const [t,w]=k.split("-").map(Number);for(const [ct,cw,a] of ends)if(ct>t||(ct===t&&cw>=w))return a;return null};
   const U=[];const idx=new Map();
-  for(const k of L){const a=unitOf(k);const id=a?a.key:"end";let u=idx.get(id);if(!u){u={name:a?a.name:"End of year (after the last CAT)",cat:a,n:0,full:0,noTitle:0,noDn:0,first:k,missing:[]};idx.set(id,u);U.push(u)}
+  for(const k of L){const a=unitOf(k);const id=a?a.key:"end";let u=idx.get(id);if(!u){u={name:a?a.name:"Exam revision (after the last CAT)",cat:a,n:0,full:0,noTitle:0,noDn:0,first:k,missing:[]};idx.set(id,u);U.push(u)}
     u.n++;if(LP[k])u.full++;else u.missing.push(k);if(!S[k+"-title"])u.noTitle++;if(!S[k+"-dn"])u.noDn++}
   return {code,label,updated,A,U,lessons:L.length,full:L.filter(k=>LP[k]).length}
 }
-let DATA=[],FILTER="all";
+let DATA=[],FILTER="all",GROUP="all";
 async function load(){
   try{DATA=await Promise.all(PLANS.map(loadPlan))}catch(e){$("#loading").textContent="Could not read the plan pages: "+e.message;return}
   $("#loading").hidden=true;
@@ -111,20 +118,25 @@ async function load(){
   render()
 }
 function render(){
-  const vis=DATA.filter(d=>FILTER==="all"||d.code===FILTER);
-  const all=DATA.flatMap(d=>d.A.map(a=>({...a,plan:d.label,code:d.code})));
+  const G=GROUPS.find(g=>g[0]===GROUP)[2];
+  const pool=DATA.filter(d=>G(d.code));
+  if(FILTER!=="all"&&!pool.some(d=>d.code===FILTER))FILTER="all";
+  const vis=pool.filter(d=>FILTER==="all"||d.code===FILTER);
+  const all=pool.flatMap(d=>d.A.map(a=>({...a,plan:d.label,code:d.code})));
   const cats=all.filter(a=>!a.exam),exams=all.filter(a=>a.exam);
   const ph=cats.filter(a=>!a.file),exnf=exams.filter(a=>!a.file);
-  const units=DATA.flatMap(d=>d.U.map(u=>({...u,plan:d.label})));
+  const units=pool.flatMap(d=>d.U.map(u=>({...u,plan:d.label})));
   const tiles=[
     ["CATs and SACs with a real file",`${cats.length-ph.length} of ${cats.length}`,ph.length?"warn":"ok"],
     ["Placeholder CATs (no file)",ph.length,ph.length?"bad":"ok"],
     ["Exams with no paper attached",`${exnf.length} of ${exams.length}`,exnf.length?"warn":"ok"],
-    ["Lessons with a full plan",`${DATA.reduce((s,d)=>s+d.full,0)} of ${DATA.reduce((s,d)=>s+d.lessons,0)}`,"ok"],
+    ["Lessons with a full plan",`${pool.reduce((s,d)=>s+d.full,0)} of ${pool.reduce((s,d)=>s+d.lessons,0)}`,"ok"],
     ["Units with no full plan at all",units.filter(u=>u.full===0).length+" of "+units.length,"bad"],
     ["Units fully done",units.filter(u=>u.full===u.n).length+" of "+units.length,"ok"]];
   $("#tiles").innerHTML=tiles.map(t=>`<div class="tile ${t[2]}"><b>${t[1]}</b><span>${t[0]}</span></div>`).join("");
-  $("#bar").innerHTML=[["all","All year levels"],...PLANS].map(([c,l])=>`<button type="button" data-c="${c}" aria-pressed="${FILTER===c}">${esc(l)}</button>`).join("");
+  $("#tabs").innerHTML=GROUPS.map(([g,l])=>`<button type="button" role="tab" data-g="${g}" aria-selected="${GROUP===g}">${esc(l)}</button>`).join("");
+  $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){GROUP=b.dataset.g;FILTER="all";render()}};
+  $("#bar").innerHTML=[["all","All year levels"],...PLANS.filter(([c])=>G(c))].map(([c,l])=>`<button type="button" data-c="${c}" aria-pressed="${FILTER===c}">${esc(l)}</button>`).join("");
   $("#bar").onclick=e=>{const b=e.target.closest("button");if(b){FILTER=b.dataset.c;render()}};
   $("#out2").innerHTML=vis.map(d=>{
     const catRows=d.A.map(a=>{const st=a.file?`<span class="pill ok">Real file</span>`:`<span class="pill ${a.exam?"warn":"bad"}">${a.exam?"No paper attached":"Placeholder"}</span>`;

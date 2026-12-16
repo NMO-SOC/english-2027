@@ -55,7 +55,7 @@ UNITS08EN=[("Semester 1/1. Oral Language Presentation","08EN - Oral Language Pre
  ("Semester 1/2. Hunt for the Wilderpeople Film Study (TEEL)","08EN - Hunt for the Wilderpeople Film Study (TEEL) - Lesson Plans.docx","1-8-1","2-6-9"),
  ("Semester 1/3. The Giver Essay","08EN - The Giver Essay - Lesson Plans.docx","2-10-1","3-6-9","Semester 2/1. The Giver Essay"),
  ("Semester 2/2. Article Analysis","08EN - Article Analysis - Lesson Plans.docx","3-7-1","4-3-9")]
-UNITS09EN=[("Semester 1/2. Whale Rider","09EN - Whale Rider Analytical Essay - Lesson Plans.docx","1-5-1","2-7-9")]
+UNITS09EN=[("Semester 1/2. Whale Rider","09EN - Whale Rider Analytical Essay - Lesson Plans.docx","1-8-1","2-7-9")]
 UNITS10EN2=[("Semester 1/1. Creative Writing","10EN - Creative Writing - Lesson Plans.docx","2-2-1","2-6-9"),("Semester 2/1. Oral Presentation","10EN - Oral Presentation - Lesson Plans.docx","2-10-1","3-5-9")]
 _U3="Unit 3/Area of Study 2 - Creating Texts (Personal Journeys)"; _U4="Unit 4/Area of Study 1 - Analysing Argument"
 UNITS34=[(_U3,"EN34 - Reflective Commentary on Own Creative Piece - Lesson Plans.docx","2-1-1","2-3-9"),(_U3,"EN34 - Creative Response to a Prompt (exam conditions) - Lesson Plans.docx","2-4-1","2-5-9"),
